@@ -170,6 +170,9 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <p>The site remembers some things in your own browser only, like your cookie choice, your theme, lesson progress and deck lists. They never leave your device, and clearing your browser data removes them.</p>
 <h2>Problem reports in the duel simulator</h2>
 <p>If you send a report with "Report a problem" at <a href="https://play.learnretro.com/">play.learnretro.com</a>, we receive what you typed, the card you picked, the game version, the type of device (computer, tablet or phone), and that duel: the decks used and every move, so we can replay it. No name, account or IP address is saved with it. The service that receives it, Cloudflare, uses your network address to deliver it and to limit spam.</p>
+<h2>Saved duels in the duel simulator</h2>
+<p>When you finish a duel at <a href="https://play.learnretro.com/">play.learnretro.com</a>, the game sends us that duel: the format, the decks, every move, the computer level, the result, the game version and the type of device (computer, tablet or phone). We use it only to improve how the computer makes its decisions, and for nothing else; it is never sold or shared. It does not include your name, account or IP address.</p>
+<p>With "Link my duels" on in the game's Settings (the default), each duel also carries a random ID your browser makes up the first time, so we can tell which duels came from the same browser. Turn it off and your duels are sent with no ID, and your browser forgets the one it made.</p>
 <h2>Change your choice</h2>
 <p><button type="button" class="lr-consent-open" onclick="window.lrConsent &amp;&amp; lrConsent.open()">Cookie settings</button></p>
 <h2>Contact</h2>
