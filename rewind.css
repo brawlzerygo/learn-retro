@@ -313,3 +313,7 @@ html[data-rw=blog] footer a{color:#ff9a6a}
   html[data-rw=blog] .post{font-size:17px}
 }
 @media (max-width:420px){html[data-rw=blog] header .brand{font-size:17px}html[data-rw=blog] header .brand .blogo{width:28px;height:28px;margin-right:7px}}
+
+/* Logo mark sized to the wordmark like the banner (Zack, 2026-11-29): the mark is 1.27x the wordmark's font size, then
+   a gap of about half the font size. icon-t3-512 has 4% padding, so the box is 1.32em. */
+html[data-rw] .brand .blogo{width:1.32em!important;height:1.32em!important;margin-right:.46em!important;flex:none}
