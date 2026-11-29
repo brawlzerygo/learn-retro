@@ -114,6 +114,8 @@ const shell = ({ title, desc, canonical, body, type = 'website', image = null })
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="/blog/blog.css?v=3">
+<link rel="stylesheet" href="/rewind.css?v=3">
+<script src="/rewind.js?v=3"></script>
 <script src="/consent.js" defer></script>
 <script src="/announce.js" defer></script>
 </head>
