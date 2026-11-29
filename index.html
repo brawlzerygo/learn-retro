@@ -111,6 +111,9 @@ a.fmt.goat:hover,a.fmt.goat:focus-visible{border-color:rgba(34,160,84,.7);box-sh
 .chip.live{color:#ffd8bd;border-color:rgba(226,96,42,.55);background:rgba(226,96,42,.14)}
 .chip.live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#4ade80;margin-right:6px;vertical-align:1px;box-shadow:0 0 8px #4ade80}
 .fmt p{margin:6px 0 0;color:var(--muted)}
+/* plain format descriptor under the title (Zack, 2026-11-27) */
+.fmt p.sub{margin:4px 0 0;font-family:var(--label);font-size:13px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#ffd8bd}
+.goat p.sub{color:#c9f2d6}
 .fmt ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
 .fmt li{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15.5px}
 .fmt li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;transform:rotate(45deg);background:var(--accent)}
@@ -194,7 +197,8 @@ header .wrap{position:relative}
         <div class="card"><img src="img/63519819.webp" alt="Thousand-Eyes Restrict" width="421" height="614"></div>
       </div>
       <div class="meta"><h2>Goat</h2><span class="chip">April 2005</span><span class="chip live">Open now</span></div>
-      <p>Yu-Gi-Oh! as it was in the summer of 2005.</p>
+      <p class="sub">Original Yu-Gi-Oh!</p>
+      <p>Yu-Gi-Oh! from its early years, with the iconic cards from the first sets ever printed.</p>
       <ul>
         <li>A full course, from your first summon to a tournament deck</li>
         <li>Every Goat-legal card, the banlist and the top decks</li>
@@ -211,7 +215,8 @@ header .wrap{position:relative}
         <div class="card"><img src="img/65192027.webp" alt="Dark Armed Dragon" width="421" height="614"></div>
       </div>
       <div class="meta"><h2>Edison</h2><span class="chip">April 2010</span><span class="chip live">Open now</span></div>
-      <p>Yu-Gi-Oh! as it was in April 2010.</p>
+      <p class="sub">Synchro Origins</p>
+      <p>Yu-Gi-Oh! in the early Synchro era, with the first Synchro monsters and the Extra Deck.</p>
       <ul>
         <li>A full course, from your first summon to a tournament deck</li>
         <li>Every card, ruling and deck in one place</li>
