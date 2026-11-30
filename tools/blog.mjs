@@ -5,11 +5,22 @@
 //   date: 2026-11-22
 //   description: One sentence for search results and the post list.
 //   draft: true          (optional: drafts are skipped unless run with --drafts)
+// A post dated after today (Chicago time) is queued: it stays off the site until its day, like a draft, and
+// build/blog-release.sh (run each morning by launchd) publishes it then. --drafts shows queued posts too.
 //   ---
 // node tools/blog.mjs writes blog/<slug>/index.html for every post, blog/index.html (newest first) and sitemap.xml
 // for the whole hub. build/publish.sh --site hub runs it before every push. Posts are written in our own words, with
 // every fact's source linked in the post (a "Sources" section at the end).
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+// The site footer, shared with the hub, Edison and Goat (written by learn-edison's build/rewind/site-chrome.mjs, 2026-11-30).
+// The shared footer and rewind v5 are live since 2026-11-30; LR_CHROME=old rebuilds the pre-2026-11-30 footer.
+const NEW_CHROME = process.env.LR_CHROME !== 'old';
+const FOOTER = NEW_CHROME ? fs.readFileSync(new URL('./footer.html', import.meta.url), 'utf8').trim() : `<footer><div class="wrap">
+  <p class="socfoot"><a class="soc" href="https://www.youtube.com/@LearnRetro" target="_blank" rel="noopener" aria-label="Learn Retro on YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.8v6.4l5.6-3.2z" fill="var(--soc-bg,#fff)"/></svg><span>YouTube</span></a><a class="soc" href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener" aria-label="Learn Retro on Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></p>
+  <p>The literal and graphical information presented on this site about Yu-Gi-Oh!, including Card images, Attribute, Level, Rank, Type Symbols, is copyright 4K Media Inc, a subsidiary of Konami Digital Entertainment (KDE), Inc.</p>
+  <p>This website is not produced by, endorsed by, supported by, or affiliated with 4k Media, Studio Dice, or KDE. <a href="/privacy/">Privacy</a></p>
+</div></footer>`;
+const RW = NEW_CHROME ? 5 : 3;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://learnretro.com';
 const drafts = process.argv.includes('--drafts');
@@ -107,15 +118,15 @@ const shell = ({ title, desc, canonical, body, type = 'website', image = null })
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${canonical}">
+<link rel="canonical" href="${canonical}"><link rel="alternate" type="application/rss+xml" title="The Learn Retro blog" href="/blog/feed.xml">
 <meta property="og:type" content="${type}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}">${image ? `\n<meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">` : ''}
 <meta name="theme-color" content="#16110e">
 <link rel="icon" href="/img/icon-d3-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/img/icon-d3-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="/blog/blog.css?v=3">
-<link rel="stylesheet" href="/rewind.css?v=3">
-<script src="/rewind.js?v=3"></script>
+<link rel="stylesheet" href="/rewind.css?v=${RW}">
+<script src="/rewind.js?v=${RW}"></script>
 <script src="/consent.js" defer></script>
 <script src="/announce.js" defer></script>
 </head>
@@ -124,18 +135,17 @@ const shell = ({ title, desc, canonical, body, type = 'website', image = null })
 <main class="wrap">
 ${body}
 </main>
-<footer><div class="wrap">
-  <p class="socfoot"><a class="soc" href="https://www.youtube.com/@LearnRetro" target="_blank" rel="noopener" aria-label="Learn Retro on YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.8v6.4l5.6-3.2z" fill="var(--soc-bg,#fff)"/></svg><span>YouTube</span></a><a class="soc" href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener" aria-label="Learn Retro on Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></p>
-  <p>The literal and graphical information presented on this site about Yu-Gi-Oh!, including Card images, Attribute, Level, Rank, Type Symbols, is copyright 4K Media Inc, a subsidiary of Konami Digital Entertainment (KDE), Inc.</p>
-  <p>This website is not produced by, endorsed by, supported by, or affiliated with 4k Media, Studio Dice, or KDE. <a href="/privacy/">Privacy</a></p>
-</div></footer>
+${FOOTER}
 </body>
 </html>
 `;
 
 const dir = path.join(ROOT, 'blog/posts');
 const all = fs.readdirSync(dir).filter(f => f.endsWith('.md')).map(f => readPost(path.join(dir, f)));
-const posts = all.filter(p => drafts || !p.draft).sort((a, b) => b.date.localeCompare(a.date));
+// Today in Chicago, as YYYY-MM-DD (Zack, 2026-11-29: one new post a day, written ahead and released on its date).
+const TODAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+for (const p of all) if (p.date > TODAY) p.queued = true;
+const posts = all.filter(p => drafts || (!p.draft && !p.queued)).sort((a, b) => b.date.localeCompare(a.date));
 // Remove pages of posts that were deleted, renamed or turned back into drafts.
 for (const d of fs.readdirSync(path.join(ROOT, 'blog'), { withFileTypes: true })) {
   if (d.isDirectory() && d.name !== 'posts' && !posts.some(p => p.slug === d.name)) fs.rmSync(path.join(ROOT, 'blog', d.name), { recursive: true });
@@ -146,7 +156,7 @@ for (const p of posts) {
   const body = `<article class="post">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
 <h1>${esc(p.title)}</h1>
-<p class="date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.draft ? ' · <b>Draft</b>' : ''}</p>
+<p class="date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.draft ? ' · <b>Draft</b>' : p.queued ? ' · <b>Queued</b>' : ''}</p>
 ${fanHTML(cs)}
 ${md(p.body)}
 </article>
@@ -158,26 +168,66 @@ const list = posts.length ? `<ul class="posts">${posts.map(p => `<li><a href="/b
   : '<p class="empty">The first posts are on their way.</p>';
 fs.writeFileSync(path.join(ROOT, 'blog/index.html'), shell({ title: 'Blog | Learn Retro Yu-Gi-Oh!', desc: 'News and guides for retro Yu-Gi-Oh! formats: big card sales, retro reprints in new sets, and help for Goat and Edison players.', canonical: `${SITE}/blog/`,
   body: `<section class="bloghead"><h1>The Learn Retro blog</h1><p>News and guides for retro Yu-Gi-Oh!: big sales of classic cards, retro reprints in new sets, and help for Goat and Edison players.</p></section>\n${list}` }));
-// The privacy page (2026-11-23, with Google Analytics behind the consent banner in /consent.js).
+// The privacy page (2026-11-23, with Google Analytics behind the consent banner in /consent.js; rewritten longer 2026-11-30).
+// Change PRIVACY_UPDATED whenever the page's content changes.
+const PRIVACY_UPDATED = '2026-11-30';
 fs.mkdirSync(path.join(ROOT, 'privacy'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy | Learn Retro Yu-Gi-Oh!', desc: 'What Learn Retro collects and how to change your cookie choice.', canonical: `${SITE}/privacy/`,
   body: `<article class="post">
 <h1>Privacy</h1>
-<p>Learn Retro is a free, fan-made site. There are no accounts, no ads and nothing to buy.</p>
+<p>Learn Retro is a free, fan-made site for learning retro Yu-Gi-Oh! formats, with courses at <a href="https://learnretro.com/">learnretro.com</a> and a duel game at <a href="https://play.learnretro.com/">play.learnretro.com</a>. This page explains, in plain words, what is collected when you use them, why, and how to change it.</p>
+<h2>The short version</h2>
+<ul>
+<li>There are no ads, and nothing is ever sold or shared for advertising.</li>
+<li>We don't ask for your name, email address or any other personal details.</li>
+<li>We use Google Analytics to count visits. You can turn it off at any time in <a href="#cookie-settings">Cookie settings</a>, and in the EU, the UK and Switzerland it stays off until you say yes.</li>
+<li>The duel game saves finished duels and the problem reports you send, so we can fix bugs and make the computer opponent better. None of it includes your name or your IP address.</li>
+<li>Your theme, lesson progress, decks and game settings are saved in your own browser, not on our servers.</li>
+</ul>
 <h2>Google Analytics</h2>
-<p>If you click Accept on the cookie banner, the site loads Google Analytics, which sets cookies to count visits: which pages are read, roughly where visitors come from, and what device they use. We use it only to see which lessons and tools people use, so we know what to build next. Google processes this data under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. If you click Decline, Google Analytics never loads and nothing is counted.</p>
+<p>We use Google Analytics to count visits: which pages are read, roughly where visitors come from, and what kind of device they use. It sets cookies in your browser so it can tell a new visit from a returning one. We use it only to see which lessons and tools people use, so we know what to build next.</p>
+<p>The site tells Google Analytics not to use anything for advertising: ad cookies, ad personalization and sharing ad data are all switched off. Google processes the data under its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>, and explains how it handles IP addresses on its <a href="https://support.google.com/analytics/answer/12017362" target="_blank" rel="noopener">IP address page</a>.</p>
+<h2>When analytics are on</h2>
+<p>In most countries, analytics are on by default. In the European Union and EEA, the UK and Switzerland, a banner asks first, and nothing is counted until you click Accept.</p>
+<p>To work out which applies, the site asks our own server which country your connection comes from. Only the two-letter country code comes back, and it is not saved. If the check fails, you see the banner.</p>
+<p>If your browser sends Global Privacy Control or Do Not Track, we ask before turning analytics on, wherever you are.</p>
+<h2>The duel game</h2>
+<p>The duel game at <a href="https://play.learnretro.com/">play.learnretro.com</a> follows the same analytics setting as the rest of the site. When analytics are on, it also tells Google Analytics when a duel starts and when it ends, with only the format, the computer level, the result and the number of turns: no player ID and nothing personal.</p>
+<h3>Saved duels</h3>
+<p>When you finish a duel, the game sends us that duel: the format, the decks, every move, the computer level, the result, the game version and the type of device (computer, tablet or phone). We use it only to improve how the computer makes its decisions, and for nothing else. It does not include your name or your IP address.</p>
+<p>With "Link my duels" on in the game's Settings (the default), each duel also carries a random ID your browser makes up the first time, so we can tell which duels came from the same browser. The ID is not tied to you in any way. Turn it off and your duels are sent with no ID, and your browser forgets the one it made.</p>
+<h3>Problem reports</h3>
+<p>If you send a report with "Report a problem", we receive what you typed, the card you picked, the game version, the type of device, and that duel (the decks used and every move), so we can replay it and fix the bug. Please don't type personal details into a report.</p>
+<h3>How our server handles these</h3>
+<p>Saved duels and problem reports go to a small server we run on Cloudflare. We store only what is listed above. Your IP address is never saved: like any website, the server needs your connection to send its answer back, and to stop spam it keeps a running count of requests from the same connection for ten minutes, in short-term memory only, never in our database.</p>
 <h2>Saved in your browser</h2>
-<p>The site remembers some things in your own browser only, like your cookie choice, your theme, lesson progress and deck lists. They never leave your device, and clearing your browser data removes them.</p>
-<h2>Problem reports in the duel simulator</h2>
-<p>If you send a report with "Report a problem" at <a href="https://play.learnretro.com/">play.learnretro.com</a>, we receive what you typed, the card you picked, the game version, the type of device (computer, tablet or phone), and that duel: the decks used and every move, so we can replay it. No name, account or IP address is saved with it. The service that receives it, Cloudflare, uses your network address to deliver it and to limit spam.</p>
-<h2>Saved duels in the duel simulator</h2>
-<p>When you finish a duel at <a href="https://play.learnretro.com/">play.learnretro.com</a>, the game sends us that duel: the format, the decks, every move, the computer level, the result, the game version and the type of device (computer, tablet or phone). We use it only to improve how the computer makes its decisions, and for nothing else; it is never sold or shared. It does not include your name, account or IP address.</p>
-<p>With "Link my duels" on in the game's Settings (the default), each duel also carries a random ID your browser makes up the first time, so we can tell which duels came from the same browser. Turn it off and your duels are sent with no ID, and your browser forgets the one it made.</p>
-<h2>Change your choice</h2>
-<p><button type="button" class="lr-consent-open" onclick="window.lrConsent &amp;&amp; lrConsent.open()">Cookie settings</button></p>
+<p>Some things are saved in your own browser only, so they're there next time you visit: your theme and lesson progress on the course sites, and your decks, settings and match history in the duel game. They never leave your device, and clearing your browser's site data removes them.</p>
+<h2>Cookies</h2>
+<ul>
+<li><strong>lr_consent</strong> (ours): remembers your analytics choice for all of learnretro.com, the duel game included. It lasts a year.</li>
+<li><strong>_ga and _ga_*</strong> (Google Analytics): count visits. They are only set when analytics are on, and deleted when you turn them off.</li>
+</ul>
+<h2>Hosting and fonts</h2>
+<p>The sites are hosted on GitHub Pages. GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection" target="_blank" rel="noopener">logs visitors' IP addresses for security</a>, under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>. We don't get those logs.</p>
+<p>The fonts come from Google Fonts, so your browser downloads them from Google's servers, under Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>.</p>
+<p>Links to YouTube, Instagram and other sites are plain links: nothing from them loads until you click one.</p>
+<h2 id="cookie-settings">Cookie settings</h2>
+<div id="lr-cookie-settings"><noscript><p>Turn on JavaScript to change your cookie setting. With JavaScript off, Google Analytics can't load.</p></noscript></div>
+<p>Turning analytics off saves that choice in one small cookie (lr_consent) for all of learnretro.com, the duel game included, for a year, and deletes the Google Analytics cookies.</p>
+<h2>Changes to this page</h2>
+<p>If we add something new that collects data, like accounts in the future, this page will be updated before it goes live, and the date below will change.</p>
+<p>Last updated: ${fmtDate(PRIVACY_UPDATED)}.</p>
 <h2>Contact</h2>
-<p>Questions: message <a href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener">Learn Retro on Instagram</a>.</p>
+<p>Questions about this page: message <a href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener">Learn Retro on Instagram</a>.</p>
 </article>` }));
-const urls = [`${SITE}/`, `${SITE}/blog/`, `${SITE}/privacy/`, ...posts.filter(p => !p.draft).map(p => `${SITE}/blog/${p.slug}/`)];
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`Blog: ${posts.length} post(s)${drafts ? ' (drafts included)' : ''}, ${all.filter(p => p.draft).length} draft(s) in all, sitemap.xml with ${urls.length} addresses.`);
+// Sitemap with lastmod (a post's date; the blog list takes the newest post's date) so Google sees new posts
+// as soon as the daily release publishes them (Zack, 2026-11-29: "make sure these pages can get indexed").
+const live = posts.filter(p => !p.draft && !p.queued);
+const newest = live.length ? live[0].date : TODAY;
+const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `<url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
+const urls = entries;
+// RSS feed of the newest 30 posts, linked from every blog page, for readers and search engines.
+const rfc = d => new Date(d + 'T12:00:00Z').toUTCString();
+fs.writeFileSync(path.join(ROOT, 'blog', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>The Learn Retro blog</title><link>${SITE}/blog/</link><description>Guides and news for retro Yu-Gi-Oh! formats: Goat and Edison.</description><language>en</language>\n<atom:link href="${SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>\n${live.slice(0, 30).map(p => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slug}/</link><guid>${SITE}/blog/${p.slug}/</guid><pubDate>${rfc(p.date)}</pubDate><description>${esc(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
+console.log(`Blog: ${posts.length} post(s)${drafts ? ' (drafts included)' : ''}, ${all.filter(p => p.draft).length} draft(s) and ${all.filter(p => p.queued && !p.draft).length} queued in all, sitemap.xml with ${urls.length} addresses.`);

@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://learnretro.com/</loc></url>
-<url><loc>https://learnretro.com/blog/</loc></url>
+<url><loc>https://learnretro.com/blog/</loc><lastmod>2026-11-30</lastmod></url>
 <url><loc>https://learnretro.com/privacy/</loc></url>
-<url><loc>https://learnretro.com/blog/best-beginner-decks-goat-edison/</loc></url>
-<url><loc>https://learnretro.com/blog/edison-format-banlist/</loc></url>
-<url><loc>https://learnretro.com/blog/edison-format-tier-list/</loc></url>
-<url><loc>https://learnretro.com/blog/getting-back-into-yugioh/</loc></url>
-<url><loc>https://learnretro.com/blog/goat-format-banlist/</loc></url>
-<url><loc>https://learnretro.com/blog/goat-format-tier-list/</loc></url>
-<url><loc>https://learnretro.com/blog/goat-vs-edison/</loc></url>
-<url><loc>https://learnretro.com/blog/how-to-play-yugioh-on-duelingbook/</loc></url>
-<url><loc>https://learnretro.com/blog/what-is-goat-format/</loc></url>
-<url><loc>https://learnretro.com/blog/yugioh-formats-explained/</loc></url>
-<url><loc>https://learnretro.com/blog/what-is-edison-format/</loc></url>
+<url><loc>https://learnretro.com/blog/how-synchro-summoning-works/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://learnretro.com/blog/best-beginner-decks-goat-edison/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/edison-format-banlist/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/edison-format-tier-list/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/getting-back-into-yugioh/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/goat-format-banlist/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/goat-format-tier-list/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/goat-vs-edison/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/how-to-play-yugioh-on-duelingbook/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/what-is-goat-format/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/yugioh-formats-explained/</loc><lastmod>2026-11-23</lastmod></url>
+<url><loc>https://learnretro.com/blog/what-is-edison-format/</loc><lastmod>2026-11-22</lastmod></url>
 </urlset>
