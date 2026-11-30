@@ -20,7 +20,13 @@ const FOOTER = NEW_CHROME ? fs.readFileSync(new URL('./footer.html', import.meta
   <p>The literal and graphical information presented on this site about Yu-Gi-Oh!, including Card images, Attribute, Level, Rank, Type Symbols, is copyright 4K Media Inc, a subsidiary of Konami Digital Entertainment (KDE), Inc.</p>
   <p>This website is not produced by, endorsed by, supported by, or affiliated with 4k Media, Studio Dice, or KDE. <a href="/privacy/">Privacy</a></p>
 </div></footer>`;
-const RW = NEW_CHROME ? 6 : 3;
+const RW = NEW_CHROME ? 7 : 3;
+// The shared header (Zack, 2026-11-30: "the main header needs to stay the same as hub though, same with the blog page"),
+// written by learn-edison's build/rewind/site-chrome.mjs; LR_CHROME=old keeps the blog's previous header.
+// Until the shared header goes live (it needs rewind.css v7 live), plain builds, including the 7:00 am release job,
+// keep the old header; LR_HEADER=new builds the shared one (preview). Flip the default at go-live.
+const NEW_HEADER = process.env.LR_HEADER !== 'old'; // live since 2026-11-30
+const HEADER = NEW_HEADER ? fs.readFileSync(new URL('./header.html', import.meta.url), 'utf8').trim() : `<header><div class="wrap"><a class="brand" href="/"><img class="blogo" src="/img/icon-t4-512.png" alt="" width="32" height="32">Learn<em>Retro</em></a><nav><a href="/">Formats</a><a href="/blog/">Blog</a><a href="/goat/">Goat</a><a href="/edison/">Edison</a><a class="soc" href="https://www.youtube.com/@LearnRetro" target="_blank" rel="noopener" aria-label="Learn Retro on YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.8v6.4l5.6-3.2z" fill="var(--soc-bg,#fff)"/></svg></a><a class="soc" href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener" aria-label="Learn Retro on Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a></nav></div></header>`;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://learnretro.com';
 const drafts = process.argv.includes('--drafts');
@@ -131,7 +137,7 @@ const shell = ({ title, desc, canonical, body, type = 'website', image = null })
 <script src="/announce.js" defer></script>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="/"><img class="blogo" src="/img/icon-t4-512.png" alt="" width="32" height="32">Learn<em>Retro</em></a><nav><a href="/">Formats</a><a href="/blog/">Blog</a><a href="/goat/">Goat</a><a href="/edison/">Edison</a><a class="soc" href="https://www.youtube.com/@LearnRetro" target="_blank" rel="noopener" aria-label="Learn Retro on YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="currentColor"/><path d="M10 8.8v6.4l5.6-3.2z" fill="var(--soc-bg,#fff)"/></svg></a><a class="soc" href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener" aria-label="Learn Retro on Instagram" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a></nav></div></header>
+${HEADER}
 <main class="wrap">
 ${body}
 </main>
@@ -224,7 +230,11 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 // as soon as the daily release publishes them (Zack, 2026-11-29: "make sure these pages can get indexed").
 const live = posts.filter(p => !p.draft && !p.queued);
 const newest = live.length ? live[0].date : TODAY;
-const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
+// The game roadmap (learnretro.com/roadmap/, built by play/tools/build_roadmap.mjs) joins the sitemap only once its page
+// is committed in this repo, so the daily blog release never lists it before it is published.
+let roadmapLive = false;
+try { execFileSync('git', ['ls-files', '--error-unmatch', 'roadmap/index.html'], { cwd: ROOT, stdio: 'ignore' }); roadmapLive = true; } catch {}
+const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `<url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 const urls = entries;
 // RSS feed of the newest 30 posts, linked from every blog page, for readers and search engines.
