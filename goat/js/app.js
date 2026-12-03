@@ -1,3 +1,7 @@
+/* A reload starts at the top of the page (Zack, 2026-12-02: a refresh "puts me to the bottom of the web page"): Build & buy
+   opens blank, so the page was much shorter than before the reload and the browser's remembered position became the bottom. */
+try{if((performance.getEntriesByType('navigation')[0]||{}).type==='reload'){history.scrollRestoration='manual';scrollTo(0,0);
+  addEventListener('load',()=>setTimeout(()=>{if(scrollY)scrollTo(0,0)},0),{once:true})}}catch(e){}
 /* ============ STORAGE (safe) ============ */
 const store={
   get(k,d){try{const v=localStorage.getItem('goat:'+k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -328,7 +332,7 @@ function urlMaps(){
   (window.GOAT_DECKS||[]).forEach(d=>{const x=slugify(d.name);M.deck.set(d.name,x);M.deckBack.set(x,d.name)});
   return URLMAPS=M;
 }
-const PAGEKEYS=['home','course','flashcards','glossary','rules','simulator','cards','decks','builder','opponents','staples','library','banlist','rulings','errata','duel'];
+const PAGEKEYS=['home','course','flashcards','glossary','rules','simulator','cards','decks','builder','buy','opponents','staples','library','banlist','rulings','errata','duel'];
 function isRouteKey(k){return PAGEKEYS.includes(k)||/^(lesson|deck|opponents|rules|card)-./.test(k)}
 function keyToPath(k){
   const M=urlMaps();
@@ -365,7 +369,7 @@ const OWN_LINK=/^https?:\/\/(?:[a-z0-9-]+\.)*learnretro\.com(?:[\/?#]|$)|^https?
 // after every render, a link to another site becomes plain text, so sources stay credited by name. Our own sites and
 // social profiles keep their links.
 function linkify(root){root.querySelectorAll('a[href^="#"]').forEach(a=>{const k=a.getAttribute('href').slice(1);if(isRouteKey(k)){a.dataset.k=k;a.setAttribute('href',keyToPath(k))}});
-  root.querySelectorAll('a[href^="http"]').forEach(a=>{if(OWN_LINK.test(a.getAttribute('href')))return;const s=document.createElement('span');s.className=a.className;s.innerHTML=a.innerHTML.replace(/\s*↗\s*$/,'');a.replaceWith(s)})}
+  root.querySelectorAll('a[href^="http"]').forEach(a=>{if(OWN_LINK.test(a.getAttribute('href'))||a.hasAttribute('data-out'))return;const s=document.createElement('span');s.className=a.className;s.innerHTML=a.innerHTML.replace(/\s*↗\s*$/,'');a.replaceWith(s)})}
 document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const a=e.target.closest('a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||a.closest('[data-rid],[data-card]'))return;
@@ -391,6 +395,7 @@ const PAGEMETA={home:['Learn Goat Format: Yu-Gi-Oh! as It Was in 2005','A free c
   simulator:['Goat Practice Board','Set up any field and try plays with real Goat format cards.'],
   cards:['Goat Format Card Search: All Legal Cards','Search every Goat-legal Yu-Gi-Oh! card with its text and banlist status.'],
   decks:['Goat Format Deck Lists','Goat format deck lists, from the top decks to the most played.'],
+  buy:['Build & Buy: Order Any Goat Deck on TCGplayer','Pick any Goat deck or build your own, choose a budget, tournament or original 2005 build, and send the whole list to your TCGplayer cart in one tap.'],
   builder:['Goat Format Deck Builder','Build a Goat deck, check it against the April 2005 banlist and export it.'],
   opponents:['Know Your Opponent: Goat Format Matchups','Every Goat deck at a glance: how to spot it, what it wants and how to beat it, plus the matchup chart.'],
   staples:['Goat Format Staples','The cards most Goat decks play.'],
@@ -410,7 +415,7 @@ function pageMeta(h){
   const m=PAGEMETA[h]||PAGEMETA.home;setMeta(h==='home'?m[0]+T:m[0]+T,m[1],PAGEMETA[h]?h:'home');
 }
 function route(){
-  closeModal();
+  closeModal();app.classList.remove('dkwide');
   const h=curKey();
   document.querySelectorAll('#nav > a').forEach(a=>a.classList.toggle('on',h===a.dataset.v));
   document.querySelectorAll('.ndrop-btn').forEach(b=>b.classList.toggle('on',b.dataset.group.split(' ').some(t=>h.startsWith(t))));
@@ -425,6 +430,7 @@ function route(){
   else if(h.startsWith('deck-'))renderDeck(decodeURIComponent(h.slice(5)));
   else if(h.startsWith('card-'))renderCardPage(h.slice(5));
   else if(h==='builder')renderBuilder();
+  else if(h==='buy')renderBuy();
   else if(h==='opponents'||h.startsWith('opponents-'))renderOpponents(h.slice(10));
   else if(h==='staples')renderStaples();
   else if(h==='library')renderLibrary();
@@ -788,6 +794,9 @@ function bigCard(cd){
     <div class="tx">${tl}<p>${esc(cd.text)}</p>${ad}</div></div>`;
 }
 /* Real card view: art, Edison text, rulings, banlist. lessonCard adds the course's plain-English summary. */
+// TCGplayer's search for a card, every print with its price (Zack, 2026-12-01). An outside link on purpose: data-out keeps
+// linkify() from turning it into text. A few names are spelled differently there (TCGNAME, Edison's Build & buy).
+const tcgSearchURL=n=>'https://www.tcgplayer.com/search/yugioh/product?productLineName=yugioh&view=grid&q='+encodeURIComponent((typeof TCGNAME!=='undefined'&&TCGNAME[n])||n);
 function cardViewHTML(r,lessonCard,page){
   const ban=r.b?{F:'Forbidden',L:'Limited (1 copy)',S:'Semi-Limited (2 copies)'}[r.b]:'Unlimited (3 copies)';
   const edison=r.ps||r.tx;const differs=r.ps&&r.tx&&r.ps.replace(/\s/g,'')!==r.tx.replace(/\s/g,'');
@@ -807,6 +816,7 @@ function cardViewHTML(r,lessonCard,page){
       ${r.rb?`<details><summary>General rulings</summary><div class="rul">${esc(r.rb)}</div></details>`:''}
       <div class="links">
         ${r.k==='token'?'':`<button class="btn small primary" id="cv-add">+ Add to my deck${inDeck?` (${inDeck} in it)`:''}</button>`}
+        ${r.k==='token'?'':`<a class="btn small" href="${tcgSearchURL(r.n)}" target="_blank" rel="noopener" data-out>View on TCGplayer ↗</a>`}
         ${page||r.k==='token'?'':`<a class="btn small" href="#card-${r.id}" data-close>Card page</a>`}
       </div>
       <p class="note" id="cv-msg" style="margin:6px 0 0"></p>
@@ -949,31 +959,147 @@ function grouped(ids){
 }
 function renderDecks(){
   if(!DECKS.length){app.innerHTML=noData();return}
-  app.innerHTML=`<h1 style="font-size:32px;margin-bottom:4px">All Decks</h1>
+  app.innerHTML=wkShell(gtGroups(),'decks',`<h1 style="font-size:32px;margin-bottom:4px">All Decks</h1>
   <p class="note" style="margin:0;max-width:700px">The top Goat decks and the most played ones, each credited to where it comes from. Open one to see the list, draw a test hand, or copy it into the Deck Builder.</p>
   ${TIERS.map(([tag,title,blurb])=>{const ds=DECKS.filter(d=>d.tier===tag);if(!ds.length)return '';
     return `<section class="level-block"><div class="level-head"><h2>${title}</h2><p>${blurb}</p></div><div class="deckgrid">${ds.map(d=>{const cv=coverCard(d);
       return `<a class="deckcard" href="#deck-${encodeURIComponent(d.name)}"><span class="cover" style="background-image:url('${cv?artURL(cv):''}')"></span>${esc(d.name)}<small>${d.main.length} main${d.extra.length?` · ${d.extra.length} fusion`:''}${d.side.length?` · ${d.side.length} side`:''}</small></a>`}).join('')}</div></section>`}).join('')}
-  ${srcNote()}`;
+  `)+srcNote();
+  wkWire();
 }
+/* Deck lists in rows of 10, like the game's Deck Builder (Zack, 2026-12-03: "you can actually see all the cards... they need to
+   be in rows of 10. This is across all decks, across all sites"). Every copy is its own card (no x2/x3), copies sit next to each
+   other, Monsters then Spells then Traps, with the running count at the left of each row. Tap a card to read it. */
+// Banlist marks from the game's Deck Builder (Zack, 2026-12-03: "use the same ones that are on the actual games deck builder"):
+// Forbidden a red no-entry circle, Limited an orange lock with 1, Semi-Limited a blue lock with 2
+const LIMNAME={F:'Forbidden',L:'Limited',S:'Semi-Limited'};
+const IC_BAN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>',IC_LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+const limTag=b=>`<span class="lim ${b}" title="${LIMNAME[b]||''}" aria-label="${LIMNAME[b]||''}">${b==='F'?IC_BAN:IC_LOCK+`<b>${b==='L'?1:2}</b>`}</span>`;
+function deckRows(ids){const a=grouped(ids).flatMap(x=>Array(x.n).fill(x.r));let h='';
+  for(let r=0;r*10<a.length;r++){h+=`<span class="rn">${Math.min((r+1)*10,a.length)}</span>`;
+    for(let i=r*10;i<r*10+10;i++){const c=a[i];h+=c?`<button type="button" class="d10c" data-rid="${c.id}" aria-label="${esc(c.n)}"><img loading="lazy" src="${artURL(c)}" alt="">${c.b?limTag(c.b):''}</button>`:'<span></span>'}}
+  return `<div class="r10">${h}</div>`}
+function deckView(main,extra,side,xl){
+  const g=grouped(main),n=f=>g.filter(x=>f(x.r)).reduce((s,x)=>s+x.n,0);
+  const sec=(t,ids,sub)=>ids.length?`<section class="d10sec"><div class="d10h"><h2>${t} · ${ids.length}</h2>${sub?`<span>${sub}</span>`:''}</div>${deckRows(ids)}</section>`:'';
+  return sec('Main Deck',main,`${n(isMonR)} Monsters · ${n(r=>r.k==='spell')} Spells · ${n(r=>r.k==='trap')} Traps`)+sec(xl||'Extra Deck',extra)+sec('Side Deck',side)}
+// Build & buy button on deck pages: off until Build & buy goes live (Zack, 2026-12-03)
+const DECK_BUY=false;
+/* Decks pages, wiki style (Zack, 2026-12-03: "a left navigation wiki style... in order by category", then "Yeah, I like this"):
+   every Decks page has a list of all decks down the left, grouped in order, and a deck page shows the whole deck beside it (Main
+   Deck in rows of 10, Extra and Side Deck one full row each, sized to the window) with a framed card viewer on the right that
+   fills in when you hover or click a card. Phones fold the list into a "Browse all decks" button and open cards full screen. */
+const DK_INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+function dkFlat(ids){return grouped(ids).flatMap(x=>Array(x.n).fill(x.r))}
+function dkCard(r){return `<button type="button" class="d10c" data-dk="${r.id}" aria-label="${esc(r.n)}"><img loading="lazy" src="${artURL(r)}" alt="">${r.b?limTag(r.b):''}</button>`}
+function dkViewer(r){if(!r)return '';const t=esc(r.ps||r.tx||'').replace(/\n/g,'<br>');
+  return `<div class="dkcv"><img src="${artURL(r)}" alt=""><div><b>${esc(r.n)}</b>${r.b?`<span class="dkcvl">${limTag(r.b)}${LIMNAME[r.b]}</span>`:''}<p>${t}</p></div></div>`}
+const DK_EMPTY='<div class="dkempty"><span class="dkslot"></span><p>Hover over or click a card to read it here</p></div>';
+// the list on the left: groups [[title,[{name,key,poster}]]], the current page's key highlighted
+function wkNav(groups,cur){
+  return `<nav class="wk-nav" aria-label="All decks"><a class="wk-home${cur==='decks'?' on':''}" href="#decks">Decks home</a>
+    <input type="search" class="wk-find" placeholder="Find a deck" aria-label="Find a deck">
+    ${groups.map(([t,ds],gi)=>ds.length?`<details ${ds.some(d=>d.key===cur)?'open':''}><summary>${esc(t)}<small>${ds.length}</small></summary><ul>${ds.map(d=>{const r=BYID.get(d.poster);
+      return `<li><a href="#${d.key}"${d.key===cur?' class="on" aria-current="page"':''}><i${r?` style="background-image:url('${new URL(artURL(r),document.baseURI).href}')"`:''}></i><span>${esc(d.name)}</span></a></li>`}).join('')}</ul></details>`:'').join('')}
+    <p class="wk-none" hidden>No decks match.</p></nav>`}
+// right: a third column (the card viewer on deck pages), laid out like the game's Deck Builder: two equal side columns and
+// the deck in a fixed-width middle (Zack, 2026-12-03: "2 slivers on both sides that are the same size, and then the middle is main deck")
+function wkShell(groups,cur,main,right,top){
+  app.classList.add('dkwide');
+  return `<div class="wk${right!=null?' wk3':''}"><div class="wk-side">${wkNav(groups,cur)}</div>${top?`<div class="wk-top"><button type="button" class="wk-bar" aria-expanded="false">Browse all decks <b aria-hidden="true">▾</b></button>${top}</div>`:''}<div class="wk-main">${top?'':'<button type="button" class="wk-bar" aria-expanded="false">Browse all decks <b aria-hidden="true">▾</b></button>'}${main}</div>${right!=null?`<aside class="wk-right dkview" aria-label="Card viewer">${right}</aside>`:''}</div>`}
+let WKSCROLL=0;const WKOPEN=new Set;
+function wkWire(){
+  const wk=app.querySelector('.wk');if(!wk)return;
+  const f=wk.querySelector('.wk-find'),none=wk.querySelector('.wk-none');
+  f.oninput=()=>{const q=f.value.trim().toLowerCase();let n=0;
+    wk.querySelectorAll('.wk-nav details').forEach(dt=>{let k=0;dt.querySelectorAll('li').forEach(li=>{const ok=!q||li.textContent.toLowerCase().includes(q);li.hidden=!ok;if(ok)k++});dt.hidden=!k;if(q&&k)dt.open=true;n+=k});
+    none.hidden=n>0};
+  const bar=wk.querySelector('.wk-bar');bar.onclick=()=>{const o=!wk.classList.contains('wkopen');wk.classList.toggle('wkopen',o);bar.setAttribute('aria-expanded',String(o))};
+  wk.querySelectorAll('.wk-nav a').forEach(a=>a.addEventListener('click',()=>wk.classList.remove('wkopen')));
+  // the list never jumps: it keeps its scroll position and open groups from page to page, whichever deck you open
+  // (Zack, 2026-12-03: "the whole menu on the left side needs to have consistent behavior")
+  const nav=wk.querySelector('.wk-nav');nav.scrollTop=WKSCROLL;nav.addEventListener('scroll',()=>{WKSCROLL=nav.scrollTop},{passive:true});
+  nav.querySelectorAll('details').forEach(dt=>{const t=dt.querySelector('summary').firstChild.textContent.trim();if(WKOPEN.has(t))dt.open=true;
+    dt.addEventListener('toggle',()=>{if(dt.open)WKOPEN.add(t);else WKOPEN.delete(t)})});
+}
+// o: {groups, cur, title, tag, bar (html after the title), acts, main, extra, side, xl, side2 (html under the viewer), body (html in place of the deck), credit}
+function deckPage(o){
+  const main=dkFlat(o.main),extra=dkFlat(o.extra||[]),side=dkFlat(o.side||[]);
+  const g=grouped(o.main),n=f=>g.filter(x=>f(x.r)).reduce((s,x)=>s+x.n,0);
+  const rows=a=>{let h='';for(let i=0;i<a.length;i+=10)h+=`<div class="dkr dk10">${a.slice(i,i+10).map(dkCard).join('')}</div>`;return h};
+  const blk=(t,a,sub,one)=>a.length||one?`<div class="dkblk"><div class="dklbl"><b>${t} ${a.length}</b>${sub?'<span>'+sub+'</span>':''}</div>${one?`<div class="dkr dk15${a.length?'':' dkempty1'}" style="--n:${Math.max(15,a.length)}">${a.map(dkCard).join('')}</div>`:rows(a)}</div>`:'';
+  const deck=o.body||`<div class="dkfx">${blk('Main Deck',main,`${n(isMonR)} monsters · ${n(r=>r.k==='spell')} spells · ${n(r=>r.k==='trap')} traps`)}${blk(o.xl||'Extra Deck',extra,'',1)}${blk('Side Deck',side,'',1)}</div>`;
+  const right=`<div class="dkframe" aria-live="polite">${DK_EMPTY}</div>${o.side2||''}${o.credit||''}${(o.src||'<p class="srcnote">Card text and images are © Konami.</p>').replace('class="srcnote"','class="srcnote dksrc"')}`;
+  app.innerHTML=wkShell(o.groups,o.cur,`<div class="dkp">${deck}</div>`,right,`<div class="dkp"><div class="dkbar"><h1>${esc(o.title)}</h1>${o.tag||''}${o.bar||''}<div class="dkacts">${o.acts}</div></div></div>`);
+  wkWire();
+  const frame=app.querySelector('.dkframe'),wide=()=>frame&&frame.offsetParent!==null;
+  // hovering previews a card; clicking locks it in the viewer until another card is clicked, and clicking it again unlocks
+  // (Zack, 2026-12-03: "clicking a card... needs to lock it into the frame on the right")
+  let lock=null;
+  app.querySelectorAll('.dkfx .d10c,.tdcn[data-dk]').forEach(b=>{const r=BYID.get(+b.dataset.dk);
+    const show=()=>{if(wide()&&r)frame.innerHTML=dkViewer(r)};
+    const peek=()=>{if(!lock)show()};
+    b.addEventListener('mouseenter',peek);b.addEventListener('focus',peek);
+    b.addEventListener('click',()=>{if(!wide()){showReal(b.dataset.dk);return}
+      app.querySelectorAll('.d10c.dklock').forEach(x=>x.classList.remove('dklock'));
+      if(lock===b){lock=null;b.setAttribute('aria-pressed','false');return}
+      if(lock)lock.setAttribute('aria-pressed','false');
+      lock=b;b.classList.add('dklock');b.setAttribute('aria-pressed','true');show()})});
+  dkFit();requestAnimationFrame(dkFit);document.fonts&&document.fonts.ready.then(dkFit);setTimeout(dkFit,400);setTimeout(dkFit,1200);
+}
+// size the cards so the whole deck fits beside the list and the viewer: Main Deck 10 across, Extra and Side 15 across at the same width
+// Main Deck, Extra Deck and Side Deck all on one screen (Zack, 2026-12-03: "all of the cards need to be visible on one screen"):
+// cards size to the window height (86 px at most), and the middle column narrows with them so both side columns stay equal
+function dkFit(){
+  const fx=app.querySelector('.dkfx'),wk=app.querySelector('.wk');if(!wk||!wk.classList.contains('wk3'))return;
+  const phone=innerWidth<861,G=phone?3:4;
+  const three=wk.classList.contains('wk3')&&matchMedia('(min-width:1341px)').matches;
+  const cs=getComputedStyle(app),inner=app.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  // the deck list is a narrow fixed column, the viewer at least 300 px; the deck takes the rest
+  const maxMid=three?inner-210-300-36:app.querySelector('.wk-main').clientWidth;
+  const set=w=>{fx.style.setProperty('--w',w+'px');fx.style.setProperty('--w2',Math.max(8,(10*w+9*G-14*G)/15)+'px');wk.style.setProperty('--dw',(10*w+9*G)+'px')};
+  // three panes: the whole thing is one screen tall, locked in place (Zack, 2026-12-03: "all this needs to be locked in place")
+  wk.classList.toggle('wklock',three);
+  if(three){const top=wk.getBoundingClientRect().top+scrollY;wk.style.setProperty('--wkh',Math.max(420,innerHeight-top-12)+'px')}
+  if(!fx){wk.style.setProperty('--dw',Math.max(560,maxMid)+'px');return}
+  fx.style.setProperty('--g',G+'px');
+  // locked layout: the deck pane takes all the width between the list and the narrow viewer; cards fit its real width
+  const avW=three?inner-210-280-2*16-2:maxMid;
+  let w=Math.max(20,Math.min(112,Math.floor((avW-9*G)/10)));set(w);
+  if(phone)return;
+  // measured from the top of the page, so it fits the same whatever the scroll position
+  const bottom=()=>fx.getBoundingClientRect().bottom+scrollY;
+  const limit=three?wk.getBoundingClientRect().bottom+scrollY-2:innerHeight-8;
+  while(w>30&&bottom()>limit){w--;set(w)}
+  // The three panes are the SAME size on every deck (Zack, 2026-12-03): they are sized from a fixed reference, a 40-card
+  // Main Deck (4 rows) plus a 15-card Extra and Side Deck row. A deck with more rows only shrinks its own cards to fit
+  // inside that same middle pane; the panes never move.
+  if(three){
+    const row=fx.querySelector('.dk10'),r=row?row.getBoundingClientRect().height/w:1.46;
+    const mainRows=fx.querySelectorAll('.dk10').length,oneRows=fx.querySelectorAll('.dk15').length,w2=(10*w-5*G)/15;
+    const over=fx.getBoundingClientRect().height-mainRows*(r*w+G)-oneRows*(r*w2+G);
+    const avail=limit-(fx.getBoundingClientRect().top+scrollY);
+    const wRef=Math.max(30,Math.min(112,Math.floor((avW-9*G)/10),Math.floor((avail-over-6*G+r*2*G/3)/(r*16/3))));
+    const dw=10*wRef+9*G,left=Math.max(0,inner-dw-2*16);
+    wk.style.setProperty('--dw',dw+'px');
+    wk.style.setProperty('--lw',Math.max(210,Math.floor(left*210/490))+'px');wk.style.setProperty('--rw',Math.max(280,Math.floor(left*280/490))+'px');
+    if(w>wRef){w=wRef;fx.style.setProperty('--w',w+'px');fx.style.setProperty('--w2',Math.max(8,(10*w+9*G-14*G)/15)+'px')}
+  }
+}
+let DKFT=0;const dkRefit=()=>{clearTimeout(DKFT);DKFT=setTimeout(dkFit,80)};addEventListener('resize',dkRefit);addEventListener('load',dkRefit);
+// re-measure when anything above the deck changes height after it's drawn (the site banner, fonts, the header)
+if(window.ResizeObserver){const ro=new ResizeObserver(dkRefit);addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header');if(h)ro.observe(h);document.querySelectorAll('.lrhead,#lr-announce').forEach(e=>ro.observe(e));new MutationObserver(dkRefit).observe(document.body,{childList:true})});}
+const dkActs=()=>`<button class="btn small primary" id="dopen">Open in Deck Builder</button><button class="btn small" id="dhand">Test hand</button><button class="btn small" id="dydk">.ydk</button>${DECK_BUY?'<button class="btn small" id="dbuy">Build &amp; buy</button>':''}`;
+function dkWire(o){document.getElementById('dopen').onclick=()=>{loadIntoBuilder(o);go('builder')};document.getElementById('dhand').onclick=()=>testHand(o.main);
+  document.getElementById('dydk').onclick=()=>downloadText(o.name+'.ydk',toYDK(o));if(DECK_BUY)document.getElementById('dbuy').onclick=()=>{buyLoad([...o.main,...o.extra],o.name);go('buy')}}
+// the list on the left of every Goat Decks page, by tier
+function gtGroups(){return TIERS.map(([tag,title])=>[title,DECKS.filter(d=>d.tier===tag).map(d=>({name:d.name,key:'deck-'+encodeURIComponent(d.name),poster:(coverCard(d)||{}).id}))])}
 function renderDeck(name){
   const d=DECKS.find(x=>x.name===name);if(!d){renderDecks();return}
-  const g=grouped(d.main);const part=f=>g.filter(x=>f(x.r));const cnt=a=>a.reduce((s,x)=>s+x.n,0);
-  const mons=part(isMonR),sp=part(r=>r.k==='spell'),tr=part(r=>r.k==='trap');
-  const grid=a=>`<div class="cthumbs sm">${a.map(x=>thumb(x.r,'',x.n)).join('')}</div>`;
-  const tier=TIERS.find(t=>t[0]===d.tier);
-  app.innerHTML=`<div class="crumbs"><a href="#decks">All Decks</a> · ${tier?tier[1]:''}</div>
-  <div class="dhead"><h1 style="font-size:32px">${esc(d.name)}</h1><div class="frow">
-    <button class="btn small primary" id="dopen">Open in Deck Builder</button><button class="btn small" id="dhand">Test hand</button><button class="btn small" id="dydk">Download .ydk</button></div></div>
-  <section class="dsec"><h2>Main Deck (${d.main.length})</h2>
-    <h3>Monsters (${cnt(mons)})</h3>${grid(mons)}<h3>Spells (${cnt(sp)})</h3>${grid(sp)}<h3>Traps (${cnt(tr)})</h3>${grid(tr)}</section>
-  ${d.extra.length?`<section class="dsec"><h2>Fusion Deck (${d.extra.length})</h2>${grid(grouped(d.extra))}</section>`:''}
-  ${d.side.length?`<section class="dsec"><h2>Side Deck (${d.side.length})</h2>${grid(grouped(d.side))}</section>`:''}
-  <p class="srcnote">List: ${esc(d.by||'')}. From <a href="${esc(d.src||'')}" target="_blank" rel="noopener">${esc((d.src||'').replace(/^https:\/\/(www\.)?/,''))}</a>.${d.note?' '+esc(d.note):''}${d.tier==='T'?'':' Tiers follow goatformat.com\u2019s 2020 tier list.'}</p>
-  ${srcNote()}`;
-  document.getElementById('dopen').onclick=()=>{loadIntoBuilder({name:d.name,main:[...d.main],extra:[...d.extra],side:[...d.side]});go('builder')};
-  document.getElementById('dhand').onclick=()=>testHand(d.main);
-  document.getElementById('dydk').onclick=()=>downloadText(d.name+'.ydk',toYDK(d));
+  const o={name:d.name,main:[...d.main],extra:[...d.extra],side:[...d.side]},tier=TIERS.find(t=>t[0]===d.tier);
+  const about=`<div class="dkk">About this list</div><p class="dknote">${esc(d.by||'')}${d.src?`. From <a href="${esc(d.src)}" target="_blank" rel="noopener">${esc(d.src.replace(/^https:\/\/(www\.)?/,''))}</a>`:''}.${d.note?' '+esc(d.note):''}${d.tier==='T'?'':' Tiers follow goatformat.com’s 2020 tier list.'}</p>`;
+  deckPage({groups:gtGroups(),cur:'deck-'+encodeURIComponent(d.name),title:d.name,tag:tier?`<span class="dktier">${esc(tier[1])}</span>`:'',acts:dkActs(),main:d.main,extra:d.extra,side:d.side,xl:'Fusion Deck',side2:about});
+  dkWire(o);
 }
 function testHand(main){
   if(main.length<6){openModal(`<button class="closex" data-close aria-label="Close">×</button><h3>Test hand</h3><p>Add at least 6 cards to the Main Deck first.</p>`);return}
@@ -1326,6 +1452,380 @@ function importDeck(){
     };
   });
 }
+
+/* Build & buy, ported from Edison's js/app.js (Zack, 2026-12-02: "need to make sure we have this for goat decks too"). Keep the two in step. */
+/* ============ BUY A DECK (Zack, 2026-12-01: "this is amazing... like the layout of B, but also like the visuals of the
+   budget/tournament/collector, lets blend the two... add a way they can search a card") ============
+ Build a list (from a prebuilt or saved deck, or card by card), pick a build, and one button opens TCGplayer's Mass Entry
+ with the whole list filled in; its Add to Cart puts every card in the cart at once (tested 2026-12-01). TCGplayer picks
+ sellers and prices; the buyer ticks printing and condition there. Collector adds each card's first booster set in
+ brackets ("1 Black Rose Dragon [CSOC]", data/sets.js from build/build_sets.py), which TCGplayer matches to that set.
+ This page is the one planned exception to "no links off the site": the button opens TCGplayer on purpose. */
+// data/sets.js (240 KB) and data/prices.js (100 KB) load only when this page opens; data/prints/<id % 64>.json when a
+// card's print menu opens.
+const buySets=()=>window.GOAT_SETS||{};
+function buyLoadSets(){for(const [id,src,have] of [['setsjs','data/sets.js?v=3',window.GOAT_SETS],['pricesjs','data/prices.js?v=11',window.GOAT_PRICES]]){if(have||document.getElementById(id))continue;const sc=document.createElement('script');sc.id=id;sc.src=src;sc.onload=()=>{if(curKey()==='buy')renderBuy()};document.head.appendChild(sc)}}
+// Estimated prices (data/prices.js, build/build_prices.py from tcgcsv.com's daily TCGplayer export): [budget, tournament, collector?].
+const buyPrice=(id,tier)=>{const P=(window.GOAT_PRICES||{}).p||{};const a=P[id];if(!a)return null;return tier==='budget'?a[0]:tier==='collector'?(a[2]!=null?a[2]:a[1]):a[1]};
+// A print the buyer picked for one card (Zack, 2026-12-01: "change the rarity... of each card individually... the build tile just
+// acts as a baseline"): [TCGplayer product name, set code, set name, rarity, unlimited, 1st edition, lowest listing].
+const prPrice=(pr,tier)=>{const m=[pr[4],pr[5]].filter(x=>x!=null);const best=m.length?Math.min(...m):pr[6];
+  // A print's old market price can sit far under its cheapest copy for sale (Heavy Storm: $0.10 market, $3 lowest), so
+  // Tournament never goes under the cheapest copy for sale.
+  // Budget leaves out Heavily Played and Damaged copies (Zack, 2026-12-02). The price data has no condition split, so Budget
+  // is halfway between the cheapest copy (often HP or Damaged) and the market price: a real Blackwing cart with NM, LP and
+  // MP ticked came to $96.60 after Optimize; halfway gave $93.50, the cheapest copy $77.31.
+  return tier==='budget'?(pr[6]!=null&&best!=null?(pr[6]+best)/2:(pr[6]??best)):tier==='collector'?(pr[5]??pr[4]??pr[6]):(best!=null&&pr[6]!=null?Math.max(best,pr[6]):best??pr[6])};
+// "Best price, any print" sends the print our price comes from, by its set code (Zack, 2026-12-01: "the price/qty on our deck
+// list page hits their cart at the same price or close"): a name alone let TCGplayer fill Blackwing Armed Wing with a $95 print
+// when commons were $0.30. Budget and Tournament each pick their own cheapest print; Collector keeps the original set.
+const PRINTSD={};
+// Rarity tiers, flashiest first (Zack, 2026-12-02: Tournament is "the highest rarity that is on TCG Player, but at the lowest
+// price"; Budget is the low rarities: commons, rares, supers). The Tournament cap is the player's ("maybe the default is $10
+// cap, but maybe they want to do 20 or 30"): each card gets its flashiest modern print at or under it.
+const RTIER=[/Starlight/,/Ghost/,/Quarter Century/,/Platinum Secret/,/Prismatic (Secret|Ultimate|Collector)/,/Pharaoh/,/Secret/,/Ultimate/,/Gold/,/Ultra/];
+const rtier=r=>{const i=RTIER.findIndex(x=>x.test(r||''));return i<0?99:i};
+const HIRAR=/Ultra|Secret|Ultimate|Gold|Ghost|Starlight|Platinum|Collector|Pharaoh/i;
+const CAPS=[5,10,15,20,25,30,0];
+// Fine-tune (Zack, 2026-12-02, step 3 of Build & buy): the buyer's rarity picks, per build. A print counts when its rarity
+// is in a ticked group; a card with no print in them falls back to the old pick.
+const RGROUPS=[['common','Common','#d9d4cc'],['rare','Rare','linear-gradient(135deg,#ecebef,#b9bcc7)'],['super','Super Rare','linear-gradient(135deg,#9fd0ff,#e6f3ff,#7fb6ef)'],['ultra','Ultra Rare','linear-gradient(135deg,#f6d77a,#fff3c4,#d9a93a)'],
+  ['secret','Secret Rare','linear-gradient(135deg,#ffb3c7,#b3f0ff,#d6b3ff,#fff2a8)'],['qc','Quarter Century Secret Rare','linear-gradient(135deg,#c9a24a,#fff,#c0c0c8)'],['star','Starlight Rare','linear-gradient(135deg,#fff,#b3e5ff,#ffc2f0,#fff7b3,#fff)'],['foil','Other foils','linear-gradient(135deg,#d6d6d6,#fff,#c4c4c4)']];
+const rgroup=r=>{r=r||'';return /Quarter Century/.test(r)?'qc':/Starlight/.test(r)?'star':/Secret/.test(r)?'secret':/Ultra/.test(r)?'ultra':/^Super Rare$/.test(r)?'super':/^Rare$/.test(r)?'rare':/^Common$|Short Print|Technology Common/.test(r)?'common':'foil'};
+// how flashy a print is, lower is flashier: the high-rarity tiers, then Super, Rare, the rest
+const lrank=r=>{const t=rtier(r);return t<99?t:/Super/.test(r||'')?10:/^Rare$/.test(r||'')?11:12};
+const YEAR=2005;
+const RORDER=['star','qc','secret','ultra','foil','super','rare','common'];
+// Budget keeps every rarity on (Zack, 2026-12-02: "all rarities can be there"): it takes the cheapest copy anyway
+const RDEF={budget:RGROUPS.map(g=>g[0]),tournament:['ultra','secret','qc','star','foil'],collector:RGROUPS.map(g=>g[0])};
+const CONDS=[['NM','Near Mint'],['LP','Lightly Played'],['MP','Moderately Played'],['HP','Heavily Played'],['DMG','Damaged']];
+const CDEF={budget:['LP','MP'],tournament:['NM'],collector:['NM']};
+const rarOf=t=>{const a=BUY.rar&&BUY.rar[t];return Array.isArray(a)&&a.length?a:RDEF[t]};
+const condOf=t=>{const a=BUY.cond&&BUY.cond[t];return Array.isArray(a)&&a.length?a:CDEF[t]};
+const defPrint=(id,tier)=>{const b=PRINTSD[id%64];const rows=b&&b[id];if(!rows||!rows.length)return null;
+  const ok=new Set(rarOf(tier)),allow=pr=>ok.has(rgroup(pr[3]));
+  const cand=rows.filter(pr=>pr[1]&&prPrice(pr,tier)!=null),cheap=(a,b)=>prPrice(a,tier)-prPrice(b,tier),first=(xs,f)=>xs.slice().sort(f)[0]||null;
+  const s=buySets()[id],orig=s?String(s[0]).toUpperCase():null;
+  // Collector: TCGplayer's own product in the card's original set (its spelling can differ: "Big Shield Guardna"); none = any print
+  // Collector has two kinds (Zack, 2026-12-02: "some high rarities that aren't original print and first edition... separate"):
+  // Original 1st Edition (the original set's print) or Rarest prints (the flashiest print from any set, Starlight, Quarter
+  // Century and the like, up to the Collector cap)
+  if(tier==='collector'){if(BUY.cmode==='rare'){const ok2=cand.filter(allow),cc=BUY.ccap;return first(ok2.filter(pr=>!cc||prPrice(pr,tier)<=cc),(a,b)=>lrank(a[3])-lrank(b[3])||cheap(a,b))||first(ok2,cheap)||first(cand,cheap)}
+    if(!orig)return null;const o=cand.filter(pr=>pr[1]===orig);return first(o.filter(allow),cheap)||first(o,cheap)}
+  // Budget: the cheapest print, usually a common or a mass reprint. Tournament: the highest rarity under the cap, leaving out the card's original
+  // set (that's Collector); nothing under the cap = the cheapest high rarity; none at all = the cheapest print.
+  if(tier==='budget')return first(cand.filter(allow),cheap)||first(cand,cheap);
+  const cap=BUY.cap,modern=cand.filter(pr=>pr[1]!==orig&&allow(pr));
+  return first(modern.filter(pr=>!cap||prPrice(pr,tier)<=cap),(a,b)=>lrank(a[3])-lrank(b[3])||cheap(a,b))||first(modern,cheap)||first(cand,cheap)};
+// The deck max (Zack, 2026-12-02: "Is there a way they can do a max budget?"): every card starts at its cheapest print in the
+// ticked rarities, then the cheapest step up in flashiness is bought, over and over, until the next one would pass the max. A
+// card never goes past its normal pick (the cap still holds). Tournament and Collector only.
+function ftLadders(tier){
+  const act=buyActive(tier);const key=[tier,BUY.cap,BUY.cmode,BUY.ccap,rarOf(tier).join(),act.map(x=>x.it.id+'x'+x.it.n+(x.it.pr?'p':'')).join(','),Object.keys(PRINTSD).length].join('|');
+  if(ftLadders.k===key)return ftLadders.v;
+  const ok=new Set(rarOf(tier)),allow=pr=>ok.has(rgroup(pr[3])),out=[];
+  for(const {it} of act){
+    if(it.pr||!buyOK(it.id)){const p=it.pr?condPrice(it.pr,tier):null;out.push({it,steps:[{pr:it.pr||null,p:p==null?0:p}]});continue}
+    const top=defPrint(it.id,tier),b=PRINTSD[it.id%64],rows=(b&&b[it.id])||[];
+    if(!top){const p=buyPrice(it.id,tier);out.push({it,steps:[{pr:null,p:p==null?0:p}]});continue}
+    const tp=prPrice(top,tier),cand=rows.filter(pr=>pr[1]&&prPrice(pr,tier)!=null&&allow(pr)&&prPrice(pr,tier)<=tp);
+    let floor=cand.slice().sort((a,b)=>prPrice(a,tier)-prPrice(b,tier))[0]||top;const steps=[{pr:floor,p:condPrice(floor,tier)}];
+    if(tier==='collector'&&BUY.cmode!=='rare'){if(floor!==top)steps.push({pr:top,p:condPrice(top,tier)})}
+    else{let r=lrank(floor[3]);for(let k=r-1;k>=lrank(top[3]);k--){const at=cand.filter(pr=>lrank(pr[3])===k).sort((a,b)=>prPrice(a,tier)-prPrice(b,tier))[0];if(at){steps.push({pr:at,p:condPrice(at,tier)})}}
+      if(steps[steps.length-1].pr!==top)steps.push({pr:top,p:condPrice(top,tier)})}
+    out.push({it,steps})}
+  const its=act.map(x=>x.it),shipOf=c=>buyShip(its,c),cards=f=>out.reduce((t,l)=>t+f(l)*l.it.n,0),fc=cards(l=>l.steps[0].p),tc=cards(l=>l.steps[l.steps.length-1].p);
+  const v={lines:out,shipOf,floorCards:fc,floor:fc+shipOf(fc),top:tc+shipOf(tc)};
+  ftLadders.k=key;ftLadders.v=v;return v}
+function ftPlan(tier){
+  if(!BUY.max||tier==='budget'||!BUY.items.length)return null;
+  const L=ftLadders(tier);const key=ftLadders.k+'|'+BUY.max;if(ftPlan.k===key)return ftPlan.v;
+  const cur=L.lines.map(()=>0);let cards=L.floorCards;
+  for(;;){let best=-1,bd=Infinity;L.lines.forEach((l,i)=>{if(cur[i]>=l.steps.length-1)return;const d=(l.steps[cur[i]+1].p-l.steps[cur[i]].p)*l.it.n;if(cards+d+L.shipOf(cards+d)<=BUY.max+1e-9&&d<bd){bd=d;best=i}});
+    if(best<0)break;cur[best]++;cards+=bd}
+  const total=cards+L.shipOf(cards);
+  const m=new Map;let atTop=0,n=0;L.lines.forEach((l,i)=>{const st=l.steps[cur[i]];if(st.pr)m.set(l.it.id,st.pr);n+=l.it.n;if(cur[i]===l.steps.length-1)atTop+=l.it.n});
+  const v={m,total,atTop,n,floor:L.floor,top:L.top,under:BUY.max<L.floor-1e-9};ftPlan.k=key;ftPlan.v=v;return v}
+// The print a deck row uses: the buyer's own pick, else the deck max's, else the build's
+const pickPrint=(it,tier)=>{if(it.pr)return it.pr;const pl=ftPlan(tier);if(pl&&pl.m.has(it.id))return pl.m.get(it.id);return defPrint(it.id,tier)};
+// The price we show follows the condition boxes (Zack, 2026-12-02: a Tournament cart with NM, LP and MP ticked came to $192 of
+// cards against our $235): with played copies allowed, Tournament is priced at the print's cheapest copy for sale, which is
+// what Optimize finds (that cart: $192 of cards and $7.45 shipping; this now gives $198 and $6). Budget already is; Collector stays on Near Mint.
+const playedOK=tier=>tier==='tournament'&&condOf('tournament').some(c=>c!=='NM');
+const condPrice=(pr,tier)=>playedOK(tier)?(pr[6]!=null?pr[6]:prPrice(pr,'budget')):prPrice(pr,tier);
+const itemPrice=(it,tier)=>{if(it.pr)return condPrice(it.pr,tier);const d=pickPrint(it,tier);return d?condPrice(d,tier):buyPrice(it.id,tier)};
+const buyTotal=(items,tier)=>{let t=0,miss=0;for(const it of items){const p=itemPrice(it,tier);if(p==null)miss+=it.n;else t+=p*it.n}return {t,miss}};
+// Estimated shipping (Zack, 2026-12-01: "add an estimated shipping cost to our total"): TCGplayer sellers charge about $0.99 a
+// package, and in a real optimized cart (Blackwing, Any Seller, 2026-12-01) 34 different cards came from 21 sellers ($20.88).
+// About 0.65 sellers per different card at $1.02 each, from two optimized Blackwing carts (21 and 23 packages for 34 cards)
+// Shipping by order size (Zack, 2026-12-02): about 0.65 seller packages per different card, and what a package costs depends on
+// what's in it. Sellers charge about $1 on small orders but often ship bigger ones free: two Blackwing carts of ~$4.80 a
+// package paid about $1 each (21 for $20.88); a Goat Control cart of ~$8.70 a package paid $0.34 each (22 for $7.45).
+// Pass the card total, or a build to price the cards with.
+const buyShip=(items,v)=>{const k=new Set(items.map(it=>it.id)).size;if(!k)return 0;const pk=Math.max(1,Math.round(k*0.65));
+  const val=typeof v==='number'?v:buyTotal(items,v||BUY.tier).t,avg=val/pk;return pk*(avg<5?1.02:avg<8?0.6:0.34)};
+const fmtDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const money=n=>'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const PRINTS={};
+async function buyPrints(id){const b=id%64;if(!PRINTS[b])PRINTS[b]=fetch(`data/prints/${b}.json?v=6`).then(r=>r.json()).catch(()=>({})).then(j=>(PRINTSD[b]=j));return (await PRINTS[b])[id]||[]}
+// Load the print lists for every card in the deck, then redraw once so prices and the link use them.
+function buyPrefetch(){const need=[...new Set(BUY.items.map(x=>x.id%64))].filter(b=>!PRINTS[b]);if(!need.length)return;
+  Promise.all(need.map(b=>buyPrints(b))).then(()=>{if(curKey()==='buy')renderBuy()})}
+// The list starts empty on every visit (Zack, 2026-12-01: "upon open it should be blank"); only the build choice is remembered.
+let BUY=(()=>{const st=store.get('buy',{});return {items:[],from:'',src:'',edited:false,tier:st.tier||'tournament',cap:CAPS.includes(st.cap)?st.cap:10,cmode:st.cmode==='rare'?'rare':'orig',ccap:CAPS.includes(st.ccap)?st.ccap:0,rar:st.rv===2&&st.rar||{},cond:st.cond||{},max:null,ft:false}})();
+const buysave=()=>store.set('buy',{tier:BUY.tier,cap:BUY.cap,cmode:BUY.cmode,ccap:BUY.ccap,rar:BUY.rar,rv:2,cond:BUY.cond});
+const BUYTIERS=[
+  {id:'budget',name:'Budget',tag:'Play it for less',lines:['The cheapest copy of every card, usually commons and reprints, Lightly or Moderately Played','The full Extra Deck'],
+   tip:'Tip: on TCGplayer, tick Lightly Played and Moderately Played to keep the cost down.',pick:r=>r.k==='spell'||r.k==='trap'},
+  {id:'tournament',name:'Tournament',tag:'Bling it out',lines:['The flashiest modern print of every card, up to your price cap','Near Mint, ready to sleeve'],
+   tip:'Tip: Near Mint is the usual pick for tournament play.',pick:r=>isMonR(r)&&!isExtraR(r)},
+  {id:'collector',name:'Collector',tag:'Original or rarest',lines:['The original 2005 1st Edition of every card','Or the rarest prints, like Starlight and Quarter Century (pick in Fine-tune)'],
+   tip:'Tip: on TCGplayer, tick only 1st Edition under Printing.',pick:isExtraR}];
+function buyCount(){return BUY.items.reduce((s,x)=>s+x.n,0)}
+// z: 'm' for the Main and Extra Deck, 's' for the Side Deck (Zack, 2026-12-01: "separate the side deck from the main deck").
+function buyAdd(id,n=1,z='m'){const r=BYID.get(+id);if(!r)return;const it=BUY.items.find(x=>x.id===r.id&&x.z===z);if(it)it.n=Math.min(9,it.n+n);else BUY.items.push({id:r.id,n:Math.min(9,n),pr:null,z});buysave()}
+const bkey=it=>it.z+it.id,bfind=k=>BUY.items.find(x=>bkey(x)===k);
+function buyLoad(ids,from,src){BUY.items=[];for(const id of ids)buyAdd(id);BUY.from=from;BUY.src=src||(from?'d:'+from:'');BUY.edited=false;BUY.max=null;buysave()}
+// TCGplayer spells a few names differently; one unknown line stops its whole Add to Cart. Every card in the 55 decks was
+// checked against Mass Entry on 2026-12-01 (plain and Collector); these were the only names it didn't know.
+// TCGplayer's name for a card: build_prices.py matches names TCGplayer writes differently ("A" Cell, no "(Archfiend)") and ships them in prices.js as n
+const tcgName=r=>((window.GOAT_PRICES||{}).n||{})[r.id]||TCGNAME[r.n]||r.n;
+const TCGNAME={'Stardust Dragon Assault Mode':'Stardust Dragon/Assault Mode','B. Skull Dragon (Archfiend)':'B. Skull Dragon','Flying Kamakiri 1':'Flying Kamakiri #1'};
+const KORD=r=>r.k==='spell'?2:r.k==='trap'?3:isExtraR(r)?4:1;
+const buyItems=()=>BUY.items.map(it=>({it,r:BYID.get(it.id)})).filter(x=>x.r).sort((a,b)=>KORD(a.r)-KORD(b.r)||a.r.n.localeCompare(b.r.n));
+// Budget buys only the staple Extra Deck monsters (Zack, 2026-12-02: "in the budget deck we only include the extra deck
+// staples... tournament can have the full extra deck"); "Include the full Extra Deck" turns the rest back on.
+// Goat's Extra Deck is cheap and most of it is in every deck, so Goat's Budget keeps the full Extra Deck (null = no staples-only rule)
+const BUDGETX=null;
+const buySkip=(it,r,tier)=>!!BUDGETX&&tier==='budget'&&!BUY.fullx&&it.z!=='s'&&isExtraR(r)&&!BUDGETX.has(r.n);
+const buyActive=(tier=BUY.tier)=>buyItems().filter(({it,r})=>!buySkip(it,r,tier));
+// Cards TCGplayer doesn't sell (no listing we can match, 2026-12-02: Muko, Teva...) stay off the cart: one line it can't
+// find stops the whole Add to Cart.
+const buyOK=id=>!window.GOAT_PRICES||!!(window.GOAT_PRICES.p||{})[id];
+function buyURL(){
+  const col=BUY.tier==='collector';
+  // A picked print goes in by TCGplayer's own product name and set code ("1 Black Rose Dragon (Ghost Rare) [CSOC]", tested).
+  // The same card in the Main and Side Deck goes in as one line.
+  const m=new Map;for(const {it,r} of buyActive()){if(!buyOK(r.id))continue;const dp=pickPrint(it,BUY.tier);const t=dp?`${dp[0]} [${dp[1]}]`:tcgName(r);m.set(t,(m.get(t)||0)+it.n)}
+  return 'https://www.tcgplayer.com/massentry?productline=YuGiOh&c='+[...m].map(([t,n])=>encodeURIComponent(`${n} ${t}`)).join('||');
+}
+// The deck picker (Zack, 2026-12-01: mock-up A): our own list, so the price sits in its own column on phones and desktops
+// alike (a native dropdown crams it into the name). Your saved decks first, then each tier.
+// The cheapest build of a deck with estimated shipping, the same total as the Budget tile (Zack, 2026-12-02)
+function deckLow(d){if(!window.GOAT_PRICES||!d)return null;let t=0;const ids=[...d.main,...(BUDGETX?d.extra.filter(id=>{const r=BYID.get(id);return r&&BUDGETX.has(r.n)}):d.extra)];for(const id of ids){const p=buyPrice(id,'budget');if(p!=null)t+=p}return t?t+buyShip(ids.map(id=>({id})),t):null}
+function deckPickHTML(){
+  const savedNames=Object.keys(BS.saved).sort((a,b)=>a.localeCompare(b));
+  const opt=(src,d,name)=>{const c=coverCard(d),lo=deckLow(d);return `<button type="button" role="option" class="dopt${BUY.src===src?' on':''}" data-src="${esc(src)}" aria-selected="${BUY.src===src}">
+    ${c?`<span class="artcrop dart"><img loading="lazy" src="${artURL(c)}" alt=""></span>`:'<span></span>'}<b>${esc(name)}</b><span class="dpr">${lo!=null?`${money(lo)}<small>as low as<br>shipped</small>`:''}</span></button>`};
+  const cur=BUY.src?BUY.src.slice(2):'';
+  return `<div class="dpick"><button type="button" class="dpbtn" id="dpbtn" aria-haspopup="listbox" aria-expanded="false"><span${cur?'':' class="ph"'}>${cur?esc(cur):'Pick a deck…'}</span><i aria-hidden="true">▾</i></button>
+    <div class="dpop" id="dpop" role="listbox" aria-label="Decks" hidden>
+      ${savedNames.length?`<div class="dgrp">My decks</div>${savedNames.map(x=>opt('s:'+x,BS.saved[x],x)).join('')}`:''}
+      ${TIERS.map(([tag,title])=>{const ds=DECKS.filter(d=>d.tier===tag);return ds.length?`<div class="dgrp">${title}</div>${ds.map(d=>opt('d:'+d.name,d,d.name)).join('')}`:''}).join('')}
+    </div></div>`;
+}
+const condText=()=>{const n=condOf(BUY.tier).map(c=>(CONDS.find(x=>x[0]===c)||[])[1]).filter(Boolean);return n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0]||'Near Mint'};
+// Step 3, Fine-tune (Zack, 2026-12-02: option B, a one-line summary with Change, in style E: the cap slider, rarity swatches,
+// one row of conditions, plus "Keep my deck under"). It only shows what fits the picked build.
+function ftHTML(){
+  const t=BUY.tier,rs=rarOf(t),cs=condOf(t),ci=CAPS.indexOf(BUY.cap),n=BUY.items.length,L=n&&t!=='budget'?ftLadders(t):null,pl=ftPlan(t);
+  const rsum=rs.length===RGROUPS.length?'All rarities':rs.slice().sort().join()===RDEF.tournament.slice().sort().join()?'Ultra and up':rs.slice().sort().join()===RDEF.budget.slice().sort().join()?'Up to Ultra':rs.length===1?RGROUPS.find(g=>g[0]===rs[0])[1]+' only':`${rs.length} rarities`;
+  const csum=cs.length<=2?cs.map(c=>(CONDS.find(x=>x[0]===c)||[])[1]).join(' or '):cs.join(', ');
+  const sum=[t==='tournament'?(BUY.cap?`Up to $${BUY.cap} a card`:'No price cap'):t==='collector'?(BUY.cmode==='rare'?(BUY.ccap?`Rarest prints up to $${BUY.ccap} a card`:'Rarest prints, no cap'):'Original 1st Editions'):'Cheapest copy',BUY.max&&t!=='budget'?`deck under $${BUY.max}`:'',rsum,csum].filter(Boolean);
+  const head=`<div class="bfthd"><span class="bstepn">3</span><div class="bftt"><h2>Fine-tune <small>Optional</small></h2><div class="bftsum"><b>${esc(sum[0])}${sum.length>3?' · '+esc(sum[1]):''}</b> · ${esc(sum.slice(sum.length>3?2:1).join(' · '))}</div></div>${BUY.ft?'':'<button type="button" class="btn small" id="ftopen" aria-expanded="false">Change ▾</button>'}</div>`;
+  if(!BUY.ft)return `<section class="bpanel bft">${head}</section>`;
+  const qp=L?(()=>{const lo=L.floor,hi=L.top;if(hi-lo<20)return [];const step=hi-lo>400?50:hi-lo>120?25:10;return [...new Set([.25,.5,.75,.95].map(f=>Math.round((lo+(hi-lo)*f)/step)*step))].filter(v=>v>lo&&v<hi)})():[];
+  // the price slider (Zack, 2026-12-02: "feel more like an actual slider", stops every $5 to $30 then No cap)
+  const slider=(id,label,val,hint)=>{const k=Math.max(0,CAPS.indexOf(val));return `<div class="bftf"><div class="bftlb">${label}<em id="${id}v">${val?'$'+val+' a card':'No cap'}</em></div>
+      <input type="range" id="${id}" class="bftrange" min="0" max="${CAPS.length-1}" step="0.01" value="${k}" aria-label="${label}" aria-valuetext="${val?'$'+val+' a card':'No cap'}"><div class="bftticks">${CAPS.map(c=>`<span${c===val?' class="on"':''}>${c?'$'+c:'No cap'}</span>`).join('')}</div>
+      <p class="bfthint">${hint}</p></div>`};
+  const kind=t==='collector'?`<div class="bftf"><div class="bftlb">Which prints</div><div class="bftseg" role="radiogroup" aria-label="Which prints">
+      <button type="button" role="radio" aria-checked="${BUY.cmode!=='rare'}" data-cm="orig"><b>Original 1st Edition</b><small>Each card's first print, the way it was in ${YEAR}</small></button>
+      <button type="button" role="radio" aria-checked="${BUY.cmode==='rare'}" data-cm="rare"><b>Rarest prints</b><small>The flashiest print from any set: Starlight, Quarter Century, Secret...</small></button></div></div>`:'';
+  const cap=t==='tournament'?slider('ftcap','Highest rarity up to',BUY.cap,'Each card gets its flashiest modern print at or under this price.')
+    :t==='collector'&&BUY.cmode==='rare'?slider('ftccap','Rarest print up to',BUY.ccap,'Each card gets its rarest print at or under this price.'):'';
+  const max=t!=='budget'?`<div class="bftf"><div class="bftlb"><label for="ftmax">Keep my deck under</label> <small>optional</small></div>
+      <div class="bftmax"><span class="bftin"><b>$</b><input type="number" id="ftmax" inputmode="numeric" min="1" step="1" placeholder="No limit" value="${BUY.max||''}"></span>${qp.map(v=>`<button type="button" class="bftqp${BUY.max===v?' on':''}" data-qp="${v}">$${v}</button>`).join('')}${BUY.max?'<button type="button" class="linkish" id="ftmaxx">Clear</button>':''}</div>
+      ${pl?(pl.under?`<p class="bftfit bftwarn">This deck can't go under ${money(pl.floor)}, so that's its total: every card at its cheapest print in your rarities.</p>`:`<p class="bftfit">✓ <b>${money(pl.total)}</b> with shipping · ${pl.atTop} of ${pl.n} cards at their top pick${pl.atTop<pl.n?', the rest stepped down':''}</p>`):''}
+      ${L?`<p class="bfthint">This deck starts at ${money(L.floor)} (every card's cheapest print in your rarities) and tops out at ${money(L.top)}${t==='tournament'?` at your ${BUY.cap?'$'+BUY.cap:'no'} cap`:''}. We upgrade the cards that look best for the least money until the next upgrade would go over.</p>`:'<p class="bfthint">Pick a deck first to see what fits.</p>'}</div>`:'';
+  // Rarities as switches, flashiest first (Zack, 2026-12-02: "turn the rarities into the toggles... highest rarity first")
+  const rar=`<div class="bftf"><div class="bftlb">Rarities</div><div class="bfttgl">${RORDER.map(k=>{const g=RGROUPS.find(x=>x[0]===k),on=rs.includes(k);return `<label class="bfttg"><i style="background:${g[2]}"></i><span>${g[1]}</span><input type="checkbox" role="switch" data-rg="${k}"${on?' checked':''} aria-label="${g[1]}"></label>`}).join('')}</div></div>`;
+  // Condition as plain checkboxes (Zack, 2026-12-02: "condition, we just do checkboxes")
+  const cond=`<div class="bftf"><div class="bftlb">Condition <small>you set this on TCGplayer</small></div><div class="bftck">${CONDS.map(([k,nm])=>`<label><input type="checkbox" data-cd="${k}"${cs.includes(k)?' checked':''}><span>${nm}</span></label>`).join('')}</div>
+      <p class="bfthint">TCGplayer asks for condition when you add to cart. We'll remind you to tick ${esc(condText())}.</p></div>`;
+  return `<section class="bpanel bft open">${head}${kind}${cap}${max}${rar}${cond}<button type="button" class="btn small bftdone" id="ftdone">Done</button></section>`;
+}
+function ftWire(){
+  const $=id=>document.getElementById(id),t=BUY.tier;
+  // Every change redraws the page; keep the Fine-tune panel where it was on screen (Zack, 2026-12-02: opening it made the
+  // page jump: "keeps me in the same spot, expands the menu, and then I can scroll down")
+  const keep=fn=>{const p=document.querySelector('.bft'),y0=p?p.getBoundingClientRect().top:0;fn();const p2=document.querySelector('.bft');if(p2){const d=p2.getBoundingClientRect().top-y0;if(d)scrollBy(0,d)}};
+  if($('ftopen'))$('ftopen').onclick=()=>keep(()=>{BUY.ft=true;renderBuy()});
+  if($('ftdone'))$('ftdone').onclick=()=>keep(()=>{BUY.ft=false;renderBuy()});
+  // drag smoothly; on release glide to the nearest stop, then update the prices
+  const wireSlider=(id,set)=>{const el=$(id);if(!el)return;const show=()=>{const k=Math.round(+el.value),c=CAPS[k];$(id+'v').textContent=c?'$'+c+' a card':'No cap';
+      el.parentNode.querySelectorAll('.bftticks span').forEach((x,i)=>x.classList.toggle('on',i===k))};
+    el.oninput=show;el.onchange=()=>{const from=+el.value,to=Math.round(from),t0=performance.now(),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const done=()=>keep(()=>{set(CAPS[to]);buysave();renderBuy()});if(rm||from===to){el.value=to;show();done();return}
+      (function f(n){const k=Math.min(1,(n-t0)/140);el.value=from+(to-from)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(f);else{show();done()}})(t0)}};
+  wireSlider('ftcap',v=>{BUY.cap=v});wireSlider('ftccap',v=>{BUY.ccap=v});
+  document.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>keep(()=>{BUY.cmode=b.dataset.cm;buysave();renderBuy()}));
+  const mx=$('ftmax');if(mx){mx.onchange=()=>keep(()=>{const v=Math.round(+mx.value);BUY.max=v>0?v:null;renderBuy()});mx.onkeydown=e=>{if(e.key==='Enter')mx.blur()}}
+  if($('ftmaxx'))$('ftmaxx').onclick=()=>keep(()=>{BUY.max=null;renderBuy()});
+  document.querySelectorAll('[data-qp]').forEach(b=>b.onclick=()=>keep(()=>{BUY.max=+b.dataset.qp;renderBuy()}));
+  // at least one rarity and one condition stay on
+  document.querySelectorAll('[data-rg]').forEach(b=>b.onchange=()=>{const a=rarOf(t).slice(),k=b.dataset.rg,i=a.indexOf(k);if(!b.checked){if(a.length===1){b.checked=true;return}a.splice(i,1)}else if(i<0)a.push(k);BUY.rar={...BUY.rar,[t]:a};buysave();
+    // let the switch slide before the page redraws (Zack, 2026-12-02: "a slide back and forth rather than just instant")
+    clearTimeout(ftWire.tm);ftWire.tm=setTimeout(()=>keep(renderBuy),matchMedia('(prefers-reduced-motion: reduce)').matches?0:220)});
+  document.querySelectorAll('[data-cd]').forEach(b=>b.onchange=()=>{const a=condOf(t).slice(),k=b.dataset.cd,i=a.indexOf(k);if(!b.checked){if(a.length===1){b.checked=true;return}a.splice(i,1)}else if(i<0)a.push(k);a.sort((x,y)=>CONDS.findIndex(c=>c[0]===x)-CONDS.findIndex(c=>c[0]===y));keep(()=>{BUY.cond={...BUY.cond,[t]:a};buysave();renderBuy()})});
+}
+function renderBuy(){
+  if(!DB.length){app.innerHTML=noData();return}
+  buyLoadSets();buyPrefetch();
+  const items=buyItems();
+  const parts=[['Monsters',r=>isMonR(r)&&!isExtraR(r)],['Spells',r=>r.k==='spell'],['Traps',r=>r.k==='trap']];
+  const act=buyActive(),nAll=buyCount(),n=act.reduce((s,x)=>s+x.it.n,0),col=BUY.tier==='collector',T=BUYTIERS.find(t=>t.id===BUY.tier)||BUYTIERS[1];
+  const its=act.map(x=>x.it),itsT=t=>buyActive(t).map(x=>x.it),havePrices=!!window.GOAT_PRICES,tot=buyTotal(its,BUY.tier);
+  // Each tile's hand: five cards, none shown on two tiles (Zack, 2026-12-02): Budget the Spells and Traps, Tournament the
+  // Main Deck monsters, Collector the cards worth the most as collectibles
+  const hands=(()=>{const pool=items.map(x=>x.r).filter((r,i,s)=>s.indexOf(r)===i),used=new Set,out={};
+    const val=r=>buyPrice(r.id,'collector')||0;
+    const want={budget:pool.filter(r=>r.k==='spell'||r.k==='trap'),tournament:pool.filter(r=>isMonR(r)&&!isExtraR(r)),collector:pool.slice().sort((a,b)=>val(b)-val(a))};
+    for(const id of ['collector','tournament','budget']){const a=[];for(const r of want[id].concat(pool)){if(a.length===5)break;if(!used.has(r.id)&&!a.includes(r)){a.push(r);used.add(r.id)}}out[id]=a}
+    return out})();
+  // Each tile's background monster: the first monster in its hand, or today's monsters from bg-monsters.js before a deck is
+  // picked (three different ones, none of today's page backgrounds)
+  // Before a deck is picked each tile holds a starter deck's hand (Zack, 2026-12-02): Starter Deck Yugi for Budget, Kaiba for
+  // Tournament, Pegasus for Collector, with their aces in the middle
+  const STARTER={budget:[91152256,28279543,46986414,6368038,15025844],tournament:[5053103,17985575,89631139,66602787,76184692],collector:[65458948,38369349,64631466,15259703,41426869]};
+  if(!items.length)for(const t of BUYTIERS)hands[t.id]=STARTER[t.id].map(id=>BYID.get(id)).filter(Boolean);
+  const tileArt=(()=>{const out={},used=new Set;for(const t of BUYTIERS){const m=(hands[t.id]||[]).find(r=>isMonR(r)&&!used.has(r.id));if(m){used.add(m.id);out[t.id]=artURL(m)}}
+    const P=(window.LR_MON_POOLS||{})['goat']||[],today=(window.LR_MON_TODAY||[]).join(' '),d=Math.floor(Date.now()/864e5);let k=d*7;
+    for(const t of BUYTIERS){if(out[t.id])continue;for(let i=0;i<P.length;i++){const id=P[(k+i)%P.length];if(!used.has(id)&&!today.includes(id)){used.add(id);out[t.id]='img/'+id+'.webp';k+=i+1;break}}}
+    return out})();
+  // a redraw during the deal-in (the print lists arriving) picks the animation up where it was
+  const dealMs=BUY.dealAt?performance.now()-BUY.dealAt:1e9;
+  // Before a deck is picked each tile shows its starter deck's box (Zack, 2026-12-02: "the picture of the deck box"; photos
+  // from TCGplayer's product pages, saved in img/): Yugi for Budget, Kaiba for Tournament, Pegasus for Collector
+  const BOX={budget:['sdy','Starter Deck Yugi'],tournament:['sdk','Starter Deck Kaiba'],collector:['sdp','Starter Deck Pegasus']};
+  const fan=t=>{if(!items.length){const b=BOX[t.id];return `<span class="bbox"><img src="img/box-${b[0]}-2.webp" alt="${b[1]} box"></span>`}
+    const a=hands[t.id]||[];
+    return a.length?`<span class="bfan bhand">${a.map((r,i)=>`<img src="${artURL(r)}" alt="" style="--k:${i};--i:${i-(a.length-1)/2};--a:${Math.abs(i-(a.length-1)/2)};z-index:${5-Math.abs(i-(a.length-1)/2)}">`).join('')}</span>`:''};
+  const printLabel=(it,r)=>{if(it.pr)return `${esc(it.pr[2])} · ${esc(it.pr[3])}`;const s=buySets()[r.id];if(col&&BUY.cmode!=='rare')return s&&defPrint(r.id,'collector')?`${esc(s[1])} · Original`:'Any print (original not listed)';const dp=pickPrint(it,BUY.tier);return dp?`${esc(dp[2])} · ${esc(dp[3])}`:'Best price, any print'};
+  // Your deck rows (Zack, 2026-12-01: mock-up B with the print on one line): art-only thumbnail, name, the print picker left
+  // of the quantity, then the price; on phones the price sits beside the name.
+  const row=({it,r})=>{const sk=buySkip(it,r,BUY.tier),p=itemPrice(it,BUY.tier),pt=sk?'Skipped':!buyOK(r.id)?'Not on TCGplayer':p==null?(havePrices?'—':''):money(p*it.n);return `<div class="brow${sk?' bskip':''}"><button type="button" class="bart artcrop" data-rid="${r.id}" aria-label="${esc(r.n)}"><img loading="lazy" src="${artURL(r)}" alt=""></button>
+    <div class="bnm"><button type="button" class="linkish" data-rid="${r.id}">${esc(r.n)}</button><span class="bpr bprm">${pt}</span></div>
+    <div class="bctl"><button type="button" class="bprint${it.pr?' set':''}" data-bprint="${bkey(it)}" aria-label="Set and rarity for ${esc(r.n)}"><span>${printLabel(it,r)}</span><i aria-hidden="true">▾</i></button>
+    <div class="bstep" role="group" aria-label="Copies of ${esc(r.n)}"><button type="button" data-bminus="${bkey(it)}" aria-label="One fewer">−</button><span>${it.n}</span><button type="button" data-bplus="${bkey(it)}" aria-label="One more">+</button></div></div>
+    <span class="bpr bprd">${pt}</span><button type="button" class="bx" data-bdel="${bkey(it)}" aria-label="Remove ${esc(r.n)}">×</button></div>`};
+  const from=BUY.src?(BUY.src[0]==='s'?BS.saved[BUY.src.slice(2)]:DECKS.find(d=>d.name===BUY.src.slice(2))):null;
+  app.innerHTML=`<div class="buy bhastitle">
+   <div class="buymain">
+    <div class="pagehead"><div><h1>Build &amp; buy</h1><p class="blead">Your deck, in your hands. Pick any deck from 2005 or build your own, choose your build (cheap commons, blinged-out rarities or the original prints), and send the whole list to TCGplayer in one tap. Every card lands in your cart, ready to check out.</p></div></div>
+    <section class="bpanel bstart"><div class="bfield"><label id="dplab" class="bnumlab"><span class="bstepn">1</span>Start from a deck</label>${deckPickHTML()}</div>
+     ${from&&from.side.length&&!BUY.items.some(x=>x.z==='s')?(()=>{const sd=from.side.map(i=>BYID.get(i)).filter(Boolean),u=sd.filter((r,i,x)=>x.findIndex(y=>y.id===r.id)===i),c=sd.reduce((t,r)=>t+(buyPrice(r.id,BUY.tier)||0),0);
+       // The Side Deck offer (Zack, 2026-12-01: mock-up A): three of its cards, the count and the extra cost, one Add button.
+       return `<div class="bsda"><span class="bsdfan">${u.slice(0,3).map(r=>`<span class="artcrop"><img src="${artURL(r)}" alt=""></span>`).join('')}</span><span><b>Side Deck</b><small>${sd.length} cards${havePrices&&c?` · +${money(c)}`:''}</small></span><button type="button" class="bsdadd" id="buyside">+ Add</button></div>`})():''}</section>
+    <h2 class="bh bnumh"><span class="bstepn">2</span>Pick your build</h2>
+    <div class="btiers${dealMs<1600?' bdeal':''}" style="--dt:${Math.round(dealMs)}ms">${BUYTIERS.map((t,ti)=>`<button type="button" style="--t:${ti}" class="btier${t.id===BUY.tier?' on':''}" data-tier="${t.id}" aria-pressed="${t.id===BUY.tier}">
+      <span class="tbg" aria-hidden="true"${tileArt[t.id]?` style="--art:url(${new URL(tileArt[t.id],document.baseURI).href})"`:''}></span><span class="bn">${t.name}</span>${fan(t)}<span class="bp">${n&&havePrices?`<b>${money(buyTotal(itsT(t.id),t.id).t+buyShip(itsT(t.id),t.id))}</b><small>est. with shipping</small>`:n?'':'<i class="bpe">Pick a deck to see the price</i>'}<em>${t.tag}</em></span><ul>${t.lines.map(l=>`<li>${l}</li>`).join('')}</ul></button>`).join('')}</div>
+    ${ftHTML()}
+    <section class="bpanel"><div class="bfield bsearch"><label for="buyq">Add a card</label><input type="search" id="buyq" placeholder="Search a card name" autocomplete="off"><div class="bres2" id="buyres" role="listbox" aria-label="Matching cards"></div></div></section>
+    <section class="bpanel"><div class="bhead"><h2>Your deck <span>${nAll} ${nAll===1?'card':'cards'}</span></h2>${nAll?'<button type="button" class="linkish" id="buyclr">Clear deck</button>':''}</div>
+     ${nAll?`<p class="note" style="margin:0;font-size:13.5px">Your build sets every card. Tap a card's print to pick a different set or rarity for just that card.</p>`+parts.map(([h,f])=>{const a=items.filter(x=>x.it.z!=='s'&&f(x.r));return a.length?`<h3>${h} (${a.reduce((s,x)=>s+x.it.n,0)})</h3>${a.map(row).join('')}`:''}).join('')
+       +(()=>{const a=items.filter(x=>x.it.z!=='s'&&isExtraR(x.r));if(!a.length)return '';const sk=a.filter(x=>buySkip(x.it,x.r,'budget')),cnt=a.reduce((s,x)=>s+x.it.n,0);
+         // The Extra Deck as its own part, like the Side Deck (Zack, 2026-12-02)
+         return `<div class="bsidehd"><h3>Extra Deck (${cnt})</h3>${BUY.tier==='budget'&&(sk.length||BUY.fullx)?`<button type="button" class="linkish" id="buyfullx">${BUY.fullx?'Staples only':'Include the full Extra Deck'}</button>`:''}</div>`
+           +(BUY.tier==='budget'&&sk.length?`<p class="note bxnote">Budget buys only the staple Extra Deck monsters. The ${sk.reduce((s,x)=>s+x.it.n,0)} greyed out are skipped.</p>`:'')+a.map(row).join('')})()
+       +(()=>{const a=items.filter(x=>x.it.z==='s');return a.length?`<div class="bsidehd"><h3>Side Deck (${a.reduce((s,x)=>s+x.it.n,0)})</h3><button type="button" class="linkish" id="buysidex">Remove Side Deck</button></div>${a.map(row).join('')}`:''})()
+       :`<p class="note" style="margin:0">Your deck is empty. Pick a deck above or search for a card to add it.</p>`}</section>
+   </div>
+   <aside class="bpanel buysum"><h2>Summary</h2>
+    <div class="bline"><span>Cards</span><b>${n}</b></div><div class="bline"><span>Build</span><b>${T.name}</b></div>
+    ${havePrices&&n?`<div class="bline"><span>Card prices</span><b>${money(tot.t)}</b></div><div class="bline"><span>Shipping (est.)</span><b>${money(buyShip(its,BUY.tier))}</b></div><div class="btot"><span>Estimated total</span><b>${money(tot.t+buyShip(its,BUY.tier))}</b></div>${tot.miss?`<p class="note" style="margin:0;font-size:13px">${tot.miss} ${tot.miss===1?'card isn\'t':'cards aren\'t'} sold on TCGplayer, so ${tot.miss===1?'it stays':'they stay'} off your cart.</p>`:''}`:''}
+    <p class="bcapo"><em>Save on shipping</em>After Add to Cart, tap <b>Optimize my cart</b>. TCGplayer moves your cards to fewer sellers.</p>
+    <button type="button" class="btn primary bgo" id="buygo"${n?'':' disabled'}>1. Send to TCGplayer ↗</button>
+    <p class="bcap bcapgo">On TCGplayer, tick ${esc(condText())}, then tap Add to Cart.</p>
+    ${n?`<a class="btn bopt" data-out href="https://www.tcgplayer.com/cart/optimizer" target="_blank" rel="noopener">2. Optimize my cart ↗</a>`:''}
+    <p class="note" style="margin:0;font-size:13px">${col&&BUY.cmode==='rare'?'Tip: Near Mint is the usual pick for rare prints.':T.tip}</p>
+    <p class="note" style="margin:0;font-size:12.5px"><b>Estimate only.</b> ${havePrices?`TCGplayer prices from ${fmtDate(window.GOAT_PRICES.date)}. `:''}Your cart may differ, even after Optimize.</p></aside>
+  </div>
+  <div class="buybar"><div><b>${havePrices&&n?money(tot.t+buyShip(its,BUY.tier)):`${n} ${n===1?'card':'cards'}`}</b><small>${havePrices&&n?`est. · ${n} cards · ${T.name}`:T.name}</small></div><button type="button" class="btn primary" id="buygo2"${n?'':' disabled'}>1. Send to TCGplayer ↗</button></div>`;
+  const $=id=>document.getElementById(id);
+  // deck picker: open, choose, close on a tap elsewhere or Esc
+  const pbtn=$('dpbtn'),pop=$('dpop');
+  const setOpen=o=>{pop.hidden=!o;pbtn.setAttribute('aria-expanded',o);if(o){const on=pop.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})}};
+  pbtn.onclick=e=>{e.stopPropagation();setOpen(pop.hidden)};
+  pop.onclick=e=>{const b=e.target.closest('[data-src]');if(!b)return;const v=b.dataset.src,nm=v.slice(2);
+    const d=v[0]==='s'?BS.saved[nm]:DECKS.find(x=>x.name===nm);if(!d)return;setOpen(false);
+    if(BUY.items.length&&BUY.edited&&!confirmReplace())return;buyLoad([...d.main,...d.extra],v[0]==='d'?nm:'',v);
+    // every deck picked deals its hands in (Zack, 2026-12-02: "do the card fanning animation for every time a deck gets changed")
+    BUY.dealAt=performance.now();renderBuy()};
+  if(!window.__dpClose){window.__dpClose=1;const shut=()=>{const p=document.getElementById('dpop'),b=document.getElementById('dpbtn');if(p&&!p.hidden){p.hidden=true;b&&b.setAttribute('aria-expanded','false')}};
+    document.addEventListener('click',e=>{if(!e.target.closest('.dpick'))shut()});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()})}
+  function confirmReplace(){return window.confirm?confirm('Replace your deck with this one?'):true}
+  const q=$('buyq'),res=$('buyres');
+  q.oninput=()=>{const s=q.value.trim().toLowerCase();if(s.length<2){res.innerHTML='';return}
+    const hits=DB.filter(r=>r.k!=='token'&&r.n.toLowerCase().includes(s)).sort((a,b)=>(b.n.toLowerCase().startsWith(s))-(a.n.toLowerCase().startsWith(s))||a.n.localeCompare(b.n)).slice(0,8);
+    res.innerHTML=hits.length?hits.map(r=>{const p=buyPrice(r.id,BUY.tier);return `<button type="button" role="option" data-badd="${r.id}"><img loading="lazy" src="${artURL(r)}" alt=""><span>${esc(r.n)}${p!=null?`<small>${money(p)}</small>`:''}</span><b>${buyOK(r.id)?'+ Add':'Not on TCGplayer'}</b></button>`}).join(''):'<p class="note" style="margin:6px 8px">No card by that name.</p>'};
+  // Picking a card adds it and closes the results; a tap anywhere else closes them too, and the box reopens them
+  // (Zack, 2026-12-01).
+  res.onclick=e=>{const b=e.target.closest('[data-badd]');if(!b||!buyOK(+b.dataset.badd))return;buyAdd(b.dataset.badd);BUY.edited=true;renderBuy()};
+  q.onfocus=()=>{if(!res.innerHTML)q.oninput()};
+  if(!window.__bqClose){window.__bqClose=1;document.addEventListener('pointerdown',e=>{const r=document.getElementById('buyres');if(r&&r.innerHTML&&!e.target.closest('.bsearch'))r.innerHTML=''});
+    document.addEventListener('keydown',e=>{const r=document.getElementById('buyres');if(e.key==='Escape'&&r)r.innerHTML=''})}
+  app.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{BUY.tier=b.dataset.tier;buysave();renderBuy()});
+  ftWire();
+  app.querySelector('.buy').onclick=e=>{
+    const pb=e.target.closest('[data-bprint]');if(pb){buyPrintMenu(pb.dataset.bprint);return}
+    const t=e.target.closest('[data-bplus],[data-bminus],[data-bdel]');if(!t)return;
+    const it=bfind(t.dataset.bplus||t.dataset.bminus||t.dataset.bdel);if(!it)return;
+    if(t.dataset.bplus)it.n=Math.min(9,it.n+1);else if(t.dataset.bminus)it.n-=1;else it.n=0;
+    BUY.items=BUY.items.filter(x=>x.n>0);BUY.edited=true;if(!BUY.items.length){BUY.src='';BUY.from=''}buysave();renderBuy()};
+  if($('buyclr'))$('buyclr').onclick=()=>{BUY.items=[];BUY.from='';BUY.src='';BUY.edited=false;buysave();renderBuy()};
+  if($('buyfullx'))$('buyfullx').onclick=()=>{BUY.fullx=!BUY.fullx;renderBuy()};
+  if($('buyside'))$('buyside').onclick=()=>{for(const id of from.side)buyAdd(id,1,'s');BUY.edited=true;buysave();renderBuy()};
+  if($('buysidex'))$('buysidex').onclick=()=>{BUY.items=BUY.items.filter(x=>x.z!=='s');buysave();renderBuy()};
+  const open=()=>{if(buyCount())buyNudge()};
+  $('buygo').onclick=open;$('buygo2').onclick=open;buyBanner();
+}
+// One card's print menu: every English print TCGplayer lists, cheapest first, with its set, rarity and price.
+// Optimize nudge (Zack, 2026-12-02, picked A over a checkbox): Send opens a two-step pop-up first, and once TCGplayer is
+// open a banner on this page reminds them to Optimize (a Hero Frog cart was $156 before Optimize, $72 after).
+function buyNudge(){
+  const tot=(document.querySelector('.buysum .btot b')||{}).textContent||'';
+  const o=document.createElement('div');o.className='bkov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','bkh');
+  o.innerHTML=`<div class="bkbox"><h2 id="bkh">Two steps on TCGplayer</h2><p class="bksub">Your cart opens in a new tab.</p>
+    <div class="bkstep"><i>1</i><div><b>Tap Add to Cart</b><span>Tick ${esc(condText())} first. They apply to every card.</span></div></div>
+    <div class="bkstep"><i>2</i><div><b>Tap Optimize my cart</b><span>It moves your cards to fewer sellers.</span></div></div>
+    <p class="bkwarn"><b>Don't skip step 2.</b> Before Optimize, shipping alone can cost more than ${tot?`our whole ${esc(tot)} estimate`:'the cards'}.</p>
+    <p class="bksub bkfine">Our total is an estimate. Your optimized cart can still come out higher or lower.</p>
+    <button type="button" class="btn primary" id="bkgo">Got it, open TCGplayer ↗</button><button type="button" class="linkish bkno" id="bkno">Cancel</button></div>`;
+  document.body.appendChild(o);
+  const onKey=e=>{if(e.key==='Escape')shut()},shut=()=>{o.remove();document.removeEventListener('keydown',onKey)};
+  document.addEventListener('keydown',onKey);o.onclick=e=>{if(e.target===o)shut()};
+  document.getElementById('bkno').onclick=shut;
+  document.getElementById('bkgo').onclick=()=>{window.open(buyURL(),'_blank','noopener');BUY.sent=tot||' ';shut();buyBanner();scrollTo(0,0)};
+  document.getElementById('bkgo').focus();
+}
+function buyBanner(){
+  if(!BUY.sent||document.getElementById('bkban'))return;const host=document.querySelector('.buy');if(!host)return;
+  const b=document.createElement('div');b.id='bkban';b.className='bkban';b.setAttribute('role','status');
+  b.innerHTML=`<div><b>Step 2: Optimize your cart</b><span>Back from TCGplayer? Tap Optimize${BUY.sent.trim()?` to get close to our ${esc(BUY.sent)} estimate`:''}. Skipping it can double what you pay.</span></div><a data-out href="https://www.tcgplayer.com/cart/optimizer" target="_blank" rel="noopener">Optimize my cart ↗</a><button type="button" aria-label="Close">×</button>`;
+  host.before(b);b.querySelector('button').onclick=()=>{BUY.sent=null;b.remove()};
+}
+async function buyPrintMenu(k){
+  const it=bfind(k),id=it&&it.id,r=it&&BYID.get(id);if(!r||!it)return;
+  openModal(`<button class="closex" data-close aria-label="Close">×</button><h3 style="margin:0 0 4px">${esc(r.n)}</h3><p class="note" style="margin:0 0 10px">Pick the set and rarity for this card.</p><div class="pmenu"><p class="note">Loading prints…</p></div>`);
+  const rows=await buyPrints(id),box=modal.querySelector('.pmenu');if(!box)return;
+  const pp=pr=>{const p=prPrice(pr,BUY.tier);return p==null?'':money(p)};
+  box.innerHTML=`<button type="button" class="popt${it.pr?'':' on'}" data-pi="-1"><b>Use my build</b><span>${esc((BUYTIERS.find(t=>t.id===BUY.tier)||{}).name||'')} default</span><em>${(()=>{const p=buyPrice(id,BUY.tier);return p==null?'':money(p)})()}</em></button>`+
+    (rows.length?rows.map((pr,i)=>`<button type="button" class="popt${it.pr&&it.pr[0]===pr[0]&&it.pr[1]===pr[1]?' on':''}" data-pi="${i}"><b>${esc(pr[2])}</b><span>${esc(pr[3])} · ${esc(pr[1])}${pr[5]!=null&&pr[4]==null?' · 1st Edition':''}</span><em>${pp(pr)}</em></button>`).join('')
+      :'<p class="note">TCGplayer lists no separate prints for this card.</p>');
+  box.onclick=e=>{const b=e.target.closest('[data-pi]');if(!b)return;const i=+b.dataset.pi;it.pr=i<0?null:rows[i];BUY.edited=true;closeModal();renderBuy()};
+}
+
 
 /* ============ ARENA: the board layout shared by the practice board and the duel ============
  Master Duel's approach: the field covers the screen, and everything else floats over it. The arena spans the
