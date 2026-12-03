@@ -414,9 +414,12 @@ function pageMeta(h){
   if(h.startsWith('rules-')){const R=window.GOAT_RULES;const x=R&&R.sections.find(y=>y.id===h.slice(6));if(x)return setMeta(`${x.title}: Goat Format Rules${T}`,PAGEMETA.rules[1],h)}
   const m=PAGEMETA[h]||PAGEMETA.home;setMeta(h==='home'?m[0]+T:m[0]+T,m[1],PAGEMETA[h]?h:'home');
 }
+// moving between deck pages (or back to Decks home) keeps the page where it is (Zack, 2026-12-03: "whatever you click, you just stay there")
+const DKKEY=k=>/^(decks$|deck-|tdeck-|sdeck-)/.test(k||'');let LASTKEY='';
 function route(){
   closeModal();app.classList.remove('dkwide');
-  const h=curKey();
+  const h=curKey(),stay=DKKEY(h)&&DKKEY(LASTKEY),keepY=scrollY;LASTKEY=h;
+  const oldSide=stay?app.querySelector('.wk-side'):null,oldTop=oldSide?oldSide.querySelector('.wk-nav').scrollTop:0;
   document.querySelectorAll('#nav > a').forEach(a=>a.classList.toggle('on',h===a.dataset.v));
   document.querySelectorAll('.ndrop-btn').forEach(b=>b.classList.toggle('on',b.dataset.group.split(' ').some(t=>h.startsWith(t))));
   document.querySelectorAll('.ndrop-menu a,.mnav a').forEach(a=>a.classList.toggle('on',(a.dataset.k||(a.getAttribute('href').startsWith('#')?a.getAttribute('href').slice(1):pathToKey(new URL(a.href).pathname)))===h));closeMenus();
@@ -441,8 +444,16 @@ function route(){
   else if(h==='duel'){if(DUEL_READY())renderDuel();else renderDuelSoon()}
   else renderHome();
   fitTables(app);
+  // the deck list never redraws between deck pages: the same list stays, only the highlight moves (Zack, 2026-12-03:
+  // "the left pane is not supposed to move at all")
+  const newSide=app.querySelector('.wk-side');
+  if(oldSide&&newSide){newSide.replaceWith(oldSide);oldSide.querySelector('.wk-nav').scrollTop=oldTop;
+    oldSide.querySelectorAll('a.on').forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});
+    const a=oldSide.querySelector(`a[data-k="${CSS.escape(h)}"]`);if(a){a.classList.add('on');a.setAttribute('aria-current','page')}
+    const hm=oldSide.querySelector('.wk-home');if(hm)hm.classList.toggle('on',h==='decks');
+    wkWire()}
   linkify(document);pageMeta(h);
-  window.scrollTo(0,0);
+  window.scrollTo(0,stay?keepY:0);
 }
 /* Tables read in one line per row: a column whose cells are all short (a label, a size, a level) never wraps,
  so only the longer explaining column (usually "Description") breaks onto a second line. */
@@ -1000,7 +1011,7 @@ function wkNav(groups,cur){
   return `<nav class="wk-nav" aria-label="All decks"><a class="wk-home${cur==='decks'?' on':''}" href="#decks">Decks home</a>
     <input type="search" class="wk-find" placeholder="Find a deck" aria-label="Find a deck">
     ${groups.map(([t,ds],gi)=>ds.length?`<details ${ds.some(d=>d.key===cur)?'open':''}><summary>${esc(t)}<small>${ds.length}</small></summary><ul>${ds.map(d=>{const r=BYID.get(d.poster);
-      return `<li><a href="#${d.key}"${d.key===cur?' class="on" aria-current="page"':''}><i${r?` style="background-image:url('${new URL(artURL(r),document.baseURI).href}')"`:''}></i><span>${esc(d.name)}</span></a></li>`}).join('')}</ul></details>`:'').join('')}
+      return `<li><a href="#${d.key}" data-k="${d.key}"${d.key===cur?' class="on" aria-current="page"':''}><i${r?` style="background-image:url('${artURL(r)}')"`:''}></i><span>${esc(d.name)}</span></a></li>`}).join('')}</ul></details>`:'').join('')}
     <p class="wk-none" hidden>No decks match.</p></nav>`}
 // right: a third column (the card viewer on deck pages), laid out like the game's Deck Builder: two equal side columns and
 // the deck in a fixed-width middle (Zack, 2026-12-03: "2 slivers on both sides that are the same size, and then the middle is main deck")
@@ -1018,7 +1029,7 @@ function wkWire(){
   wk.querySelectorAll('.wk-nav a').forEach(a=>a.addEventListener('click',()=>wk.classList.remove('wkopen')));
   // the list never jumps: it keeps its scroll position and open groups from page to page, whichever deck you open
   // (Zack, 2026-12-03: "the whole menu on the left side needs to have consistent behavior")
-  const nav=wk.querySelector('.wk-nav');nav.scrollTop=WKSCROLL;nav.addEventListener('scroll',()=>{WKSCROLL=nav.scrollTop},{passive:true});
+  const nav=wk.querySelector('.wk-nav');if(nav.dataset.wired)return;nav.dataset.wired='1';nav.scrollTop=WKSCROLL;nav.addEventListener('scroll',()=>{WKSCROLL=nav.scrollTop},{passive:true});
   nav.querySelectorAll('details').forEach(dt=>{const t=dt.querySelector('summary').firstChild.textContent.trim();if(WKOPEN.has(t))dt.open=true;
     dt.addEventListener('toggle',()=>{if(dt.open)WKOPEN.add(t);else WKOPEN.delete(t)})});
 }
@@ -1082,7 +1093,7 @@ function dkFit(){
     const wRef=Math.max(30,Math.min(112,Math.floor((avW-9*G)/10),Math.floor((avail-over-6*G+r*2*G/3)/(r*16/3))));
     const dw=10*wRef+9*G,left=Math.max(0,inner-dw-2*16);
     wk.style.setProperty('--dw',dw+'px');
-    wk.style.setProperty('--lw',Math.max(210,Math.floor(left*210/490))+'px');wk.style.setProperty('--rw',Math.max(280,Math.floor(left*280/490))+'px');
+    wk.style.setProperty('--lw',Math.max(210,Math.floor(left*210/490))+'px');
     if(w>wRef){w=wRef;fx.style.setProperty('--w',w+'px');fx.style.setProperty('--w2',Math.max(8,(10*w+9*G-14*G)/15)+'px')}
   }
 }
