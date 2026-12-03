@@ -5,7 +5,7 @@
 <meta name="impact-site-verification" value="2d32898d-3644-4d66-8b99-dc2546e4e4f2">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Retro Yu-Gi-Oh!</title>
-<meta name="description" content="Free courses for retro Yu-Gi-Oh! formats: Goat (2005) and Edison (2010), from your first summon to a tournament deck.">
+<meta name="description" content="Free courses for retro Yu-Gi-Oh! formats Goat (2005) and Edison (2010), and a duel simulator to play them against the computer.">
 <meta name="theme-color" content="#16110e">
 <link rel="icon" href="img/icon-d4-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/icon-d4-180.png">
@@ -46,6 +46,7 @@ header{padding:16px 0 0;text-align:center}
 .hero{text-align:center;padding:24px 0 0}
 h1{font-size:clamp(30px,4.6vw,54px);line-height:1.03;margin:0 auto 8px;max-width:880px;letter-spacing:-.02em}
 /* The phrase shimmers in place (a soft glow that swells and settles), with no sweeping band (Zack, 2026-11-22). */
+h1 .nw{white-space:nowrap}
 h1 .glow{background:linear-gradient(100deg,#ffd7a8 0%,var(--accent) 45%,#ffb36b 70%,var(--accent) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3.6s ease-in-out infinite}
 .lead{color:var(--muted);font-size:17px;line-height:1.5;max-width:640px;margin:0 auto}
@@ -164,10 +165,26 @@ header .wrap{position:relative}
 }
 </style>
 <script src="/consent.js" defer></script>
-<script src="/bg-monsters.js?v=1" defer></script>
+<script src="/bg-monsters.js?v=7" defer></script>
 <script src="/announce.js" defer></script>
-<link rel="stylesheet" href="/rewind.css?v=12">
+<link rel="stylesheet" href="/rewind.css?v=17">
 <script src="/rewind.js?v=7"></script>
+<!-- Site intro (option B, tape counter, 2026-12-02): hub home only. Plays on every arrival from outside the site and on every
+     reload; skipped when coming from another learnretro.com page, on back/forward, and with reduced motion. -->
+<script>try{(function(){var n=performance.getEntriesByType('navigation')[0],t=n&&n.type,same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+if(t==='back_forward'||(same&&t!=='reload')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.documentElement.classList.add('lr-intro');['rewind','key-1'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='audio';l.href='/sfx/'+f+'.mp3';l.className='lrin-pre';document.head.appendChild(l)})})()}catch(e){}</script>
+<style>
+html.lr-intro::before{content:"";position:fixed;inset:0;z-index:2147483646;background:#100c0a}
+.lrin{position:fixed;inset:0;z-index:2147483647;background:#100c0a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vw,20px);overflow:hidden;will-change:transform;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.lrin-mk{width:clamp(96px,26vw,170px);height:auto;aspect-ratio:1}
+.lrin-rew{font:700 clamp(12px,3.4vw,16px)/1 "Space Mono",ui-monospace,monospace;letter-spacing:.24em;color:#f59e0b}
+.lrin-ctr{font:700 clamp(28px,7vw,56px)/1 "Space Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;color:#f3ead9;display:flex;gap:.35em}
+.lrin-ctr b{color:#ff5b1f}
+.lrin-scan{position:absolute;left:0;right:0;top:0;height:5vh;background:linear-gradient(transparent,rgba(243,234,217,.12),transparent);pointer-events:none}
+.lrin-st{position:absolute;left:0;right:0;bottom:0;height:9px;background:linear-gradient(#ff5b1f 0 3px,transparent 3px 6px,#f59e0b 6px 9px);transform:scaleX(0);transform-origin:left}
+</style>
+<script src="/intro.js?v=4" defer></script>
 </head>
 <body>
 <div class="stage" aria-hidden="true"><canvas id="motes"></canvas></div>
@@ -184,8 +201,8 @@ header .wrap{position:relative}
 </header>
 <main class="wrap">
   <section class="hero">
-    <h1>Learn retro Yu-Gi-Oh! formats, <span class="glow">one step at a time.</span></h1>
-    <p class="lead">Free courses for retro Yu-Gi-Oh! formats: the rules, the cards, the decks and how to think, from your first duel to a tournament deck. Pick a format to start.</p>
+    <h1>Learn and play retro <span class="nw">Yu-Gi-Oh!</span> formats, <span class="glow nw">one step at a time.</span></h1>
+    <p class="lead">Free courses for Goat and Edison, and a duel simulator to play what you learn against the computer. From your first duel to a tournament deck.</p>
   </section>
 
   <section class="formats" aria-label="Formats">
