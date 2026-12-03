@@ -81,7 +81,7 @@ function ogImage(p, cs) {
 function inline(s) {
   return esc(s)
     .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => `<img src="${u}" alt="${a}" loading="lazy">`)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) && !u.startsWith(SITE) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => /^https?:/.test(u) && !/^https?:\/\/(?:[a-z0-9-]+\.)*learnretro\.com(?:[\/?#]|$)/i.test(u) ? t : `<a href="${u}">${t}</a>`) // no links off the site (Zack, 2026-12-01): sources stay as plain text
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 function md(src) {
@@ -131,7 +131,7 @@ const shell = ({ title, desc, canonical, body, type = 'website', image = null })
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="/blog/blog.css?v=3">
-<link rel="stylesheet" href="/rewind.css?v=${RW}">
+<link rel="stylesheet" href="/rewind.css?v=${NEW_CHROME ? 12 : RW}">
 <script src="/rewind.js?v=${RW}"></script>
 <script src="/consent.js" defer></script>
 <script src="/announce.js" defer></script>
@@ -184,7 +184,7 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <p>Learn Retro is a free, fan-made site for learning retro Yu-Gi-Oh! formats, with courses at <a href="https://learnretro.com/">learnretro.com</a> and a duel game at <a href="https://play.learnretro.com/">play.learnretro.com</a>. This page explains, in plain words, what is collected when you use them, why, and how to change it.</p>
 <h2>The short version</h2>
 <ul>
-<li>There are no ads, and nothing is ever sold or shared for advertising.</li>
+<li>The site doesn't sell or share your data for advertising.</li>
 <li>We don't ask for your name, email address or any other personal details.</li>
 <li>We use Google Analytics to count visits. You can turn it off at any time in <a href="#cookie-settings">Cookie settings</a>, and in the EU, the UK and Switzerland it stays off until you say yes.</li>
 <li>The duel game saves finished duels and the problem reports you send, so we can fix bugs and make the computer opponent better. None of it includes your name or your IP address.</li>
