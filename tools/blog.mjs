@@ -235,6 +235,63 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <h2>Contact</h2>
 <p>Questions about this page: message <a href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener">Learn Retro on Instagram</a>.</p>
 </article>` }));
+// The terms of service (Zack, 2026-12-03: "write the terms in a standard terms of service, plain words"). Play profiles agree to them
+// at sign-up, in the same box as the age rule; the game saves TERMS_UPDATED on the profile, so change the game's TERMS
+// (play/js/account.js) to the same date whenever this page's content changes, and players are asked once again.
+const TERMS_UPDATED = '2026-12-03';
+fs.mkdirSync(path.join(ROOT, 'terms'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'terms/index.html'), shell({ title: 'Terms of Service | Learn Retro Yu-Gi-Oh!', desc: 'The rules for using Learn Retro and Learn Retro Play, in plain words.', canonical: `${SITE}/terms/`,
+  body: `<article class="post">
+<h1>Terms of Service</h1>
+<p>These terms cover learnretro.com and the duel game at <a href="https://play.learnretro.com/">play.learnretro.com</a> (together, "Learn Retro"). By using Learn Retro or making a Play profile, you agree to them. If you don't agree, please don't use the site or make a profile.</p>
+<h2>The short version</h2>
+<ul>
+<li>Learn Retro is free and fan-made. It isn't connected to Konami.</li>
+<li>You need to be 13 or older to make a Play profile.</li>
+<li>Be decent: no offensive usernames, no cheating, no attacking or overloading the site.</li>
+<li>Replays you share can be watched by anyone with the link.</li>
+<li>The site comes as is. We work hard to keep it running and your saves safe, but we can't promise it.</li>
+<li>You can delete your profile at any time.</li>
+</ul>
+<h2>Who can use Learn Retro</h2>
+<p>Anyone can read the courses and play the duel game without an account. To make a Play profile you must be 13 or older. If you're under 18, check with a parent or guardian before you make one.</p>
+<h2>Your Play profile</h2>
+<ul>
+<li>Use your own email or Google account, and keep your password to yourself. You're responsible for what happens on your profile.</li>
+<li>One person per profile. Don't sell, share or hand over your profile.</li>
+<li>Your username is shown to other players. It can't pretend to be someone else, or be hateful, sexual, threatening or rude. We may change or remove a username that breaks these rules.</li>
+</ul>
+<h2>Rules for using Learn Retro</h2>
+<p>Don't:</p>
+<ul>
+<li>cheat, or use bots or scripts to play, save duels or vote for you;</li>
+<li>try to break into, overload or get around the limits of the site, the game or our servers;</li>
+<li>copy the site's data in bulk with automated tools;</li>
+<li>send spam, harmful files or anything illegal through problem reports, feature ideas or any other form;</li>
+<li>harass, threaten or bully other players.</li>
+</ul>
+<p>If you break these rules, we may remove what you posted, limit what you can do, or suspend or delete your profile.</p>
+<h2>What you send us</h2>
+<p>Finished duels, problem reports and feature ideas you send help us fix bugs and improve the game. By sending them, you let us use them for that, for free, including to teach the computer opponent how players play. Our <a href="/privacy/">Privacy Policy</a> says exactly what is collected and how it is used.</p>
+<h2>Shared replays</h2>
+<p>When you press Share on a replay, we save a copy of that duel under a link. Anyone with the link can watch it, without signing in. Links don't expire. Only share a replay if you're happy for others to see it. To have a shared replay taken down, message us (see Contact) with its link.</p>
+<h2>Konami and our content</h2>
+<p>Learn Retro is a free fan project. It is not produced by, endorsed by, supported by or affiliated with Konami, 4K Media, Studio Dice or Shueisha. Yu-Gi-Oh! card names, card text and card art belong to their owners and are used to teach and play the game.</p>
+<p>Learn Retro's own lessons, writing and design belong to Learn Retro. You can link to any page and quote short parts with credit, but don't copy whole lessons or pages to republish them.</p>
+<h2>No guarantees</h2>
+<p>Learn Retro is free and provided "as is" and "as available". We don't promise that it will always be online, free of mistakes or bugs, or that the rules, card scripts or the computer opponent will always be exactly right. Saves, decks, stats and replays can be lost; download replays you want to keep. We may change, pause or end any part of Learn Retro at any time.</p>
+<h2>Limits on our responsibility</h2>
+<p>As far as the law allows, Learn Retro and the people who run it aren't responsible for any indirect loss or damage from using, or not being able to use, the site or the game, including lost saves or data. Because the site is free, as far as the law allows, our total responsibility to you for anything is limited to zero dollars. Some places don't allow these limits, so some of them may not apply to you.</p>
+<h2>Links to other places</h2>
+<p>A few buttons send you to other sites, like TCGplayer to buy cards or our social media pages. Those sites have their own terms, and we're not responsible for them.</p>
+<h2>Ending your profile</h2>
+<p>You can delete your Play profile at any time: open Profile, then Account, then Delete my account. We may suspend or delete a profile that breaks these terms. These terms keep applying to anything that happened before the profile ended.</p>
+<h2>Changes to these terms</h2>
+<p>We may update these terms as Learn Retro grows, for example when online play arrives. When we do, the date below changes, and if you have a Play profile, the game asks you to agree to the new version once before you keep using it.</p>
+<p>Last updated: ${fmtDate(TERMS_UPDATED)}.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: message <a href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener">Learn Retro on Instagram</a>.</p>
+</article>` }));
 // Sitemap with lastmod (a post's date; the blog list takes the newest post's date) so Google sees new posts
 // as soon as the daily release publishes them (Zack, 2026-11-29: "make sure these pages can get indexed").
 const live = posts.filter(p => !p.draft && !p.queued);
@@ -243,7 +300,7 @@ const newest = live.length ? live[0].date : TODAY;
 // is committed in this repo, so the daily blog release never lists it before it is published.
 let roadmapLive = false;
 try { execFileSync('git', ['ls-files', '--error-unmatch', 'roadmap/index.html'], { cwd: ROOT, stdio: 'ignore' }); roadmapLive = true; } catch {}
-const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
+const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], [`${SITE}/terms/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `<url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 const urls = entries;
 // RSS feed of the newest 30 posts, linked from every blog page, for readers and search engines.
