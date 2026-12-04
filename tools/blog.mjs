@@ -236,8 +236,8 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <p>Questions about this page: message <a href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener">Learn Retro on Instagram</a>.</p>
 </article>` }));
 // The terms of service (Zack, 2026-12-03: "write the terms in a standard terms of service, plain words"). Play profiles agree to them
-// at sign-up, in the same box as the age rule; the game saves TERMS_UPDATED on the profile, so change the game's TERMS
-// (play/js/account.js) to the same date whenever this page's content changes, and players are asked once again.
+// at sign-up, in the same box as the age rule (only then: Zack, 2026-12-03); the game saves its TERMS date on the profile, so keep
+// TERMS in play/js/account.js the same as TERMS_UPDATED here.
 const TERMS_UPDATED = '2026-12-03';
 fs.mkdirSync(path.join(ROOT, 'terms'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'terms/index.html'), shell({ title: 'Terms of Service | Learn Retro Yu-Gi-Oh!', desc: 'The rules for using Learn Retro and Learn Retro Play, in plain words.', canonical: `${SITE}/terms/`,
@@ -287,7 +287,7 @@ fs.writeFileSync(path.join(ROOT, 'terms/index.html'), shell({ title: 'Terms of S
 <h2>Ending your profile</h2>
 <p>You can delete your Play profile at any time: open Profile, then Account, then Delete my account. We may suspend or delete a profile that breaks these terms. These terms keep applying to anything that happened before the profile ended.</p>
 <h2>Changes to these terms</h2>
-<p>We may update these terms as Learn Retro grows, for example when online play arrives. When we do, the date below changes, and if you have a Play profile, the game asks you to agree to the new version once before you keep using it.</p>
+<p>We may update these terms as Learn Retro grows, for example when online play arrives. When we do, the date below changes. If you keep using Learn Retro after a change, the new version applies.</p>
 <p>Last updated: ${fmtDate(TERMS_UPDATED)}.</p>
 <h2>Contact</h2>
 <p>Questions about these terms: message <a href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener">Learn Retro on Instagram</a>.</p>
