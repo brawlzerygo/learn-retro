@@ -131,7 +131,7 @@ const shell = ({ title, desc, canonical, body, type = 'website', image = null })
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <link rel="stylesheet" href="/blog/blog.css?v=3">
-<link rel="stylesheet" href="/rewind.css?v=${NEW_CHROME ? 17 : RW}">
+<link rel="stylesheet" href="/rewind.css?v=${NEW_CHROME ? 18 : RW}">
 <script src="/rewind.js?v=${RW}"></script>
 <script src="/consent.js" defer></script>
 <script src="/announce.js" defer></script>
@@ -203,6 +203,7 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <h3>Saved duels</h3>
 <p>When you finish a duel, the game sends us that duel: the format, the decks, every move, the computer level, the result, the game version and the type of device (computer, tablet or phone). We use it only to improve how the computer makes its decisions, and for nothing else. It does not include your name or your IP address.</p>
 <p>With "Link my duels" on in the game's Settings (the default), each duel also carries a random ID your browser makes up the first time, so we can tell which duels came from the same browser. The ID is not tied to you in any way. Turn it off and your duels are sent with no ID, and your browser forgets the one it made.</p>
+<p>Your saved duels can be watched as replays from your own devices; share links don't expire.</p>
 <h3>Problem reports</h3>
 <p>If you send a report with "Report a problem", we receive what you typed, the card you picked, the game version, the type of device, and that duel (the decks used and every move), so we can replay it and fix the bug. Please don't type personal details into a report.</p>
 <h3>How our server handles these</h3>
