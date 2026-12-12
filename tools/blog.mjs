@@ -301,7 +301,10 @@ const newest = live.length ? live[0].date : TODAY;
 // is committed in this repo, so the daily blog release never lists it before it is published.
 let roadmapLive = false;
 try { execFileSync('git', ['ls-files', '--error-unmatch', 'roadmap/index.html'], { cwd: ROOT, stdio: 'ignore' }); roadmapLive = true; } catch {}
-const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], [`${SITE}/terms/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
+// Build & buy (/buy/, /buy/cards/, live since 2026-12-11) joins the same way, once buy/index.html is in this repo.
+let buyLive = false;
+try { execFileSync('git', ['ls-files', '--error-unmatch', 'buy/index.html'], { cwd: ROOT, stdio: 'ignore' }); buyLive = true; } catch {}
+const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], [`${SITE}/terms/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...(buyLive ? [[`${SITE}/buy/`, null], [`${SITE}/buy/cards/`, null]] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `<url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 const urls = entries;
 // RSS feed of the newest 30 posts, linked from every blog page, for readers and search engines.
