@@ -2564,10 +2564,10 @@ function deckCost(main,extra){const C=COST();if(!C)return null;const tot=(ids,t)
 const pbxDate=()=>fmtDate(COST().date);
 function deckCostBox(o){window.__pbxDeck=o;const c=deckCost(o.main||[],o.extra||[]);if(!c||c[0]==null){loadCost();return `<div class="pbx" id="pbx" data-kind="deck" data-k="${esc(curKey())}" hidden></div>`}
   const row=(n,v,w,sub)=>v==null?'':`<div class="pbr"><span>${n}</span><b>${w} ${money(v)}</b><small>${sub}</small></div>`;
-  return `<div class="pbx" id="pbx" data-kind="deck" data-k="${esc(curKey())}"><h4>What this deck costs<span>${pbxDate()}</span></h4>${row('Budget',c[0],'from','Cheapest copy of every card, with shipping')}${row('Tournament',c[1],'about','Near Mint modern prints')}${row('Collector',c[2],'about','Original 2010 prints')}<a class="btn small primary" id="pbxbuy" href="${keyToPath('buy')}">Build &amp; buy this deck</a></div>`}
+  return `<div class="pbx" id="pbx" data-kind="deck" data-k="${esc(curKey())}"><h4>What this deck costs<span>${pbxDate()}</span></h4>${row('Budget',c[0],'from','Cheapest copy of every card, with shipping')}${row('Tournament',c[1],'about','Near Mint modern prints')}${row('Collector',c[2],'about',"Each card's first print")}<a class="btn small primary" id="pbxbuy" href="${keyToPath('buy')}">Build &amp; buy this deck</a></div>`}
 function cardCostBox(id){const C=COST();if(!C){loadCost();return `<div class="pbx" id="pbx" data-kind="card" data-id="${id}" data-k="${esc(curKey())}" hidden></div>`}const p=C.p[id];if(!p||p[0]==null)return '';
   const row=(n,v,sub)=>v==null?'':`<div class="pbr"><span>${n}</span><b>${money(v)}</b>${sub?`<small>${sub}</small>`:''}</div>`;
-  return `<div class="pbx pbxc" id="pbx" data-kind="card" data-id="${id}" data-k="${esc(curKey())}"><h4>Price on TCGplayer<span>${pbxDate()}</span></h4>${row('Cheapest copy',p[0],'Lightly or Moderately Played')}${row('Near Mint modern print',p[1])}${row('Original 2010 print',p[2])}</div>`}
+  return `<div class="pbx pbxc" id="pbx" data-kind="card" data-id="${id}" data-k="${esc(curKey())}"><h4>Price on TCGplayer<span>${pbxDate()}</span></h4>${row('Cheapest copy',p[0],'Lightly or Moderately Played')}${row('Near Mint modern print',p[1])}${row('First print',p[2])}</div>`}
 function wirePbx(){const b=document.getElementById('pbxbuy');if(b&&window.__pbxDeck)b.onclick=e=>{e.preventDefault();const o=window.__pbxDeck;buyLoad([...o.main,...(o.extra||[])],o.title||o.name||'');BUY.dealAt=performance.now();go('buy')}}
 function deckLow(d){if(!window.EDISON_PRICES||!d)return null;let t=0;const ids=[...d.main,...d.extra.filter(id=>{const r=BYID.get(id);return r&&BUDGETX.has(r.n)})];for(const id of ids){const p=buyPrice(id,'budget');if(p!=null)t+=p}return t?t+buyShip(ids.map(id=>({id})),t):null}
 // Every deck and what it costs (website-dev, 2026-12-11, Zack: "lets get these pages crushing on seo and search"): a plain,
@@ -2647,6 +2647,10 @@ function ftWire(){
 }
 function renderBuy(){
   if(!DB.length){app.innerHTML=noData();return}
+  // A deck sent from Learn Retro Play (website-dev, 2026-12-11, Zack: "find a way to get people to buy their saved decks from the game"):
+  // /<format>/buy/?deck=<ydke code without ydke://>&name=<deck name> loads that deck once, then the address goes back to plain /buy/.
+  {const q=new URLSearchParams(location.search),dk=q.get('deck');if(dk){history.replaceState(history.state,'',location.pathname);
+    BUY.items=[];BUY.edited=0;buyImport('ydke://'+dk.replace(/ /g,'+').replace(/^ydke:\/\//,''),(q.get('name')||'My deck').slice(0,60));return}}
   buyLoadSets();buyPrefetch();
   const items=buyItems();
   const parts=[['Monsters',r=>isMonR(r)&&!isExtraR(r)],['Spells',r=>r.k==='spell'],['Traps',r=>r.k==='trap']];
