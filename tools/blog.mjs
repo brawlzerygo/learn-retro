@@ -241,7 +241,7 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 // TERMS in play/js/account.js the same as TERMS_UPDATED here.
 const TERMS_UPDATED = '2026-12-03';
 fs.mkdirSync(path.join(ROOT, 'terms'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'terms/index.html'), shell({ title: 'Terms of Service | Learn Retro Yu-Gi-Oh!', desc: 'The rules for using Learn Retro and Learn Retro Play, in plain words.', canonical: `${SITE}/terms/`,
+fs.writeFileSync(path.join(ROOT, 'terms/index.html'), shell({ title: 'Terms of Service | Learn Retro Yu-Gi-Oh!', desc: 'The rules for using Learn Retro, in plain words.', canonical: `${SITE}/terms/`,
   body: `<article class="post">
 <h1>Terms of Service</h1>
 <p>These terms cover learnretro.com and the duel game at <a href="https://play.learnretro.com/">play.learnretro.com</a> (together, "Learn Retro"). By using Learn Retro or making a Play profile, you agree to them. If you don't agree, please don't use the site or make a profile.</p>
@@ -304,7 +304,10 @@ try { execFileSync('git', ['ls-files', '--error-unmatch', 'roadmap/index.html'],
 // Build & buy (/buy/, /buy/cards/, live since 2026-12-11) joins the same way, once buy/index.html is in this repo.
 let buyLive = false;
 try { execFileSync('git', ['ls-files', '--error-unmatch', 'buy/index.html'], { cwd: ROOT, stdio: 'ignore' }); buyLive = true; } catch {}
-const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], [`${SITE}/terms/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...(buyLive ? [[`${SITE}/buy/`, null], [`${SITE}/buy/cards/`, null]] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
+// The per-deck buy pages (/buy/<fmt>/ and /buy/<fmt>/<deck>/, 2026-12-21) join once they are committed here too.
+let buyDecks = [];
+try { buyDecks = execFileSync('git', ['ls-files', 'buy/goat/*index.html', 'buy/edison/*index.html'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).map(f => `${SITE}/${f.replace(/index\.html$/, '')}`); } catch {}
+const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], [`${SITE}/terms/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...(buyLive ? [[`${SITE}/buy/`, null], [`${SITE}/buy/cards/`, null], ...buyDecks.map(u => [u, null])] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `<url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 const urls = entries;
 // RSS feed of the newest 30 posts, linked from every blog page, for readers and search engines.
