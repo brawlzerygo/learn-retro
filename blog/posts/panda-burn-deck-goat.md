@@ -1,5 +1,5 @@
 ---
-title: Panda Burn Deck Guide for Yu-Gi-Oh! Goat Format
+title: Panda Burn Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Panda Burn works in Goat format: Gyaku-Gire Panda with Ojama Trio, Just Desserts and Secret Barrel, and how to beat the deck.
 cards: goat/Gyaku-Gire Panda | goat/Ojama Trio | goat/Giant Rat
@@ -33,6 +33,18 @@ Giant Rat gets Panda onto the field at the right time. If your opponent attacks 
 
 [Giant Trunade](/goat/cards/giant-trunade/) clears the back row on the final turn and returns your own Traps to your hand.
 
+## Tips and common mistakes
+
+- **Use Just Desserts before you attack.** Each Ojama Token you destroy deals 300 damage, but it also takes 500 from Just Desserts and 500 ATK from Panda. Count the monsters while they're all still there.
+- **Pick the right monster with Giant Rat.** Panda is for damage. Exiled Force answers a monster you can't beat. Fairy Lily is EARTH with 400 ATK, so the Rat finds her too.
+- **Don't expect much from Ceasefire and Tokens.** [Ceasefire](/goat/cards/ceasefire/) deals 500 damage for each Effect Monster, and Ojama Tokens aren't Effect Monsters. It pays off when both sides have monsters with effects.
+- **Think about DEF when you pick a lock card.** Gravity Bind leaves Level 4 or higher monsters in Attack Position. Level Limit - Area B turns them to Defense Position, where Panda's piercing damage counts against their DEF. Against a monster with low DEF, that's a much bigger hit.
+- **Watch your Life Points with Fairy Lily.** She needs 2000 for every battle, and she can't use the effect if you have 2000 or less. [Ring of Destruction](/goat/cards/ring-of-destruction/) damages you as well.
+
+## The Panda Burn deck list and what it costs
+
+@@buy goat/panda-burn | Panda Burn
+
 ## How to beat Panda Burn
 
 - **Turn off the Traps.** [Royal Decree](/goat/cards/royal-decree/) or [Jinzo](/goat/cards/jinzo/) stops Ojama Trio, Just Desserts and Secret Barrel together.
@@ -45,6 +57,7 @@ Giant Rat gets Panda onto the field at the right time. If your opponent attacks 
 - [Lesson 13 of the Goat course](/goat/lessons/13-burn-empty-jar-and-lockdown/) covers this kind of deck step by step.
 - [How to beat Burn](/goat/opponents/burn/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/panda-burn/) has the price of every card in the Panda Burn deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

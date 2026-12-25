@@ -1,5 +1,5 @@
 ---
-title: Vayu Turbo Deck Guide for Yu-Gi-Oh! Edison Format
+title: Vayu Turbo Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Vayu Turbo works in Edison format: filling the Graveyard, making Blackwing Armed Wing with Vayu, the key cards, and how to beat it.
 cards: edison/Blackwing - Vayu the Emblem of Honor | edison/Blackwing Armed Wing | edison/Dark Armed Dragon
@@ -30,6 +30,18 @@ Keep count of your DARK monsters. Vayu's effect takes 2 out of the Graveyard, wh
 
 [Deck Devastation Virus](/edison/cards/deck-devastation-virus/) is the other payoff. It Tributes a DARK monster with 2000 or more ATK, and Sirocco, Armed Wing and [Caius the Shadow Monarch](/edison/cards/caius-the-shadow-monarch/) all qualify.
 
+## Tips and common mistakes
+
+- **Get Vayu out of your hand.** Vayu can't be used as Synchro Material, so it does little on the field. Discard it with Dark Grepher, or banish it for [Allure of Darkness](/edison/cards/allure-of-darkness/) and return it later with Burial from a Different Dimension.
+- **Keep a DARK for Allure of Darkness.** After drawing 2, you must banish a DARK monster from your hand. If you have none, your whole hand goes to the Graveyard.
+- **Time Deck Devastation Virus.** The Tribute is a cost, so you can activate it in response to a card that would remove Armed Wing. It destroys monsters with 1500 or less ATK in your opponent's hand and on their field, and it checks their draws until the end of their third turn. Aim for a full hand.
+- **Use Gale as your Tuner.** [Blackwing - Gale the Whirlwind](/edison/cards/blackwing-gale-the-whirlwind/) is Level 3. With Dark Grepher or Armageddon Knight it makes [Blackwing Armor Master](/edison/cards/blackwing-armor-master/), which can't be destroyed by battle. Unlike a Synchro made by Vayu, it keeps its effects.
+- **Let Necro Gardna fix the count.** [Necro Gardna](/edison/cards/necro-gardna/) banishes itself during your opponent's turn to negate an attack. That also removes a DARK from your Graveyard.
+
+## The Vayu Turbo deck list and what it costs
+
+@@buy edison/vayu-turbo | Vayu Turbo
+
 ## How to beat Vayu Turbo
 
 - **Banish the pair.** [D.D. Crow](/edison/cards/d-d-crow/) takes Vayu or Sirocco out of the Graveyard before they're used.
@@ -42,6 +54,7 @@ Keep count of your DARK monsters. Vayu's effect takes 2 out of the Graveyard, wh
 - [Lesson 22 of the Edison course](/edison/lessons/22-vayu-turbo/) covers this kind of deck step by step.
 - [How to beat Vayu Turbo](/edison/opponents/vayu/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/vayu-turbo/) has the price of every card in the Vayu Turbo deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

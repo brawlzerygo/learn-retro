@@ -1,5 +1,5 @@
 ---
-title: Flip Warrior Deck Guide for Yu-Gi-Oh! Goat Format
+title: Flip Warrior Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Flip Warrior works in Goat format: Warriors with Gravekeeper's Spy and Magician of Faith for card advantage, and how to beat it.
 cards: goat/Blade Knight | goat/Gravekeeper's Spy | goat/Magician of Faith
@@ -33,6 +33,18 @@ Magician of Faith works with either. Save her until a strong Spell is in your Gr
 
 [Black Luster Soldier - Envoy of the Beginning](/goat/cards/black-luster-soldier-envoy-of-the-beginning/) is the finisher. Blade Knight, D.D. Warrior Lady and Magician are LIGHT, and Kycoo, Spy and [Don Zaloog](/goat/cards/don-zaloog/) are DARK.
 
+## Tips and common mistakes
+
+- **Pay fixed costs before Solemn Judgment.** Delinquent Duo costs 1000 Life Points and [Premature Burial](/goat/cards/premature-burial/) costs 800. Solemn Judgment takes half of whatever you have left. From 8000, using Duo first leaves you 3500, and using it second leaves 3000.
+- **Take a Set monster with Mind Control.** It can target a face-down monster. Flip Summon it on your side, and you get its Flip Effect.
+- **Don't revive Breaker for his effect.** [Breaker the Magical Warrior](/goat/cards/breaker-the-magical-warrior/) only gets his Spell Counter when he's Normal Summoned. With Premature Burial or [Call of the Haunted](/goat/cards/call-of-the-haunted/), choose Kycoo or D.D. Warrior Lady instead.
+- **Use the second half of Dust Tornado.** After [Dust Tornado](/goat/cards/dust-tornado/) destroys a card, you can Set a Spell or Trap from your hand. Do that on your opponent's turn, and a Trap you Set is ready on yours. It also empties your hand for Blade Knight.
+- **Expect Blade Knight to lose a bonus beside Spy.** He keeps the extra 400 ATK, but he stops negating Flip Effects while you control another monster.
+
+## The Flip Warrior deck list and what it costs
+
+@@buy goat/flip-warrior | Flip Warrior
+
 ## How to beat Flip Warrior
 
 - **Use Nobleman of Crossout on Set monsters.** [Nobleman of Crossout](/goat/cards/nobleman-of-crossout/) on Spy takes the second copy out of the Deck too.
@@ -45,6 +57,7 @@ Magician of Faith works with either. Save her until a strong Spell is in your Gr
 - [Lesson 12 of the Goat course](/goat/lessons/12-warriors-and-the-aggro-decks/) covers this kind of deck step by step.
 - [How to beat Warriors](/goat/opponents/warrior/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/flip-warrior/) has the price of every card in the Flip Warrior deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

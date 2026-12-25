@@ -1,5 +1,5 @@
 ---
-title: Machina Cat Deck Guide for Yu-Gi-Oh! Edison Format
+title: Machina Cat Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Machina Cat works in Edison format: Rescue Cat and Mega Hamster beside Machina Fortress, the Synchro math, and how to beat the deck.
 cards: edison/Rescue Cat | edison/Machina Fortress | edison/Super-Nimble Mega Hamster
@@ -35,6 +35,18 @@ Monsters that go to the Graveyard aren't wasted here. Fortress returns from it, 
 
 Keep at least 2 small Beasts in the Deck. Rescue Cat can't activate without them.
 
+## Tips and common mistakes
+
+- **Let Hamster fetch Airbellum.** Hamster can also put X-Saber Airbellum face-down. On your next turn, Flip Summon it, which doesn't use your Normal Summon. Then Normal Summon Gearframe, and the two make Black Rose Dragon.
+- **Tribute Sangan for Caius.** [Sangan](/edison/cards/sangan/) adds a monster with 1500 or less ATK when it goes from the field to the Graveyard. It can find Rescue Cat, Ryko, Hamster or D.D. Crow. Airbellum has 1600 ATK and Gearframe has 1800, so it can't find those.
+- **Do the math for Fortress.** [Card Trooper](/edison/cards/card-trooper/) is a Level 3 Machine. With Gearframe, that's only 7, one short. With Cyber Dragon it's exactly 8, and a Fortress in your hand can count its own 7 Levels.
+- **Leave Fortress out of Pot of Avarice.** It can come back from the Graveyard, so shuffle in Beasts and used monsters. All 5 targets must still be there when it resolves. If your opponent banishes one in response, you draw nothing.
+- **Search with Charge of the Light Brigade.** [Charge of the Light Brigade](/edison/cards/charge-of-the-light-brigade/) finds Ryko or [Lyla, Lightsworn Sorceress](/edison/cards/lyla-lightsworn-sorceress/). Take Lyla against Spells and Traps, and Ryko against a monster.
+
+## The Machina Cat deck list and what it costs
+
+@@buy edison/machina-cat | Machina Cat
+
 ## How to beat Machina Cat
 
 - **Attack Set monsters with care.** [Nobleman of Crossout](/edison/cards/nobleman-of-crossout/) banishes a face-down Ryko or Hamster along with every other copy in the Main Decks.
@@ -45,6 +57,7 @@ Keep at least 2 small Beasts in the Deck. Rescue Cat can't activate without them
 ## Learn more
 
 - [Build & buy](/buy/edison/machina-cat/) has the price of every card in the Machina Cat deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

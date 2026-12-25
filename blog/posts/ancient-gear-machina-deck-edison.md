@@ -1,5 +1,5 @@
 ---
-title: Ancient Gear Machina Deck Guide for Yu-Gi-Oh! Edison Format
+title: Ancient Gear Machina Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Ancient Gear Machina works in Edison format: Geartown, Gadjiltron Dragon and Machina Fortress, a key Geartown ruling, and how to beat it.
 cards: edison/Ancient Gear Gadjiltron Dragon | edison/Geartown | edison/Machina Fortress
@@ -35,6 +35,18 @@ If you have no way to destroy it, Geartown still helps. Ancient Gear Beast comes
 
 The Ancient Gear monsters are Machines too, so they pay for Machina Fortress. Gadjiltron Dragon is Level 8 and covers the whole cost.
 
+## Tips and common mistakes
+
+- **Don't chain your own removal.** Geartown's effect can miss its timing. If you use Mystical Space Typhoon on it as a response to another card, the destruction isn't the last thing to happen, and no monster comes out. Start the Chain with Typhoon.
+- **Protect the Dragon with Gearframe.** Machina Gearframe can equip itself to any Machine you control. If Gadjiltron Dragon would be destroyed, Gearframe is destroyed in its place.
+- **Pay Life Points when you have no Geartown.** [Mausoleum of the Emperor](/edison/cards/mausoleum-of-the-emperor/) lets you pay 1000 for Ancient Gear Beast or 2000 for Gadjiltron Dragon, with no Tributes. It uses your Normal Summon, and your opponent can use Mausoleum on their turn.
+- **Save Trap Stun for other attackers.** Your Ancient Gear monsters already stop Spells and Traps while they attack. Trap Stun does more on a turn when Fortress or Breaker attacks, or when you expect [Bottomless Trap Hole](/edison/cards/bottomless-trap-hole/) on a Summon.
+- **Don't expect to Summon Machina Force.** Only [Commander Covington](/edison/cards/commander-covington/) can Summon it, and he isn't in this list. It's Level 10, so it's here to pay for Fortress by itself.
+
+## The Ancient Gear Machina deck list and what it costs
+
+@@buy edison/ancient-gear-machina | Ancient Gear Machina
+
 ## How to beat Ancient Gear Machina
 
 - **Leave Geartown alone.** Destroying it with your own [Mystical Space Typhoon](/edison/cards/mystical-space-typhoon/) gives them the Dragon.
@@ -45,6 +57,7 @@ The Ancient Gear monsters are Machines too, so they pay for Machina Fortress. Ga
 ## Learn more
 
 - [Build & buy](/buy/edison/ancient-gear-machina/) has the price of every card in the Ancient Gear Machina deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

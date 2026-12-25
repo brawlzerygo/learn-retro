@@ -1,5 +1,5 @@
 ---
-title: Zombie Turbo Deck Guide for Yu-Gi-Oh! Edison Format
+title: Zombie Turbo Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Zombie Turbo works in Edison format: Book of Life, Mezuki and Plaguespreader Zombie, Synchros and Caius, and how to beat the deck.
 cards: edison/Plaguespreader Zombie | edison/Mezuki | edison/Book of Life
@@ -32,6 +32,18 @@ Goblin Zombie is a good Tribute for Caius and a good Synchro Material, because e
 
 Try to get Mezuki into the Graveyard early with [Foolish Burial](/edison/cards/foolish-burial/). It does its work from there.
 
+## Tips and common mistakes
+
+- **Book of Life needs two targets.** You can't activate it unless there's a monster in your opponent's Graveyard as well as a Zombie in yours. On the first turns, clear one of their monsters before you count on it.
+- **Send Mezuki with Zombie Master.** [Zombie Master](/edison/cards/zombie-master/) sends a monster from your hand to the Graveyard and revives a Level 4 or lower Zombie from either Graveyard. If you send Mezuki, it can then banish itself for a second revival.
+- **Get two uses from Plaguespreader.** Its own effect banishes it when it leaves the field. If you draw it, Normal Summon it and use it as Synchro Material first. Then it's in the Graveyard with its effect still to come.
+- **Pick the card you put on the Deck.** The card you return for Plaguespreader is your next draw, so choose one you'll want next turn.
+- **Use the Emergency Teleport monster that turn.** It's banished in the End Phase. Krebons with a Level 4 Zombie makes [Goyo Guardian](/edison/cards/goyo-guardian/), and [Psychic Commander](/edison/cards/psychic-commander/), a Level 3 Tuner, makes [Black Rose Dragon](/edison/cards/black-rose-dragon/). Either Psychic can also be Tributed for Caius.
+
+## The Zombie Turbo deck list and what it costs
+
+@@buy edison/zombie-turbo | Zombie Turbo
+
 ## How to beat Zombie Turbo
 
 - **Banish from the Graveyard.** [D.D. Crow](/edison/cards/d-d-crow/) on Mezuki or on Book of Life's target stops the revival.
@@ -44,6 +56,7 @@ Try to get Mezuki into the Graveyard early with [Foolish Burial](/edison/cards/f
 - [Lesson 26 of the Edison course](/edison/lessons/26-machina-gadgets-zombies-and-dragons/) covers this kind of deck step by step.
 - [How to beat Diva Zombie](/edison/opponents/zombie/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/zombie-turbo/) has the price of every card in the Zombie Turbo deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

@@ -1,5 +1,5 @@
 ---
-title: GigaVise Deck Guide for Yu-Gi-Oh! Edison Format
+title: GigaVise Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How GigaVise works in Edison format: Gigaplant, Supervise and Super Solar Nutrient, how the Plant combo builds a field, and how to beat it.
 cards: edison/Gigaplant | edison/Lonefire Blossom | edison/Tytannial, Princess of Camellias
@@ -36,6 +36,18 @@ For Synchros, put Copy Plant next to a Level 3 Plant and copy its Level. The two
 
 [Mark of the Rose](/edison/cards/mark-of-the-rose/) takes a monster from your opponent for the last points of damage.
 
+## Tips and common mistakes
+
+- **Group the cards that cost a Normal Summon.** Hidden Armory and Miracle Fertilizer both take away your Normal Summon for the turn, so use them together. With Gigaplant in the Graveyard, Armory adds Supervise, Fertilizer revives Gigaplant, and Supervise gives it its effect.
+- **Remember Armory's other targets.** [D.D.R. - Different Dimension Reincarnation](/edison/cards/d-d-r-different-dimension-reincarnation/) and Mark of the Rose are Equip Spells too, so Hidden Armory can find either one.
+- **Combine Gold Sarcophagus with D.D.R.** [Gold Sarcophagus](/edison/cards/gold-sarcophagus/) banishes a card from your Deck face-up. Banish Gigaplant or Tytannial, then discard a card for D.D.R. to Special Summon it right away. If the discard is Dandylion, you get 2 Tokens as well.
+- **Synchro with an equipped Gigaplant.** [Nettles](/edison/cards/nettles/) is a Level 2 Tuner, and with Gigaplant it makes [Black Brutdrago](/edison/cards/black-brutdrago/), a Level 8 with 3000 ATK. Supervise goes to the Graveyard during that Summon and brings Gigaplant straight back.
+- **Count the turns for Mark of the Rose.** The monster returns to your opponent in your End Phase and comes back in your next Standby Phase. Use it as Synchro Material before then to keep it from going back.
+
+## The GigaVise deck list and what it costs
+
+@@buy edison/gigavise | GigaVise
+
 ## How to beat GigaVise
 
 - **Negate the effects.** [Skill Drain](/edison/cards/skill-drain/) turns off Gigaplant. Lonefire Blossom Tributes itself to activate, so it can still work.
@@ -46,6 +58,7 @@ For Synchros, put Copy Plant next to a Level 3 Plant and copy its Level. The two
 ## Learn more
 
 - [Build & buy](/buy/edison/gigavise/) has the price of every card in the GigaVise deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

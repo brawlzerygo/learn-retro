@@ -1,5 +1,5 @@
 ---
-title: Hybrid Blackwing Deck Guide for Yu-Gi-Oh! Edison Format
+title: Hybrid Blackwing Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Hybrid Blackwings work in Edison format: Shura and Icarus Attack with the Vayu engine, the key cards, and how to beat the deck.
 cards: edison/Blackwing - Shura the Blue Flame | edison/Dark Grepher | edison/Icarus Attack
@@ -29,6 +29,17 @@ This list has no Black Whirlwind, so you don't search a bird every turn. Your No
 
 [Return from the Different Dimension](/edison/cards/return-from-the-different-dimension/) rewards all the banishing. Pay half your Life Points and bring back as many of your banished monsters as you can for one turn.
 
+## Tips and common mistakes
+
+- **Hold Gale in your hand when you can.** Blackwing - Gale the Whirlwind can Special Summon itself if you control another Blackwing, and it halves a monster's ATK and DEF for as long as that monster stays face-up. A Gale that Shura brings from the Deck has its effects negated, so it can't do that.
+- **Use Icarus Attack as a response.** The Tribute is a cost. When your opponent aims a card at one of your Blackwings, Tribute that bird and still destroy 2 cards. Every Blackwing here is a Winged Beast, and a Vayu Tributed this way lands in the Graveyard, where you want it.
+- **Beat a large monster with Sirocco.** In Main Phase 1, Sirocco can give one Blackwing the ATK of all the others. Shura beside one Sirocco reaches 3800. Only that monster can attack this turn, but Shura still gets its effect if it destroys something.
+- **Empty your hand before Morphing Jar flips.** You discard your whole hand, so Set your Traps first. Vayu and Sirocco are fine to discard. Your opponent draws 5 too, so flip it when your hand is the smaller one.
+
+## The Hybrid Blackwing deck list and what it costs
+
+@@buy edison/hybrid-blackwings | Hybrid Blackwing
+
 ## How to beat Hybrid Blackwing
 
 - **Use DARK hate.** [Consecrated Light](/edison/cards/consecrated-light/) stops both players from Summoning or attacking with DARK monsters.
@@ -41,6 +52,7 @@ This list has no Black Whirlwind, so you don't search a bird every turn. Your No
 - [Lesson 19 of the Edison course](/edison/lessons/19-blackwings/) covers this kind of deck step by step.
 - [How to beat Blackwings](/edison/opponents/bw/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/hybrid-blackwings/) has the price of every card in the Hybrid Blackwing deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

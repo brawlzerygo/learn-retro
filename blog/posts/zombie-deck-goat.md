@@ -1,5 +1,5 @@
 ---
-title: Zombie Deck Guide for Yu-Gi-Oh! Goat Format
+title: Zombie Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How the Zombie deck works in Goat format: Pyramid Turtle, Ryu Kokki, Book of Life and three Royal Decree, and how to beat it.
 cards: goat/Ryu Kokki | goat/Pyramid Turtle | goat/Vampire Lord
@@ -35,6 +35,18 @@ Royal Decree suits this deck because it plays almost no other Traps. Once it's f
 
 Book of Life does two jobs. The banish half takes a LIGHT or DARK monster your opponent was saving for a Chaos monster.
 
+## Tips and common mistakes
+
+- **Book of Life needs two targets.** You need a Zombie in your Graveyard and a monster in your opponent's. It also can't be activated while your opponent controls Kycoo. Your own Kycoo doesn't get in the way.
+- **Discard your large Zombies.** [Tribute to the Doomed](/goat/cards/tribute-to-the-doomed/) costs a card and destroys a monster. A Ryu Kokki stuck in your hand is a good discard, because Book of Life can bring it back without a Tribute.
+- **Choose between Ryu Kokki and Vampire Lord.** Take Ryu Kokki when you need ATK. Take Vampire Lord when your opponent relies on card effects to destroy monsters.
+- **Be careful when you revive Vampire Lord.** If he came back with [Premature Burial](/goat/cards/premature-burial/) or Call of the Haunted and your opponent destroys that card, he won't return. Your own card's effect destroyed him, and he only comes back from your opponent's.
+- **Attack bigger Warriors with Ryu Kokki.** Its effect applies at the end of the Damage Step even if it loses the battle. It can trade with a Warrior or Spellcaster that has more ATK.
+
+## The Zombie deck list and what it costs
+
+@@buy goat/zombie | Zombie
+
 ## How to beat Zombie
 
 - **Remove Pyramid Turtle with a card effect.** It only works when destroyed by battle.
@@ -47,6 +59,7 @@ Book of Life does two jobs. The banish half takes a LIGHT or DARK monster your o
 - [Lesson 12 of the Goat course](/goat/lessons/12-warriors-and-the-aggro-decks/) covers this kind of deck step by step.
 - [How to beat Zombies](/goat/opponents/zombie/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/zombie/) has the price of every card in the Zombie deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

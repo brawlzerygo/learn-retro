@@ -1,5 +1,5 @@
 ---
-title: Disaster Dragon Deck Guide for Yu-Gi-Oh! Edison Format
+title: Disaster Dragon Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Disaster Dragon works in Edison format: Koa'ki Meiru Drago, Red-Eyes Darkness Metal Dragon and Red-Eyes Wyvern, and how to beat it.
 cards: edison/Koa'ki Meiru Drago | edison/Red-Eyes Darkness Metal Dragon | edison/Red-Eyes Wyvern
@@ -33,6 +33,18 @@ Watch the conflict between your two best cards. Darkness Metal Dragon is DARK, s
 
 Future Fusion can load the Graveyard with Wyvern, Darkness Metal Dragon and three more Dragons in one move.
 
+## Tips and common mistakes
+
+- **Play Future Fusion before Drago.** Five-Headed Dragon is DARK. While Koa'ki Meiru Drago is face-up, you can't activate Future Fusion to reveal it.
+- **Banish Spear Dragon after it attacks.** Once it attacks, Spear Dragon sits in Defense Position with 0 DEF. In Main Phase 2 you can banish it to Special Summon Darkness Metal Dragon, so your opponent never gets to attack it.
+- **Crash Exploder Dragon.** [Exploder Dragon](/edison/cards/exploder-dragon/) does and takes no battle damage when it attacks. Send it into a face-up monster that's too large for you. When it's destroyed by battle and goes to the Graveyard, it destroys the monster that beat it.
+- **Bring out White Night Dragon.** It's Level 8, so let Darkness Metal Dragon Special Summon it from your hand or Graveyard. It has 3000 ATK, and it negates and destroys any Spell or Trap that targets it.
+- **Discard with a purpose.** [Lightning Vortex](/edison/cards/lightning-vortex/) costs a card from your hand. Red-Eyes Wyvern or Darkness Metal Dragon is a good choice, because Wyvern's effect needs both itself and a Red-Eyes monster in the Graveyard.
+
+## The Disaster Dragon deck list and what it costs
+
+@@buy edison/disaster-dragon | Disaster Dragon
+
 ## How to beat Disaster Dragon
 
 - **Banish the targets.** [D.D. Crow](/edison/cards/d-d-crow/) on Red-Eyes Darkness Metal Dragon stops Wyvern from reviving it.
@@ -43,6 +55,7 @@ Future Fusion can load the Graveyard with Wyvern, Darkness Metal Dragon and thre
 ## Learn more
 
 - [Build & buy](/buy/edison/disaster-dragon/) has the price of every card in the Disaster Dragon deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

@@ -1,5 +1,5 @@
 ---
-title: Chaos Return Deck Guide for Yu-Gi-Oh! Goat Format
+title: Chaos Return Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Chaos Return works in Goat format: Chaos Sorcerer, Zaborg and Return from the Different Dimension as a finisher, and how to beat it.
 cards: goat/Chaos Sorcerer | goat/Return from the Different Dimension | goat/Zaborg the Thunder Monarch
@@ -34,6 +34,18 @@ With Zaborg, Shining Angel and D.D. Warrior Lady banished, that's 2400, 1400 and
 
 Your Life Points drop by half each time you use Return or Solemn Judgment. Decide early which one you expect to pay for.
 
+## Tips and common mistakes
+
+- **Keep a monster with Book of Moon.** A monster brought back by Return is banished in the End Phase. If [Book of Moon](/goat/cards/book-of-moon/) turns it face-down first, it stays on the field.
+- **Tribute one of the returned monsters.** Activate Return in Main Phase 1, then Tribute one of them for Zaborg. The Tribute was going to be banished anyway, and now it goes to the Graveyard.
+- **Don't Summon Zaborg to an empty field.** His effect has to destroy a monster. If he's the only one there, he destroys himself.
+- **Tribute Sangan when you can.** [Sangan](/goat/cards/sangan/) goes to the Graveyard and adds a monster with 1500 or less ATK, such as Spy or Dekoichi, while Zaborg destroys something.
+- **Read the dice before you choose.** If the result you pick for Roulette Barrel matches a face-up monster's Level, you must destroy one, and that can be Barrel itself at Level 4. You may pick a result that matches nothing. It can't destroy monsters above Level 6.
+
+## The Chaos Return deck list and what it costs
+
+@@buy goat/chaos-return | Chaos Return
+
 ## How to beat Chaos Return
 
 - **Bring Kycoo.** [Kycoo the Ghost Destroyer](/goat/cards/kycoo-the-ghost-destroyer/) stops them from banishing cards in Graveyards, so the Chaos monsters stay in the hand.
@@ -46,6 +58,7 @@ Your Life Points drop by half each time you use Return or Solemn Judgment. Decid
 - [Lesson 11 of the Goat course](/goat/lessons/11-chaos-turbo-and-chaos-control/) covers this kind of deck step by step.
 - [How to beat Chaos Control](/goat/opponents/chaos/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/chaos-return/) has the price of every card in the Chaos Return deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

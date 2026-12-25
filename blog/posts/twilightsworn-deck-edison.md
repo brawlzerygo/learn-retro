@@ -1,5 +1,5 @@
 ---
-title: Twilightsworn Deck Guide for Yu-Gi-Oh! Edison Format
+title: Twilightsworn Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Twilightsworn works in Edison format: Lightsworn mills with DARK monsters, Judgment Dragon and Dark Armed Dragon, and how to beat it.
 cards: edison/Judgment Dragon | edison/Dark Armed Dragon | edison/Chaos Sorcerer
@@ -33,6 +33,18 @@ D.D. Crow helps you control the second count. Discarding it adds a DARK to your 
 
 The build in this guide plays 48 cards. The extra cards give a milling deck more turns before it runs out.
 
+## Tips and common mistakes
+
+- **Get Wulf out of your hand.** Wulf can't be Normal Summoned or Set. Discard him for Solar Recharge, or discard him to [Lumina, Lightsworn Summoner](/edison/cards/lumina-lightsworn-summoner/). If another Level 4 or lower Lightsworn is already in your Graveyard, Lumina can bring back the same Wulf you just discarded.
+- **Be careful with Aurkus.** While [Aurkus, Lightsworn Druid](/edison/cards/aurkus-lightsworn-druid/) is face-up, neither player can target Lightsworn monsters with card effects, even in the Graveyard. Your own Lumina and Monster Reincarnation stop working on them.
+- **Use Threatening Roar before an attack is declared.** [Threatening Roar](/edison/cards/threatening-roar/) stops attacks for the turn, but one that has already been declared still goes through. It can be activated in your opponent's Main Phase 1 or at the start of their Battle Phase.
+- **Shuffle back duplicates.** [Pot of Avarice](/edison/cards/pot-of-avarice/) returns 5 monsters to the Deck. Pick second copies and monsters you don't need, and leave 4 different Lightsworn names behind for Judgment Dragon.
+- **Add another Lightsworn beside Garoth.** When a different Lightsworn's effect mills, [Garoth, Lightsworn Warrior](/edison/cards/garoth-lightsworn-warrior/) sends 2 more cards and draws 1 for each Lightsworn monster among them.
+
+## The Twilightsworn deck list and what it costs
+
+@@buy edison/twilightsworn | Twilightsworn
+
 ## How to beat Twilightsworn
 
 - **Attack the Graveyard.** Your own D.D. Crow can break up the 4 names or the 3 DARK monsters.
@@ -44,6 +56,7 @@ The build in this guide plays 48 cards. The extra cards give a milling deck more
 
 - [Lesson 21 of the Edison course](/edison/lessons/21-lightsworn/) covers this kind of deck step by step.
 - [Build & buy](/buy/edison/twilightsworn/) has the price of every card in the Twilightsworn deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

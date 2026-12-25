@@ -1,5 +1,5 @@
 ---
-title: Dimension Fusion Turbo Deck Guide for Yu-Gi-Oh! Goat Format
+title: Dimension Fusion Turbo Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Dimension Fusion Turbo works in Goat format: Bazoo the Soul-Eater, Thunder Dragon and Dimension Fusion, and how to beat the deck.
 cards: goat/Bazoo the Soul-Eater | goat/Thunder Dragon | goat/Dark Magician of Chaos
@@ -33,6 +33,18 @@ Dark Magician of Chaos also returns Dimension Fusion to your hand when it's Summ
 
 Remember that Dimension Fusion works for both players. Check what your opponent has banished before you activate it, especially after a D.D. Warrior Lady or a Chaos monster.
 
+## Tips and common mistakes
+
+- **Get Jinzo into the Graveyard.** Discard [Jinzo](/goat/cards/jinzo/) with Graceful Charity or Card Destruction, then banish him and 2 Thunder Dragons with Bazoo. After Dimension Fusion, the attack is 2500 + 2400 + 1600 + 1600, for 8100. Your opponent can't activate Traps while Jinzo is face-up.
+- **Count your open zones.** Dimension Fusion fills as many Monster Zones as it can. With Bazoo on the field, there's room for 4. If you have more banished, you choose which ones come back.
+- **Discard for value with Lightning Vortex.** [Lightning Vortex](/goat/cards/lightning-vortex/) costs a card and destroys all face-up monsters your opponent controls. A monster you discard for it becomes one more for Bazoo to banish.
+- **You don't have to win that turn.** The monsters from Dimension Fusion stay on the field after the End Phase. If the damage falls short, you still have a full field.
+- **Don't use Scapegoat first.** You can't Special Summon anything else in a turn when you activate Scapegoat. Save it for your opponent's turn.
+
+## The Dimension Fusion Turbo deck list and what it costs
+
+@@buy goat/dimension-fusion-turbo | Dimension Fusion Turbo
+
 ## How to beat Dimension Fusion Turbo
 
 - **Bring Kycoo.** [Kycoo the Ghost Destroyer](/goat/cards/kycoo-the-ghost-destroyer/) stops Bazoo from banishing anything.
@@ -43,6 +55,7 @@ Remember that Dimension Fusion works for both players. Check what your opponent 
 ## Learn more
 
 - [Build & buy](/buy/goat/dimension-fusion-turbo/) has the price of every card in the Dimension Fusion Turbo deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

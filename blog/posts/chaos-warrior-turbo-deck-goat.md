@@ -1,5 +1,5 @@
 ---
-title: Chaos Warrior Turbo Deck Guide for Yu-Gi-Oh! Goat Format
+title: Chaos Warrior Turbo Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Chaos Warrior Turbo works in Goat format: Warriors with Thunder Dragon and Jar of Greed for faster draws, and how to beat the deck.
 cards: goat/Thunder Dragon | goat/Don Zaloog | goat/Black Luster Soldier - Envoy of the Beginning
@@ -35,6 +35,18 @@ In the meantime, play like a Warrior deck. Search for the Warrior you need, atta
 
 The drawback is that no monster except Thunder Dragon has a second copy. If an important one is banished, plan the rest of the game without it.
 
+## Tips and common mistakes
+
+- **Use Thunder Dragon's effect first.** It only works when you discard it for its own effect. Thrown away by Graceful Charity or Card Destruction, it adds nothing, so search with the first copy and then discard the other two.
+- **Don't discard Black Luster Soldier.** [Premature Burial](/goat/cards/premature-burial/) and [Call of the Haunted](/goat/cards/call-of-the-haunted/) can only bring him back after he has been Special Summoned by his own method. If he's discarded from your hand, neither one works.
+- **Don't revive Spirit Reaper.** Both of those cards target it, so its own effect destroys it right after it's Summoned.
+- **Name the Type with your own field in mind.** Tribe-Infecting Virus destroys your monsters too. It's an Aqua, so it survives if you name Warrior, but your Don Zaloog doesn't.
+- **Split your searches.** Reinforcement of the Army only finds Warriors. Use Sangan for the rest: Spirit Reaper, Sinister Serpent or [Injection Fairy Lily](/goat/cards/injection-fairy-lily/), who can reach 3400 ATK in a battle.
+
+## The Chaos Warrior Turbo deck list and what it costs
+
+@@buy goat/chaos-warrior-turbo | Chaos Warrior Turbo
+
 ## How to beat Chaos Warrior Turbo
 
 - **Attack the Graveyard.** With Kycoo on your side, they can't banish for Black Luster Soldier.
@@ -47,6 +59,7 @@ The drawback is that no monster except Thunder Dragon has a second copy. If an i
 - [Lesson 12 of the Goat course](/goat/lessons/12-warriors-and-the-aggro-decks/) covers this kind of deck step by step.
 - [How to beat Warriors](/goat/opponents/warrior/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/chaos-warrior-turbo/) has the price of every card in the Chaos Warrior Turbo deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

@@ -1,5 +1,5 @@
 ---
-title: Burn Deck Guide for Yu-Gi-Oh! Goat Format
+title: Burn Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How the Burn deck works in Goat format: Ojama Trio with Just Desserts, Secret Barrel, Des Koala and Desert Sunlight, and how to beat it.
 cards: goat/Des Koala | goat/Just Desserts | goat/Ojama Trio
@@ -31,6 +31,18 @@ Des Koala is strongest early. Against 6 cards in hand it deals 2400. Set it, the
 
 Add up the damage you hold every turn. Once your cards reach their Life Points, stop defending and use them.
 
+## Tips and common mistakes
+
+- **Set your Traps before you flip Morphing Jar.** It discards your whole hand, and cards on the field are safe from that.
+- **Watch the Monster Zones.** Ojama Trio can't be activated unless your opponent has 3 open Monster Zones. Use it before they reach 3 monsters.
+- **Ceasefire and Flip Effects don't mix.** [Ceasefire](/goat/cards/ceasefire/) turns every face-down Defense Position monster face-up without activating Flip Effects, then deals 500 damage for each Effect Monster on both sides. If you want the damage from Des Koala as well, flip it first.
+- **Discard both Night Assailants together.** When [Night Assailant](/goat/cards/night-assailant/) goes from your hand to the Graveyard, it returns a different Flip Effect monster from there to your hand. Discard two with [Graceful Charity](/goat/cards/graceful-charity/) and each one returns the other.
+- **Set Big Shield Gardna.** While it's face-down, it negates a Spell that targets only it, such as Nobleman of Crossout. After it's attacked, it moves to Attack Position with 100 ATK. Desert Sunlight puts it back in Defense Position.
+
+## The Burn deck list and what it costs
+
+@@buy goat/burn | Burn
+
 ## How to beat Burn
 
 - **Turn off the Traps.** [Jinzo](/goat/cards/jinzo/) and [Royal Decree](/goat/cards/royal-decree/) stop most of the damage.
@@ -43,6 +55,7 @@ Add up the damage you hold every turn. Once your cards reach their Life Points, 
 - [Lesson 13 of the Goat course](/goat/lessons/13-burn-empty-jar-and-lockdown/) covers this kind of deck step by step.
 - [How to beat Burn](/goat/opponents/burn/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/burn/) has the price of every card in the Burn deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

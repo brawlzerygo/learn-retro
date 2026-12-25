@@ -1,5 +1,5 @@
 ---
-title: Cat Burn Deck Guide for Yu-Gi-Oh! Goat Format
+title: Cat Burn Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Cat Burn works in Goat format: Rescue Cat, Last Will, Amazoness Archer and The Big March of Animals, and how to beat the deck.
 cards: goat/Rescue Cat | goat/Amazoness Archer | goat/Cyber-Stein
@@ -35,6 +35,18 @@ Last Will is also strong with [Exiled Force](/goat/cards/exiled-force/). Activat
 
 Last Will and Rescue Cat both had their text changed after 2005. This guide uses the Goat format versions, and their card pages show the newer wording.
 
+## Tips and common mistakes
+
+- **Use The Big March of Animals last.** It counts your face-up Beasts once, when it resolves. A Beast that arrives later gets nothing and adds nothing. Sheep Tokens in Defense Position do count.
+- **Turn a Beast into Thousand-Eyes Restrict.** Milus Radiant is Level 1. Summon it with Rescue Cat, then Tribute it for [Metamorphosis](/goat/cards/metamorphosis/) to get [Thousand-Eyes Restrict](/goat/cards/thousand-eyes-restrict/), which can take a monster. Your other monsters can't attack while it's face-up, so do this on a turn when you're defending.
+- **Tribute a Beast for Enemy Controller.** The Beasts from Rescue Cat are destroyed in the End Phase. [Enemy Controller](/goat/cards/enemy-controller/) can Tribute one first to take a monster.
+- **Use Last Will in battle.** Activate it in Main Phase 1. If your monster is then destroyed in the Battle Phase, Last Will brings out a new one that can still attack.
+- **Add up your costs.** Cyber-Stein takes 5000 Life Points, [Premature Burial](/goat/cards/premature-burial/) takes 800 and [Injection Fairy Lily](/goat/cards/injection-fairy-lily/) takes 2000 for a battle. All three in one turn leave you 200 out of 8000.
+
+## The Cat Burn deck list and what it costs
+
+@@buy goat/cat-burn | Cat Burn
+
 ## How to beat Cat Burn
 
 - **Count Amazoness Archer's damage.** Each pair of monsters is 1200, so 4 Tokens and Archer take 2400 Life Points without an attack.
@@ -45,6 +57,7 @@ Last Will and Rescue Cat both had their text changed after 2005. This guide uses
 ## Learn more
 
 - [Build & buy](/buy/goat/cat-burn/) has the price of every card in the Cat Burn deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

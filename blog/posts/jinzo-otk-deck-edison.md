@@ -1,5 +1,5 @@
 ---
-title: Jinzo OTK Deck Guide for Yu-Gi-Oh! Edison Format
+title: Jinzo OTK Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Jinzo OTK works in Edison format: Future Fusion, three Jinzo - Returner and Limiter Removal in one turn, plus how to beat it.
 cards: edison/Jinzo | edison/Jinzo - Returner | edison/Future Fusion
@@ -33,6 +33,18 @@ A smaller version works too. With a Jinzo already in the Graveyard, Armageddon K
 
 One thing to avoid: discarding Returner to Summon Machina Fortress. The Fortress Summon happens after the discard, so Returner misses its timing and brings nothing back.
 
+## Tips and common mistakes
+
+- **A drawn piece doesn't end the plan.** Future Fusion only sends cards from the Deck. With one Jinzo or one Returner stuck in your hand, you still get 2 Jinzo. That's 4800 damage, or 9600 with Limiter Removal, against an empty field.
+- **Save Limiter Removal for the Battle Phase.** It's a Quick-Play Spell and only affects Machines you control when it resolves. Its drawback matters little here, because the revived Jinzo are destroyed in your End Phase anyway.
+- **Use Dark Grepher as a second combo.** [Dark Grepher](/edison/cards/dark-grepher/) Special Summons himself by discarding a Level 5 or higher DARK, so discard Jinzo. Then discard another DARK to send Returner from the Deck. Returner brings Jinzo back, and you haven't used your Normal Summon.
+- **Your own Traps go dark too.** Jinzo shuts off [Mirror Force](/edison/cards/mirror-force/), [Solemn Judgment](/edison/cards/solemn-judgment/) and the rest of your Set Traps. Activate what you need before he arrives.
+- **Pay for Fortress with Jinzo.** Jinzo is a Level 6 Machine and Gearframe is Level 4, so the two cover Machina Fortress. That also puts a Jinzo in the Graveyard for a later Returner.
+
+## The Jinzo OTK deck list and what it costs
+
+@@buy edison/jinzo-otk | Jinzo OTK
+
 ## How to beat Jinzo OTK
 
 - **Banish a target.** Chain [D.D. Crow](/edison/cards/d-d-crow/) to a Returner's effect and banish the Jinzo it aimed at.
@@ -43,6 +55,7 @@ One thing to avoid: discarding Returner to Summon Machina Fortress. The Fortress
 ## Learn more
 
 - [Build & buy](/buy/edison/jinzo-otk/) has the price of every card in the Jinzo OTK deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

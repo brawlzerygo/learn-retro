@@ -1,5 +1,5 @@
 ---
-title: Frog OTK Deck Guide for Yu-Gi-Oh! Edison Format
+title: Frog OTK Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Frog OTK works in Edison format: Substitoad, Swap Frog and Fishborg Blaster, the draw cards behind them, and how to beat the deck.
 cards: edison/Substitoad | edison/Swap Frog | edison/Fishborg Blaster
@@ -34,6 +34,18 @@ Know this ruling: if you Tribute Dupe Frog for Substitoad, Dupe Frog misses its 
 
 [Giant Trunade](/edison/cards/giant-trunade/) and [Heavy Storm](/edison/cards/heavy-storm/) clear the way for the attack.
 
+## Tips and common mistakes
+
+- **Choose the first discard well.** Fishborg Blaster is WATER, so you can discard it for Swap Frog, and the Graveyard is where it works. Dupe Frog is a poor discard, because its search only happens when it leaves the field.
+- **Play Salvage before Moray of Greed.** Salvage picks up 2 Frogs, then Moray shuffles 2 WATER monsters from your hand into the Deck and draws 3. The two Spells give you 3 new cards and put Frogs back where Substitoad can find them.
+- **Discard Dandylion to Fishborg.** [Dandylion](/edison/cards/dandylion/) makes 2 Fluff Tokens whenever it reaches the Graveyard. Substitoad can Tribute both Tokens. They're WIND, so they can't be used in a Synchro Summon with Fishborg.
+- **Stack Reckless Greed.** Each copy draws 2 cards and skips your next 2 Draw Phases. The skipped phases don't add up, so 2 copies in one turn draw 4 cards for the same penalty.
+- **Finish with Armory Arm.** Fishborg and [Beelze Frog](/edison/cards/beelze-frog/) make a Level 4 [Armory Arm](/edison/cards/armory-arm/). Equipped to a monster, it adds 1000 ATK and deals damage equal to the ATK of a monster that monster destroys by battle.
+
+## The Frog OTK deck list and what it costs
+
+@@buy edison/frog-otk | Frog OTK
+
 ## How to beat Frog OTK
 
 - **Stop the Special Summons.** [Fossil Dyna Pachycephalo](/edison/cards/fossil-dyna-pachycephalo/) and [Vanity's Fiend](/edison/cards/vanity-s-fiend/) shut the combo off while they're face-up. [Royal Oppression](/edison/cards/royal-oppression/) stops one Summon for each 800 Life Points you pay.
@@ -44,6 +56,7 @@ Know this ruling: if you Tribute Dupe Frog for Substitoad, Dupe Frog misses its 
 ## Learn more
 
 - [Build & buy](/buy/edison/frog-otk/) has the price of every card in the Frog OTK deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

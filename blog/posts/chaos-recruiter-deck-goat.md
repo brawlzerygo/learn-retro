@@ -1,5 +1,5 @@
 ---
-title: Chaos Recruiter Deck Guide for Yu-Gi-Oh! Goat Format
+title: Chaos Recruiter Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Chaos Recruiter works in Goat format: Shining Angel, Mystic Tomato and Newdoria feeding three Chaos Sorcerer, and how to beat the deck.
 cards: goat/Chaos Sorcerer | goat/Shining Angel | goat/Mystic Tomato
@@ -33,6 +33,18 @@ Creature Swap is good here because your monsters are easy to give away. Swap a T
 
 Count your Graveyard before each turn. Three Chaos Sorcerer and one [Black Luster Soldier - Envoy of the Beginning](/goat/cards/black-luster-soldier-envoy-of-the-beginning/) all want one LIGHT and one DARK.
 
+## Tips and common mistakes
+
+- **Attack with Asura Priest before the others.** It can't attack directly in a turn when it has attacked a monster. Let it clear the field, then send your other monsters at Life Points.
+- **Pair Tsukuyomi with Nobleman.** Turn a face-up monster face-down with Tsukuyomi, then banish it with [Nobleman of Crossout](/goat/cards/nobleman-of-crossout/). Don't do this to a monster you want Chaos Sorcerer to banish, since Sorcerer needs a face-up target.
+- **Newdoria has to destroy something.** Its effect isn't optional. If the only monster left on the field is yours, you lose it. Attacking a larger monster with Newdoria is fine, because that monster is still there to be destroyed.
+- **Time Creature Swap.** Your opponent chooses which monster they give you, so it's at its best when they control only one.
+- **Leave Magician of Faith in the Deck.** Shining Angel can find [Magician of Faith](/goat/cards/magician-of-faith/), but she arrives face-up, so her Flip Effect doesn't activate. D.D. Warrior Lady is usually more useful there.
+
+## The Chaos Recruiter deck list and what it costs
+
+@@buy goat/chaos-recruiter | Chaos Recruiter
+
 ## How to beat Chaos Recruiter
 
 - **Don't destroy the recruiters by battle.** If you remove them with a card effect, no new monster comes from the Deck.
@@ -45,6 +57,7 @@ Count your Graveyard before each turn. Three Chaos Sorcerer and one [Black Luste
 - [Lesson 12 of the Goat course](/goat/lessons/12-warriors-and-the-aggro-decks/) covers this kind of deck step by step.
 - [How to beat Chaos Recruiter](/goat/opponents/recruiter/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/chaos-recruiter/) has the price of every card in the Chaos Recruiter deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

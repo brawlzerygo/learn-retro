@@ -1,5 +1,5 @@
 ---
-title: Drain Burn Deck Guide for Yu-Gi-Oh! Goat Format
+title: Drain Burn Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Drain Burn works in Goat format: Skill Drain with Wave-Motion Cannon and lock cards, the key cards, and how to beat the deck.
 cards: goat/Skill Drain | goat/Wave-Motion Cannon | goat/Ryu Kokki
@@ -35,6 +35,18 @@ If the lock isn't there, attack. Pyramid Turtle can bring out [Ryu Kokki](/goat/
 
 Watch your Life Points. Skill Drain, Seven Tools and Solemn Judgment all cost some, and another Burn deck will take advantage of that.
 
+## Tips and common mistakes
+
+- **Use your own effects before Skill Drain.** [Morphing Jar](/goat/cards/morphing-jar/) draws nothing when it's flipped under Skill Drain, and Breaker the Magical Warrior loses his Spell Counter. If you have either one, use it first.
+- **Chain Skill Drain to an effect.** Leave it Set until your opponent activates a monster's effect that you want to stop. The monster must still be face-up on the field when Skill Drain resolves. [Exiled Force](/goat/cards/exiled-force/) Tributes itself, so its effect goes through.
+- **Match the counter to the threat.** Seven Tools answers [Royal Decree](/goat/cards/royal-decree/), and Magic Jammer answers Heavy Storm. Save Solemn Judgment for Summons, since the other two can't stop those.
+- **Have Skill Drain up before Jinzo.** If it's already face-up, [Jinzo](/goat/cards/jinzo/) can't negate your Traps. If Jinzo arrives first, you can't activate it.
+- **Your lock stops you too.** Giant Rat and Pyramid Turtle are Level 4, and Ryu Kokki is Level 6. None of them can attack under Gravity Bind, so do your attacking before you play it.
+
+## The Drain Burn deck list and what it costs
+
+@@buy goat/drain-burn | Drain Burn
+
 ## How to beat Drain Burn
 
 - **Attack early.** The deck has only 11 monsters and needs time.
@@ -47,6 +59,7 @@ Watch your Life Points. Skill Drain, Seven Tools and Solemn Judgment all cost so
 - [Lesson 13 of the Goat course](/goat/lessons/13-burn-empty-jar-and-lockdown/) covers this kind of deck step by step.
 - [How to beat Burn](/goat/opponents/burn/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/drain-burn/) has the price of every card in the Drain Burn deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

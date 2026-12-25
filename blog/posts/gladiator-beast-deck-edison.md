@@ -1,5 +1,5 @@
 ---
-title: Gladiator Beast Deck Guide for Yu-Gi-Oh! Edison Format
+title: Gladiator Beast Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Gladiator Beasts work in Edison format: tagging out after battle, making Gyzarus and Heraklinos, the key cards, and how to beat the deck.
 cards: edison/Gladiator Beast Laquari | edison/Gladiator Beast Gyzarus | edison/Gladiator Beast Heraklinos
@@ -36,6 +36,18 @@ Gyzarus can tag out too. If it battled, shuffle it into the Extra Deck and Speci
 
 [Rescue Cat](/edison/cards/rescue-cat/) fits because Test Tiger and [Gladiator Beast Samnite](/edison/cards/gladiator-beast-samnite/) are both Level 3 Beasts. Cat brings out one of each.
 
+## Tips and common mistakes
+
+- **Check for a target first.** The tag-in effects of Murmillo and Bestiari aren't optional. If Murmillo is the only face-up monster when he arrives, he destroys himself. If the only Spells and Traps on the field are yours, Bestiari destroys one of those.
+- **Learn Secutor.** [Gladiator Beast Secutor](/edison/cards/gladiator-beast-secutor/) has only 400 ATK, but if he was tagged in and then battles, he brings 2 Gladiator Beasts from the Deck at the end of that Battle Phase and stays on the field. Test Tiger can fetch him before you attack.
+- **Pair him with Waboku.** [Waboku](/edison/cards/waboku/) stops battle damage to you and keeps your monsters from being destroyed by battle that turn. The battle still counts, so Secutor or any other Gladiator Beast can use its effect afterward.
+- **Play Cold Wave first.** [Cold Wave](/edison/cards/cold-wave/) can only be activated at the start of Main Phase 1. It also stops your own Spells and Traps until your next turn, so War Chariot can't help on your opponent's turn.
+- **Tag into defense when you're ahead.** [Gladiator Beast Hoplomus](/edison/cards/gladiator-beast-hoplomus/) has 2400 DEF when tagged in, and [Gladiator Beast Retiari](/edison/cards/gladiator-beast-retiari/) banishes a card from your opponent's Graveyard.
+
+## The Gladiator Beast deck list and what it costs
+
+@@buy edison/gladiator-beasts | Gladiator Beast
+
 ## How to beat Gladiator Beast
 
 - **Stop the battle.** [Dimensional Prison](/edison/cards/dimensional-prison/) banishes the attacker before damage, so it never tags out.
@@ -48,6 +60,7 @@ Gyzarus can tag out too. If it battled, shuffle it into the Extra Deck and Speci
 - [Lesson 25 of the Edison course](/edison/lessons/25-gladiator-beasts/) covers this kind of deck step by step.
 - [How to beat Gladiator Beasts](/edison/opponents/gb/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/gladiator-beasts/) has the price of every card in the Gladiator Beast deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

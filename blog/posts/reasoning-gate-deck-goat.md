@@ -1,5 +1,5 @@
 ---
-title: Reasoning Gate Deck Guide for Yu-Gi-Oh! Goat Format
+title: Reasoning Gate Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Reasoning Gate works in Goat format: Reasoning, Monster Gate and Dimension Fusion for a one-turn win, and how to beat the deck.
 cards: goat/Dark Magician of Chaos | goat/Sacred Crane | goat/Blowback Dragon
@@ -34,6 +34,18 @@ Dark Magician of Chaos connects it all. Every time it's Summoned, it gives you a
 
 Seven monsters in this list can be Summoned by Reasoning, and 3 of them are Sacred Crane. Level 4 is the number that stops it most often.
 
+## Tips and common mistakes
+
+- **Look through the cards you just milled.** If Monster Gate brings out Dark Magician of Chaos, he can return a Spell that was sent to the Graveyard by that same Monster Gate.
+- **Never use Scapegoat on your winning turn.** You can't Summon anything else in a turn when you activate it, so Reasoning and Dimension Fusion are shut off.
+- **Summon the Chaos monsters properly first.** Dimension Fusion can't bring back Chaos Sorcerer or Black Luster Soldier unless they were Special Summoned by their own method earlier. If they were milled and then banished, they stay banished.
+- **Count Sacred Crane as cards.** Dimension Fusion, [Premature Burial](/goat/cards/premature-burial/) and [Call of the Haunted](/goat/cards/call-of-the-haunted/) are all Special Summons, so Crane draws with each one. Three banished Cranes make Dimension Fusion draw 3.
+- **Don't let Thousand-Eyes Restrict stop you.** While it's face-up, your other monsters can't attack either. Take a monster with it, then Tribute it for Monster Gate before your Battle Phase. It's also the only Fusion Monster in this list, so Metamorphosis needs a Level 1 monster.
+
+## The Reasoning Gate deck list and what it costs
+
+@@buy goat/reasoning-gate | Reasoning Gate
+
 ## How to beat Reasoning Gate
 
 - **Hold a stall card.** Scapegoat or [Threatening Roar](/goat/cards/threatening-roar/) in response to Giant Trunade can waste the whole turn.
@@ -46,6 +58,7 @@ Seven monsters in this list can be Summoned by Reasoning, and 3 of them are Sacr
 - [Lesson 13 of the Goat course](/goat/lessons/13-burn-empty-jar-and-lockdown/) covers this kind of deck step by step.
 - [How to beat Reasoning Gate](/goat/opponents/gate/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/reasoning-gate/) has the price of every card in the Reasoning Gate deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

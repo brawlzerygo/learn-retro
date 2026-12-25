@@ -1,5 +1,5 @@
 ---
-title: Stein Gate Turbo Deck Guide for Yu-Gi-Oh! Goat Format
+title: Stein Gate Turbo Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Stein Gate Turbo works in Goat format: Reasoning, Monster Gate, Limiter Removal and Cyber-Stein for one-turn wins, and how to beat it.
 cards: goat/Fusilier Dragon, the Dual-Mode Beast | goat/Cyber-Stein | goat/Gatling Dragon
@@ -40,6 +40,18 @@ Your opponent has to guess a Level for Reasoning. The monsters here are spread o
 
 [Metamorphosis](/goat/cards/metamorphosis/) on [Dark Magician of Chaos](/goat/cards/dark-magician-of-chaos/) is a third path. Both it and [Gatling Dragon](/goat/cards/gatling-dragon/) are Level 8, and Gatling is a Machine for Limiter Removal.
 
+## Tips and common mistakes
+
+- **Two Limiter Removal multiply.** The second copy doubles the ATK again. Even Blowback Dragon goes from 2300 to 4600 to 9200, so one Machine can win against an empty field.
+- **Count Upstart Goblin.** [Upstart Goblin](/goat/cards/upstart-goblin/) gives your opponent 1000 Life Points. From a full 8000, that's 9000, and the 8400 from Master of Oz with Megamorph is no longer enough.
+- **Check Life Points before Megamorph.** While yours are higher, it halves the original ATK instead. When they're equal, it does nothing.
+- **Tribute what's about to be destroyed.** [Cannon Soldier](/goat/cards/cannon-soldier/) deals 500 damage for each monster you Tribute, including itself. In Main Phase 2, use it on the Machines that Limiter Removal will destroy in the End Phase. Four Sheep Tokens are worth 2000.
+- **Normal Summon Fusilier Dragon for Metamorphosis.** Without a Tribute it has only 1400 ATK, but it's still Level 7. Metamorphosis turns it into [Twin-Headed Thunder Dragon](/goat/cards/twin-headed-thunder-dragon/) with 2800 ATK.
+
+## The Stein Gate Turbo deck list and what it costs
+
+@@buy goat/stein-gate-turbo | Stein Gate Turbo
+
 ## How to beat Stein Gate Turbo
 
 - **Chain a stall card.** Scapegoat or [Threatening Roar](/goat/cards/threatening-roar/) in response to Giant Trunade holds the turn.
@@ -51,6 +63,7 @@ Your opponent has to guess a Level for Reasoning. The monsters here are spread o
 
 - [How to beat Reasoning Gate](/goat/opponents/gate/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/stein-gate-turbo/) has the price of every card in the Stein Gate Turbo deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

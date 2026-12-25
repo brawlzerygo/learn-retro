@@ -1,5 +1,5 @@
 ---
-title: Frog Monarch Deck Guide for Yu-Gi-Oh! Edison Format
+title: Frog Monarch Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Frog Monarch works in Edison format: Treeborn Frog, Raiza and Caius, the two Dupe Frog lock, and how to beat the deck.
 cards: edison/Raiza the Storm Monarch | edison/Treeborn Frog | edison/Dupe Frog
@@ -29,6 +29,18 @@ Your Traps should be used before your next Standby Phase, or Treeborn stays in t
 
 Junk Synchron and a Level 2 Frog make a Level 5 Synchro: [Ally of Justice Catastor](/edison/cards/ally-of-justice-catastor/), [Magical Android](/edison/cards/magical-android/) or [Junk Warrior](/edison/cards/junk-warrior/).
 
+## Tips and common mistakes
+
+- **Give Raiza a target.** His effect isn't optional. If your opponent has no cards on the field, he has to return one of yours, and that can be Raiza himself.
+- **Know what costs a draw.** A Synchro or Fusion Monster goes back to the Extra Deck, so your opponent still draws a new card. To take their draw, return a Main Deck monster, a Spell or a Trap.
+- **Use Raiza twice.** Swap Frog can return Raiza to your hand as its cost once his work is done. On a later turn, Treeborn Frog pays for him again.
+- **Keep Flip Flop Frog Set.** When [Flip Flop Frog](/edison/cards/flip-flop-frog/) is flipped face-up, you can return as many monsters to the hand as you control Frogs. It doesn't target, and it can turn itself face-down again once per turn. If it's flipped by an attack, it counts itself.
+- **Hold My Body as a Shield.** [My Body as a Shield](/edison/cards/my-body-as-a-shield/) is a Quick-Play Spell, so on your own turn you can play it from your hand without Setting it. Pay 1500 Life Points to stop a card like [Torrential Tribute](/edison/cards/torrential-tribute/) that would destroy your monsters.
+
+## The Frog Monarch deck list and what it costs
+
+@@buy edison/frog-monarch | Frog Monarch
+
 ## How to beat Frog Monarch
 
 - **Banish Treeborn Frog.** [D.D. Crow](/edison/cards/d-d-crow/) is the cleanest answer.
@@ -41,6 +53,7 @@ Junk Synchron and a Level 2 Frog make a Level 5 Synchro: [Ally of Justice Catast
 - [Lesson 24 of the Edison course](/edison/lessons/24-frog-monarchs/) covers this kind of deck step by step.
 - [How to beat Frog Monarchs](/edison/opponents/frog/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/frog-monarch/) has the price of every card in the Frog Monarch deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

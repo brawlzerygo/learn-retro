@@ -1,5 +1,5 @@
 ---
-title: Six Samurai Deck Guide for Yu-Gi-Oh! Edison Format
+title: Six Samurai Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Six Samurai work in Edison format: Grandmaster, Gateway of the Six and Six Samurai United, the key cards, and how to beat the deck.
 cards: edison/Grandmaster of the Six Samurai | edison/Great Shogun Shien | edison/The Six Samurai - Zanji
@@ -34,6 +34,18 @@ With two names out, their effects switch on. Use Yaichi on a Set card before you
 
 Great Shogun Shien is the finisher. Limiting your opponent to one Spell or Trap a turn makes it hard for them to stop the attack and rebuild.
 
+## Tips and common mistakes
+
+- **Choose what to lose.** Zanji, Irou, Yaichi, [The Six Samurai - Kamon](/edison/cards/the-six-samurai-kamon/) and Shien can each destroy another Six Samurai in their place. If Zanji gives up his only partner in a battle, he survives, but his own effect no longer works.
+- **Spend the counters on United.** Gateway removes Bushido Counters from anywhere on your field, so the ones on Six Samurai United can help pay. Compare that with the cards United would draw.
+- **Tribute the right monster for Hand.** Hand of the Six Samurai can Tribute itself. You can also Tribute a monster that's about to be destroyed or that has already attacked. The effect has no once-per-turn limit, but you need another Six Samurai each time.
+- **Equip Spirit.** [Spirit of the Six Samurai](/edison/cards/spirit-of-the-six-samurai/) gives a Six Samurai 500 ATK and DEF, and is destroyed in its place. You draw a card each time the equipped monster destroys an opponent's monster by battle.
+- **Set the drawing Traps early.** [Jar of Greed](/edison/cards/jar-of-greed/) and [Legacy of Yata-Garasu](/edison/cards/legacy-of-yata-garasu/) each draw a card at almost any time. If your opponent tries to destroy one, activate it in response and you lose nothing.
+
+## The Six Samurai deck list and what it costs
+
+@@buy edison/six-samurai | Six Samurai
+
 ## How to beat Six Samurai
 
 - **Keep them to one monster.** Irou, Yaichi and Zanji do nothing special alone. Remove the first one before the second arrives.
@@ -44,6 +56,7 @@ Great Shogun Shien is the finisher. Limiting your opponent to one Spell or Trap 
 ## Learn more
 
 - [Build & buy](/buy/edison/six-samurai/) has the price of every card in the Six Samurai deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

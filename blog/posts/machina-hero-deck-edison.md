@@ -1,5 +1,5 @@
 ---
-title: Machina Hero Deck Guide for Yu-Gi-Oh! Edison Format
+title: Machina Hero Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Machina Hero works in Edison format: Machina Fortress beside Absolute Zero and Gaia, Cyber Eltanin, the key cards, and how to beat it.
 cards: edison/Machina Fortress | edison/Elemental HERO Gaia | edison/Cyber Eltanin
@@ -32,6 +32,18 @@ Prisma ties the parts together. Reveal [Cyber Twin Dragon](/edison/cards/cyber-t
 
 Cyber Eltanin works as a board clear. Even with only a Cyber Dragon or two to banish, it sends every other face-up monster away, and sending isn't destroying. Cards such as [Stardust Dragon](/edison/cards/stardust-dragon/) can't answer it.
 
+## Tips and common mistakes
+
+- **Summon Cyber Eltanin first.** Its effect sends your own face-up monsters to the Graveyard too. Clear the field with it, then Special Summon Fortress.
+- **Choose carefully with Future Fusion.** Revealing Cyber Twin Dragon sends 2 Cyber Dragons, which gives Eltanin 1000 ATK. [Chimeratech Overdragon](/edison/cards/chimeratech-overdragon/) can send several Machines, Fortress included. If Overdragon arrives later, it sends every other card you control to the Graveyard. That includes [Future Fusion](/edison/cards/future-fusion/), so Overdragon is destroyed.
+- **Use Prisma as a Cyber Dragon.** After Prisma sends Cyber Dragon, his name is Cyber Dragon until the End Phase. He can be sent with your opponent's face-up Machines to Summon Chimeratech Fortress Dragon.
+- **Discard Eltanin to Fortress.** A Cyber Eltanin you can't use yet is a Level 10 Machine, so it pays for Fortress alone. In the Graveyard, it's a LIGHT Machine for a second Eltanin to banish.
+- **Pair Gale with Gearframe.** [Blackwing - Gale the Whirlwind](/edison/cards/blackwing-gale-the-whirlwind/) is the only Tuner in the Main Deck. It halves a monster's ATK and DEF, and with a Level 4 monster it makes [Black Rose Dragon](/edison/cards/black-rose-dragon/).
+
+## The Machina Hero deck list and what it costs
+
+@@buy edison/machina-hero | Machina Hero
+
 ## How to beat Machina Hero
 
 - **Fuse the Machines.** [Chimeratech Fortress Dragon](/edison/cards/chimeratech-fortress-dragon/) with your [Cyber Dragon](/edison/cards/cyber-dragon/) takes Fortress and Gearframe off the field.
@@ -42,6 +54,7 @@ Cyber Eltanin works as a board clear. Even with only a Cyber Dragon or two to ba
 ## Learn more
 
 - [Build & buy](/buy/edison/machina-hero/) has the price of every card in the Machina Hero deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

@@ -1,7 +1,7 @@
 ---
-title: Cat OTK Deck Guide for Yu-Gi-Oh! Goat Format
+title: Cat OTK Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
-description: How Cat OTK works in Goat format: Rescue Cat, Last Will, Cyber-Stein and Master of Oz for exactly 8100 damage, and how to beat the deck.
+description: How Cat OTK works in Goat format: Rescue Cat, Last Will, Cyber-Stein and Master of Oz for more than 8000 damage, and how to beat the deck.
 cards: goat/Rescue Cat | goat/Cyber-Stein | goat/Master of Oz
 ---
 Cat OTK can win from one Normal Summon. [Rescue Cat](/goat/cards/rescue-cat/) and [Last Will](/goat/cards/last-will/) put four attackers on the field, and one of them is [Master of Oz](/goat/cards/master-of-oz/) with 4200 ATK.
@@ -38,9 +38,21 @@ Use Trap Dustshoot the turn before you go for the win. You'll know if anything i
 
 Last Will and Rescue Cat both had their text changed after 2005. This guide uses the Goat format versions, and their card pages show the newer wording.
 
+## Tips and common mistakes
+
+- **Milus Radiant adds more damage.** Special Summon 2 of them with Rescue Cat instead of 2 Des Wombat. Master of Oz has 5200 ATK, each Milus has 1300 and Cyber-Stein has 700, for 8500 in all.
+- **Don't waste Last Will.** It applies to the next monster that goes from your field to your Graveyard, and you can't save it for a later one. Use Rescue Cat before anything else leaves.
+- **Two copies stack.** If you activate 2 Last Will, one Rescue Cat lets you Special Summon 2 monsters from the Deck with them.
+- **Combine Des Wombat and Ring of Destruction.** While Wombat is face-up, you take no damage from card effects. With [Ring of Destruction](/goat/cards/ring-of-destruction/) Set on an earlier turn, destroy your own Master of Oz after it attacks. Your opponent takes 4200 and you take none.
+- **Get a second Rescue Cat turn.** [Premature Burial](/goat/cards/premature-burial/) brings Cat back for 800 Life Points without using your Normal Summon. Cyber-Stein needs you to still have more than 5000 afterward.
+
+## The Cat OTK deck list and what it costs
+
+@@buy goat/cat-otk | Cat OTK
+
 ## How to beat Cat OTK
 
-- **Keep a monster on the field.** The combo only has 100 damage to spare, so one blocker can be enough.
+- **Keep a monster on the field.** The combo does 8100 to 8500 damage when every attack hits you directly, so one blocker can be enough.
 - **Hold Scapegoat.** It can be chained to Giant Trunade, and 4 Tokens absorb the attack.
 - **Protect your Life Points in the early turns.** Falling to 5000 gives the deck many more ways to win.
 - **Punish Cyber-Stein.** Paying 5000 leaves them at 3000 or less. If you survive the turn, one good attack can end it.
@@ -48,6 +60,7 @@ Last Will and Rescue Cat both had their text changed after 2005. This guide uses
 ## Learn more
 
 - [Build & buy](/buy/goat/cat-otk/) has the price of every card in the Cat OTK deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

@@ -1,5 +1,5 @@
 ---
-title: Empty Jar Deck Guide for Yu-Gi-Oh! Goat Format
+title: Empty Jar Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Empty Jar works in Goat format: flipping Morphing Jar and Cyber Jar until your opponent runs out of cards, and how to beat the deck.
 cards: goat/Morphing Jar | goat/Cyber Jar | goat/Book of Taiyou
@@ -37,6 +37,18 @@ For the last step, [Card Destruction](/goat/cards/card-destruction/) makes both 
 
 Your Deck shrinks as well. Reload and A Feather of the Phoenix put cards back, so keep one for the end.
 
+## Tips and common mistakes
+
+- **Finish with a card that draws.** A player with an empty Deck only loses when they have to draw. Cyber Jar picks cards up instead, so it can't end the duel by itself. Morphing Jar and Card Destruction can.
+- **Set the Spells you want to keep.** Morphing Jar discards your hand. Book of Taiyou is a Normal Spell, so you can Set it, flip the Jar and still use it that turn. Book of Moon is a Quick-Play Spell and can't be used on the turn you Set it.
+- **Check both Graveyards.** The Shallow Grave needs a monster in each player's Graveyard. It may do nothing in the first few turns.
+- **Summon face-down with Cyber Jar.** You can put the monsters it reveals in face-down Defense Position. If Morphing Jar is one of them, it's ready to flip.
+- **Save Serial Spell for Card Destruction.** Serial Spell discards your hand as a cost, so only your opponent discards and draws, and they do it twice. It has to be chained directly to your Spell. If your opponent responds first, you can't use it.
+
+## The Empty Jar deck list and what it costs
+
+@@buy goat/empty-jar | Empty Jar
+
 ## How to beat Empty Jar
 
 - **Attack every turn.** The deck plays no Traps, so a steady attacker is hard for it to stop.
@@ -49,6 +61,7 @@ Your Deck shrinks as well. Reload and A Feather of the Phoenix put cards back, s
 - [Lesson 13 of the Goat course](/goat/lessons/13-burn-empty-jar-and-lockdown/) covers this kind of deck step by step.
 - [How to beat Empty Jar](/goat/opponents/jar/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/empty-jar/) has the price of every card in the Empty Jar deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

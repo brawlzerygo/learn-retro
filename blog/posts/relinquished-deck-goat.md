@@ -1,5 +1,5 @@
 ---
-title: Relinquished Deck Guide for Yu-Gi-Oh! Goat Format
+title: Relinquished Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How the Relinquished deck works in Goat format: Manju, Black Illusion Ritual and Thunder Dragon in a Chaos deck, and how to beat it.
 cards: goat/Relinquished | goat/Manju of the Ten Thousand Hands | goat/Thunder Dragon
@@ -33,6 +33,18 @@ Phoenix Wing Wind Blast also wants discards, and Thunder Dragon or [Sinister Ser
 
 Relinquished and Kycoo are DARK. Manju and Thunder Dragon are LIGHT. By the middle of the game, both halves of a Chaos Summon are usually ready.
 
+## Tips and common mistakes
+
+- **Take the Ritual Spell with your first Manju.** The list has 2 Relinquished and only 1 Black Illusion Ritual. If you have neither, the Spell is the part you're less likely to draw.
+- **Protect that one copy.** Don't discard it for Phoenix Wing Wind Blast or [Graceful Charity](/goat/cards/graceful-charity/). If it's already in the Graveyard, [Magician of Faith](/goat/cards/magician-of-faith/) can return it to your hand.
+- **Leave a Spell and Trap Zone open.** The monster Relinquished takes sits in one of yours. If all 5 are full, you can't use the effect.
+- **Free Relinquished for a better target.** It can't take a second monster while it holds one. Use [Mystical Space Typhoon](/goat/cards/mystical-space-typhoon/) on the monster it's holding, then take another if you haven't used the effect that turn.
+- **Aim Wind Blast at monsters.** If you target a Set Trap or Quick-Play Spell, your opponent may be able to activate it in response. A Normal Trap used that way goes to the Graveyard, not to the top of the Deck.
+
+## The Relinquished deck list and what it costs
+
+@@buy goat/relinquished | Relinquished
+
 ## How to beat Relinquished
 
 - **Remove Relinquished with an effect.** It has 0 ATK and DEF without a monster. A stolen monster protects it in battle, but [Exiled Force](/goat/cards/exiled-force/) or [Tribe-Infecting Virus](/goat/cards/tribe-infecting-virus/) gets past that.
@@ -44,6 +56,7 @@ Relinquished and Kycoo are DARK. Manju and Thunder Dragon are LIGHT. By the midd
 
 - [How to beat Chaos Control](/goat/opponents/chaos/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/relinquished/) has the price of every card in the Relinquished deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

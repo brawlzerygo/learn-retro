@@ -1,5 +1,5 @@
 ---
-title: Tiger Stun Deck Guide for Yu-Gi-Oh! Goat Format
+title: Tiger Stun Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Tiger Stun works in Goat format: King Tiger Wanghu, Light of Intervention and Kycoo shutting down common plays, and how to beat it.
 cards: goat/King Tiger Wanghu | goat/Blade Knight | goat/Kycoo the Ghost Destroyer
@@ -35,6 +35,18 @@ Compulsory Evacuation Device fits the plan. Return a Tribute Summoned monster an
 
 Empty your hand by Setting Traps. The deck plays 18 of them, and Blade Knight reaches 2000 ATK sooner.
 
+## Tips and common mistakes
+
+- **Turn up Light of Intervention early.** Monsters already Set stay face-down and keep their Flip Effects. Activate it before your opponent's Main Phase, and use [Nobleman of Crossout](/goat/cards/nobleman-of-crossout/) on whatever was Set before that.
+- **It applies to you too.** While Light of Intervention is face-up, you can't Set monsters either. Your Traps can still be Set, so let them do the defending.
+- **Chain Call of the Haunted to Scapegoat.** If Wanghu is in your Graveyard, [Call of the Haunted](/goat/cards/call-of-the-haunted/) brings him back before the Sheep Tokens arrive, and he destroys all 4.
+- **Return a Chaos monster while you have Kycoo.** Compulsory Evacuation Device puts Chaos Sorcerer back in your opponent's hand. They can't banish the LIGHT and DARK monsters for him again until Kycoo is gone.
+- **Save a Solemn Judgment for Jinzo.** Once he's on the field, you can't activate Traps, and Light of Intervention is negated. Solemn Judgment has to stop the Summon itself.
+
+## The Tiger Stun deck list and what it costs
+
+@@buy goat/tiger-stun | Tiger Stun
+
 ## How to beat Tiger Stun
 
 - **Attack with bigger monsters.** The Main Deck has no monster with more than 2000 ATK, so 2300 or 2400 ATK is a real problem for it.
@@ -46,6 +58,7 @@ Empty your hand by Setting Traps. The deck plays 18 of them, and Blade Knight re
 
 - [Lesson 12 of the Goat course](/goat/lessons/12-warriors-and-the-aggro-decks/) covers this kind of deck step by step.
 - [Build & buy](/buy/goat/tiger-stun/) has the price of every card in the Tiger Stun deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

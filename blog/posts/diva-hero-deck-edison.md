@@ -1,5 +1,5 @@
 ---
-title: Diva Hero Deck Guide for Yu-Gi-Oh! Edison Format
+title: Diva Hero Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Diva Hero works in Edison format: Deep Sea Diva into fast Synchros, Miracle Fusion into Absolute Zero, the key cards, and how to beat it.
 cards: edison/Deep Sea Diva | edison/Elemental HERO Absolute Zero | edison/Elemental HERO Stratos
@@ -31,6 +31,18 @@ The rest of the list protects those plays: 3 [Dimensional Prison](/edison/cards/
 
 Search with Stratos and [E - Emergency Call](/edison/cards/e-emergency-call/) before you play Thunder King, because he stops your own searches too.
 
+## Tips and common mistakes
+
+- **Don't waste the only Gillman.** This list has 1 Spined Gillman. If you draw it, or have already used it, Diva can only find another Diva, and two Tuners can't be used together without a non-Tuner.
+- **Summon Cyber Dragon before Diva.** [Cyber Dragon](/edison/cards/cyber-dragon/) Special Summons itself only while your opponent has a monster and you have none. Bring it out first, then Normal Summon Diva. Level 5 plus Level 2 makes [Black Rose Dragon](/edison/cards/black-rose-dragon/), which can destroy every card on the field.
+- **Remember who Honest helps.** Neos Alius, Prisma, Thunder King and Cyber Dragon are LIGHT. Stratos, Ocean and Absolute Zero aren't, so Honest does nothing for them.
+- **Use Thunder King's second effect.** He can send himself to the Graveyard to negate a Special Summon and destroy the monster. This works on Synchro Summons and on monsters that Summon themselves, like Cyber Dragon. It doesn't work on a monster Summoned by a card effect, such as [Call of the Haunted](/edison/cards/call-of-the-haunted/).
+- **Watch your own Traps with Trap Stun.** [Trap Stun](/edison/cards/trap-stun/) negates all other Traps for the turn, including yours. Save it for the turn you attack.
+
+## The Diva Hero deck list and what it costs
+
+@@buy edison/diva-hero | Diva Hero
+
 ## How to beat Diva Hero
 
 - **Negate the first effect.** [Pulling the Rug](/edison/cards/pulling-the-rug/) negates the effect of Deep Sea Diva or a Normal Summoned Stratos, and destroys the monster.
@@ -43,6 +55,7 @@ Search with Stratos and [E - Emergency Call](/edison/cards/e-emergency-call/) be
 - [Lesson 23 of the Edison course](/edison/lessons/23-heros/) covers this kind of deck step by step.
 - [How to beat HEROs](/edison/opponents/hero/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/diva-hero/) has the price of every card in the Diva Hero deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

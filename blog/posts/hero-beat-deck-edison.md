@@ -1,5 +1,5 @@
 ---
-title: Hero Beat Deck Guide for Yu-Gi-Oh! Edison Format
+title: Hero Beat Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Hero Beat works in Edison format: Elemental HERO attackers, Miracle Fusion into Absolute Zero and Gaia, and how to beat the deck.
 cards: edison/Elemental HERO Absolute Zero | edison/Elemental HERO Stratos | edison/Miracle Fusion
@@ -32,6 +32,18 @@ Fossil Dyna locks you out of Special Summons as well. Play it when your hand is 
 
 [Future Fusion](/edison/cards/future-fusion/) can reveal a HERO Fusion to send the materials from your Deck, which sets up Miracle Fusion the same turn.
 
+## Tips and common mistakes
+
+- **Follow Miracle Fusion with Voltic.** When [Elemental HERO Voltic](/edison/cards/elemental-hero-voltic/) does battle damage, he Special Summons one of your banished Elemental HERO monsters. If that's Stratos, you get his effect again. Voltic has 1000 ATK, so clear the field first.
+- **Pick the right search card.** [Reinforcement of the Army](/edison/cards/reinforcement-of-the-army/) finds a Level 4 or lower Warrior. Voltic is a Thunder monster, so only Emergency Call or Stratos can add him. None of the three finds Fossil Dyna.
+- **Flip Summon Des Lacooda yourself.** You draw only on a Flip Summon. If an attack flips Lacooda, you get nothing. After drawing, turn it face-down again in the same turn, so it's ready for the next one.
+- **Set a second card with Starlight Road.** [Starlight Road](/edison/cards/starlight-road/) only works when an effect would destroy 2 or more of your cards. Your own Fossil Dyna stops [Stardust Dragon](/edison/cards/stardust-dragon/) from arriving, but Starlight Road still negates and destroys the card.
+- **Use Skyscraper to attack upward.** An Elemental HERO that attacks a monster with higher ATK gains 1000 during damage calculation. It gives no help when your HERO is the one being attacked.
+
+## The Hero Beat deck list and what it costs
+
+@@buy edison/hero-beat | Hero Beat
+
 ## How to beat Hero Beat
 
 - **Stop the searches.** [Thunder King Rai-Oh](/edison/cards/thunder-king-rai-oh/) shuts off Emergency Call and Stratos.
@@ -44,6 +56,7 @@ Fossil Dyna locks you out of Special Summons as well. Play it when your hand is 
 - [Lesson 23 of the Edison course](/edison/lessons/23-heros/) covers this kind of deck step by step.
 - [How to beat HEROs](/edison/opponents/hero/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/hero-beat/) has the price of every card in the Hero Beat deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

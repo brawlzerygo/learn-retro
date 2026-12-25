@@ -1,5 +1,5 @@
 ---
-title: Lockdown Burn Deck Guide for Yu-Gi-Oh! Goat Format
+title: Lockdown Burn Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Lockdown Burn works in Goat format: Gravity Bind, Level Limit and Messenger of Peace, Wave-Motion Cannon, and how to beat the deck.
 cards: goat/Wave-Motion Cannon | goat/Stealth Bird | goat/Lava Golem
@@ -33,6 +33,18 @@ Lava Golem removes 2 monsters and starts a 1000 damage clock. It has 3000 ATK, b
 
 [Solemn Judgment](/goat/cards/solemn-judgment/) protects the lock from [Heavy Storm](/goat/cards/heavy-storm/). Keep one ready once you have 2 or 3 cards your opponent has to remove. Paying half your Life Points matters less when nobody can attack you.
 
+## Tips and common mistakes
+
+- **Put Nightmare Wheel on Lava Golem.** Golem can't attack while the Wheel holds it, and your opponent takes 1000 damage in their Standby Phase and 500 in yours. Don't put the Wheel on a monster you plan to Tribute for Golem, because the Wheel is destroyed with it.
+- **Keep Ring of Destruction for the end.** On Lava Golem, [Ring of Destruction](/goat/cards/ring-of-destruction/) deals 3000 damage to both players. That wins if your opponent has 3000 or less and you have more.
+- **Attack with Spirit Reaper.** It's Level 3 with 300 ATK, so your lock cards don't stop it. If your opponent has no monsters, a direct attack makes them discard a random card.
+- **Use Wave-Motion Cannon before it's destroyed.** If it's destroyed while waiting, you get nothing. Sending it to the Graveyard is a cost, so once you use it, your opponent can't answer by destroying it.
+- **Flip Stealth Bird on a Lava Golem turn.** Golem stops you from Normal Summoning or Setting a monster that turn. A Flip Summon is still allowed.
+
+## The Lockdown Burn deck list and what it costs
+
+@@buy goat/lockdown-burn | Lockdown Burn
+
 ## How to beat Lockdown Burn
 
 - **Save your Spell and Trap removal.** Aim [Mystical Space Typhoon](/goat/cards/mystical-space-typhoon/) at the card that's holding you back that turn, or at a Wave-Motion Cannon that's getting large.
@@ -45,6 +57,7 @@ Lava Golem removes 2 monsters and starts a 1000 damage clock. It has 3000 ATK, b
 - [Lesson 13 of the Goat course](/goat/lessons/13-burn-empty-jar-and-lockdown/) covers this kind of deck step by step.
 - [How to beat Burn](/goat/opponents/burn/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/goat/lockdown-burn/) has the price of every card in the Lockdown Burn deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

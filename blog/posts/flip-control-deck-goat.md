@@ -1,5 +1,5 @@
 ---
-title: Flip Control Deck Guide for Yu-Gi-Oh! Goat Format
+title: Flip Control Deck List and Guide: Yu-Gi-Oh! Goat Format (2005)
 date: 2026-12-24
 description: How Flip Control works in Goat format: Golem Sentry, Mask of Darkness and Tsukuyomi reusing Flip Effects, and how to beat the deck.
 cards: goat/Golem Sentry | goat/Mask of Darkness | goat/Tsukuyomi
@@ -35,6 +35,18 @@ Nightmare Wheel wins the game while you do this. It leaves the field if its targ
 
 Trap Dustshoot is another good card for Mask of Darkness, as long as your opponent still has 4 cards in hand.
 
+## Tips and common mistakes
+
+- **Flip Summon Golem Sentry yourself.** Its effect only works on a Flip Summon. If it's attacked while face-down, nothing returns to the hand. Mask of Darkness and Magician of Faith work however they're flipped.
+- **Tsukuyomi has to choose a monster.** Her effect isn't optional. If you don't want to turn down anything else, she can choose herself, and then she stays on the field face-down instead of returning to your hand.
+- **Don't reuse Spy for nothing.** The list has only 2 Gravekeeper's Spy. Once both are out of the Deck, flipping one again finds no monster, so use Tsukuyomi on a different card.
+- **Nightmare Wheel survives Tsukuyomi.** If its target is turned face-down, the Wheel stays and the damage continues.
+- **Check your own Deck before Nobleman of Crossout.** Nobleman of Crossout makes both players banish copies of a Flip Effect monster from their Decks. If you hit your opponent's Magician of Faith, you lose the one in your Deck too.
+
+## The Flip Control deck list and what it costs
+
+@@buy goat/flip-control | Flip Control
+
 ## How to beat Flip Control
 
 - **Side in Nobleman of Crossout.** [Nobleman of Crossout](/goat/cards/nobleman-of-crossout/) banishes the face-down monster, and every copy left in the Deck if it's a Flip monster.
@@ -45,6 +57,7 @@ Trap Dustshoot is another good card for Mask of Darkness, as long as your oppone
 ## Learn more
 
 - [Build & buy](/buy/goat/flip-control/) has the price of every card in the Flip Control deck.
+- The [Goat format tier list](/blog/goat-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Goat format duels for free in your browser.
 
 ## Sources

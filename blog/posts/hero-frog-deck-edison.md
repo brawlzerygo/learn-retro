@@ -1,5 +1,5 @@
 ---
-title: Hero Frog Deck Guide for Yu-Gi-Oh! Edison Format
+title: Hero Frog Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How Hero Frog works in Edison format: a free Tribute every turn from Treeborn Frog, Absolute Zero from Miracle Fusion, and how to beat it.
 cards: edison/Treeborn Frog | edison/Elemental HERO Absolute Zero | edison/Caius the Shadow Monarch
@@ -31,6 +31,18 @@ The Traps need planning, because a Set card stops Treeborn. That's why this list
 
 [Salvage](/edison/cards/salvage/) adds 2 WATER monsters with 1500 or less ATK back to your hand. Every Frog in the list and Ocean fit under that number.
 
+## Tips and common mistakes
+
+- **Tribute your opponent's monster.** [Enemy Controller](/edison/cards/enemy-controller/) can Tribute Treeborn Frog to take a face-up monster until the End Phase. Tribute that monster for Caius or Raiza, and the Monarch removes a second card.
+- **Plan around Soul Exchange.** [Soul Exchange](/edison/cards/soul-exchange/) also lets you Tribute an opponent's monster, including a face-down one. You can't conduct your Battle Phase that turn, so use it when you weren't going to attack.
+- **Use One for One early.** [One for One](/edison/cards/one-for-one/) sends a monster from your hand to the Graveyard and Special Summons a Level 1 monster from your Deck. Substitoad and Treeborn Frog are both Level 1. A HERO or a WATER monster is a good card to send, because Miracle Fusion can banish it later.
+- **Know when Gorz is live.** [Gorz the Emissary of Darkness](/edison/cards/gorz-the-emissary-of-darkness/) needs you to control no cards at all when you take damage. A Set Trap or a leftover Treeborn Frog keeps him in your hand.
+- **Attack with Unifrog.** [Unifrog](/edison/cards/unifrog/) can attack directly. If it does damage while you control another Frog, it destroys one of your opponent's Spells or Traps.
+
+## The Hero Frog deck list and what it costs
+
+@@buy edison/hero-frog | Hero Frog
+
 ## How to beat Hero Frog
 
 - **Banish Treeborn Frog.** [D.D. Crow](/edison/cards/d-d-crow/) ends the loop if you use it before their Standby Phase.
@@ -43,6 +55,7 @@ The Traps need planning, because a Set card stops Treeborn. That's why this list
 - [Lesson 24 of the Edison course](/edison/lessons/24-frog-monarchs/) covers this kind of deck step by step.
 - [How to beat Frog Monarchs](/edison/opponents/frog/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/hero-frog/) has the price of every card in the Hero Frog deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources

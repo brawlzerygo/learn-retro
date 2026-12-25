@@ -1,5 +1,5 @@
 ---
-title: KristyaSworn Deck Guide for Yu-Gi-Oh! Edison Format
+title: KristyaSworn Deck List and Guide: Yu-Gi-Oh! Edison Format (2010)
 date: 2026-12-24
 description: How KristyaSworn works in Edison format: Lightsworn mills into Archlord Kristya and Judgment Dragon, the key cards, and how to beat it.
 cards: edison/Archlord Kristya | edison/Judgment Dragon | edison/Herald of Orange Light
@@ -34,6 +34,18 @@ Order matters. Kristya blocks your own Judgment Dragon, so if you can Summon bot
 
 When Kristya arrives, its effect adds one of the 4 Fairies back. Honest is a strong choice, because it protects Kristya in battle straight away.
 
+## Tips and common mistakes
+
+- **Count before Beckoning Light.** You can't activate it if your Graveyard has fewer LIGHT monsters than your hand has cards. Play or Set the cards you want to keep first, since the rest are discarded. The LIGHT monsters you just discarded can be among the ones you take back.
+- **Tribute Wulf for Celestia.** Wulf arrives by himself, so he's a spare Lightsworn to Tribute. To use Celestia's effect, you send the top 4 cards of your Deck to the Graveyard as the cost.
+- **Don't mill Wulf under Kristya.** While Kristya is face-up, Wulf can't Special Summon himself. He stays in the Graveyard and only adds a Lightsworn name.
+- **Expect Kristya to move after she falls.** It goes on top of your Deck instead of to the Graveyard. If a Lightsworn's End Phase effect mills it before you draw, it lands in the Graveyard and counts as one of your Fairies.
+- **Give Gold Sarcophagus time.** [Gold Sarcophagus](/edison/cards/gold-sarcophagus/) adds the card in your second Standby Phase. Take Judgment Dragon or Kristya, and use those turns to reach the right Graveyard. [Threatening Roar](/edison/cards/threatening-roar/) can stop attacks for one of them.
+
+## The KristyaSworn deck list and what it costs
+
+@@buy edison/kristyasworn | KristyaSworn
+
 ## How to beat KristyaSworn
 
 - **Change the Fairy count.** [D.D. Crow](/edison/cards/d-d-crow/) can take them from 4 to 3 before they Summon Kristya.
@@ -46,6 +58,7 @@ When Kristya arrives, its effect adds one of the 4 Fairies back. Honest is a str
 - [Lesson 21 of the Edison course](/edison/lessons/21-lightsworn/) covers this kind of deck step by step.
 - [How to beat Lightsworn](/edison/opponents/ls/) is a one-page summary for playing against decks like it.
 - [Build & buy](/buy/edison/kristyasworn/) has the price of every card in the KristyaSworn deck.
+- The [Edison format tier list](/blog/edison-format-tier-list/) shows where the format's decks stand.
 - [Learn Retro](https://play.learnretro.com/) lets you play Edison format duels for free in your browser.
 
 ## Sources
