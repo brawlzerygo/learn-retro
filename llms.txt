@@ -38,7 +38,7 @@ Prices on Learn Retro come from TCGplayer's daily price data and are dated on ev
 - [Build & buy](https://learnretro.com/buy/): what every deck in six retro formats costs, in Budget, Tournament and Collector builds, sent to TCGplayer in one tap
 - [Build & buy an Edison deck](https://learnretro.com/edison/buy/)
 - [Build & buy a Goat deck](https://learnretro.com/goat/buy/)
-- [Card marketplace](https://learnretro.com/buy/cards/): prices of every Goat and Edison staple and single card
+- [Card marketplace](https://learnretro.com/buy/marketplace/): prices of every Goat and Edison staple and single card
 
 ## Play
 - [Learn Retro duel game](https://play.learnretro.com/): free browser duel simulator for Goat, Perfect Circle, Edison, Tengu, REDU and HAT against the computer at four levels, plus online play
