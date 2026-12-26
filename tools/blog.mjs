@@ -176,7 +176,7 @@ fs.writeFileSync(path.join(ROOT, 'blog/index.html'), shell({ title: 'Blog | Lear
   body: `<section class="bloghead"><h1>The Learn Retro blog</h1><p>News and guides for retro Yu-Gi-Oh!: big sales of classic cards, retro reprints in new sets, and help for Goat and Edison players.</p></section>\n${list}` }));
 // The privacy page (2026-11-23, with Google Analytics behind the consent banner in /consent.js; rewritten longer 2026-11-30).
 // Change PRIVACY_UPDATED whenever the page's content changes.
-const PRIVACY_UPDATED = '2026-12-03';
+const PRIVACY_UPDATED = '2026-12-26';
 fs.mkdirSync(path.join(ROOT, 'privacy'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy | Learn Retro Yu-Gi-Oh!', desc: 'What Learn Retro collects and how to change your cookie choice.', canonical: `${SITE}/privacy/`,
   body: `<article class="post">
@@ -185,9 +185,10 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <h2>The short version</h2>
 <ul>
 <li>The site doesn't sell or share your data for advertising.</li>
-<li>We don't ask for your name or other personal details. An email is needed only if you make a Play profile, and our sign-in provider holds it, not us.</li>
+<li>You don't need to give your name or other personal details to use the site. An email is needed only if you make a Play profile, and our sign-in provider holds it, not us.</li>
 <li>We use Google Analytics to count visits. You can turn it off at any time in <a href="#cookie-settings">Cookie settings</a>, and in the EU, the UK and Switzerland it stays off until you say yes.</li>
 <li>The duel game saves finished duels and the problem reports you send, so we can fix bugs and make the computer opponent better. None of it includes your name or your IP address.</li>
+<li>If you send the <a href="/contact/">contact form</a> or add a shop to the <a href="/locals/">locals directory</a>, we keep what you type so we can answer or list the shop.</li>
 <li>Your theme, lesson progress, decks and game settings are saved in your own browser. If you make a Play profile, your decks, stats and settings are also saved to it so they follow you between devices.</li>
 <li>You can delete your Play profile and everything saved to it at any time.</li>
 </ul>
@@ -218,6 +219,10 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <p>In the game, open Profile, then Account, then Delete my account. That removes your profile, your username and everything saved to it from our server, and deletes your sign-in from Firebase. Duels you saved earlier stay as anonymous duels with no link to you.</p>
 <h2>Saved in your browser</h2>
 <p>Some things are saved in your own browser only, so they're there next time you visit: your theme and lesson progress on the course sites, and your decks, settings and match history in the duel game. They never leave your device, and clearing your browser's site data removes them.</p>
+<h2 id="forms">Contact form and locals directory</h2>
+<p>The contact form saves your name, your email address, your message and, if you fill it in, your company or channel. We use them only to read and answer your message.</p>
+<p>When you add a shop, we save the details you enter. If we approve it, the shop's name, website, city, formats and times are shown to everyone in the directory. Your own name and contact details, if you give them, are never shown there.</p>
+<p>Submissions are stored on Cloudflare and sent to a private channel on our Discord, where we read them. We don't save your IP address with them. The directory's "Near me" button uses the rough location of your connection to sort shops, and we don't save it. To have something you sent deleted, use the <a href="/contact/">contact form</a>.</p>
 <h2>Cookies</h2>
 <ul>
 <li><strong>lr_consent</strong> (ours): remembers your analytics choice for all of learnretro.com, the duel game included. It lasts a year.</li>
@@ -234,7 +239,7 @@ fs.writeFileSync(path.join(ROOT, 'privacy/index.html'), shell({ title: 'Privacy 
 <p>If we add something new that collects data, this page will be updated before it goes live, and the date below will change.</p>
 <p>Last updated: ${fmtDate(PRIVACY_UPDATED)}.</p>
 <h2>Contact</h2>
-<p>Questions about this page: message <a href="https://www.instagram.com/learnretroygo/" target="_blank" rel="noopener">Learn Retro on Instagram</a>.</p>
+<p>Questions about this page: use the <a href="/contact/">contact form</a>.</p>
 </article>` }));
 // The terms of service (Zack, 2026-12-03: "write the terms in a standard terms of service, plain words"). Play profiles agree to them
 // at sign-up, in the same box as the age rule (only then: Zack, 2026-12-03); the game saves its TERMS date on the profile, so keep
@@ -307,7 +312,7 @@ try { execFileSync('git', ['ls-files', '--error-unmatch', 'buy/index.html'], { c
 // The per-deck buy pages (/buy/<fmt>/ and /buy/<fmt>/<deck>/, 2026-12-21) join once they are committed here too.
 let buyDecks = [];
 try { buyDecks = execFileSync('git', ['ls-files', 'buy/goat/*index.html', 'buy/edison/*index.html'], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean).map(f => `${SITE}/${f.replace(/index\.html$/, '')}`); } catch {}
-const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], [`${SITE}/terms/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...(buyLive ? [[`${SITE}/buy/`, null], [`${SITE}/buy/cards/`, null], ...buyDecks.map(u => [u, null])] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
+const entries = [[`${SITE}/`, null], [`${SITE}/blog/`, newest], [`${SITE}/privacy/`, null], [`${SITE}/terms/`, null], [`${SITE}/locals/`, null], [`${SITE}/locals/add/`, null], [`${SITE}/contact/`, null], ...(roadmapLive ? [[`${SITE}/roadmap/`, null]] : []), ...(buyLive ? [[`${SITE}/buy/`, null], [`${SITE}/buy/cards/`, null], ...buyDecks.map(u => [u, null])] : []), ...live.map(p => [`${SITE}/blog/${p.slug}/`, p.date])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([u, d]) => `<url><loc>${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 const urls = entries;
 // RSS feed of the newest 30 posts, linked from every blog page, for readers and search engines.
