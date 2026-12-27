@@ -19,6 +19,7 @@ Prices on Learn Retro come from TCGplayer's daily price data and are dated on ev
   - HAT format (July 2014): [decks and guides](https://learnretro.com/blog/hat-format-decks/), [banlist](https://learnretro.com/blog/hat-format-banlist/), [prices](https://learnretro.com/buy/hat/)
 
 ## Learn
+- [Learn the basics](https://learnretro.com/basics/): eight short lessons for someone who has never played Yu-Gi-Oh!
 - [Goat course](https://learnretro.com/goat/course/)
 - [Edison course](https://learnretro.com/edison/course/)
 - [Goat banlist](https://learnretro.com/goat/banlist/)
